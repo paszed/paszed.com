@@ -13,7 +13,7 @@ export function Hero({ content, locale }: HeroProps) {
   return (
     <section className="border-b border-border">
       <Container>
-        <div className="flex min-h-[calc(100vh-5rem)] flex-col items-center justify-center py-24 text-center sm:py-28 lg:py-32">
+        <div className="flex min-h-[calc(100vh-60px)] flex-col items-center justify-center py-24 text-center sm:py-28 lg:py-32">
           <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.eyebrow}</p>
 
           <h1 className="mt-8 max-w-6xl text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-7xl lg:text-8xl">

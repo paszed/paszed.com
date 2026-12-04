@@ -31,7 +31,7 @@ export function LanguageSwitcherMenu({
   onClose,
 }: LanguageSwitcherMenuProps) {
   return (
-    <div role="menu" className="absolute left-1/2 top-full z-50 min-w-28 -translate-x-1/2 pt-2">
+    <div role="menu" className="absolute left-1/2 bottom-full z-50 min-w-28 -translate-x-1/2 pb-2">
       <MenuPopover>
         {locales
           .filter((locale) => locale !== currentLocale)

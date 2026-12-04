@@ -13,7 +13,7 @@ export function NavbarMenu({ locale, content }: NavbarMenuProps) {
   return (
     <nav
       aria-label={content.accessibility.primaryNavigation}
-      className="hidden items-center gap-14 lg:flex"
+      className="hidden h-[60px] items-center gap-11 lg:flex"
     >
       {navigation.map((item) => (
         <NavbarMenuItem

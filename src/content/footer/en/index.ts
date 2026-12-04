@@ -11,8 +11,11 @@ export const enFooter: FooterContent = {
       projects: "Projects",
       about: "About",
       specs: "Specs",
+      contact: "Contact",
     },
   },
+
+  preferencesLabel: "Preferences",
 
   social: {
     title: "Contact",

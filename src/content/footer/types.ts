@@ -9,8 +9,11 @@ export interface FooterContent {
       projects: string;
       about: string;
       specs: string;
+      contact: string;
     };
   };
+
+  preferencesLabel: string;
 
   social: {
     title: string;

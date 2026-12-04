@@ -14,6 +14,18 @@ const analytics = vi.hoisted(() => ({
 
 vi.mock("@/analytics", () => analytics);
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+}));
+
+vi.mock("@/features/language-switcher", () => ({
+  LanguageSwitcher: () => <span data-testid="language-switcher" />,
+}));
+
+vi.mock("@/ui/primitives/theme-toggle", () => ({
+  ThemeToggle: () => <span data-testid="theme-toggle" />,
+}));
+
 describe("Footer", () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -24,6 +36,9 @@ describe("Footer", () => {
     render(<Footer locale={locale} />);
 
     const footer = screen.getByRole("contentinfo");
+    expect(within(footer).getByRole("heading", { name: content.preferencesLabel })).toBeInTheDocument();
+    expect(within(footer).getByTestId("language-switcher")).toBeInTheDocument();
+    expect(within(footer).getByTestId("theme-toggle")).toBeInTheDocument();
     expect(within(footer).getAllByText(content.brand.description).length).toBeGreaterThan(0);
     expect(within(footer).getByRole("link", { name: "Paszed home" })).toHaveAttribute(
       "href", localizePath("/", locale),

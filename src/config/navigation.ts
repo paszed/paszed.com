@@ -9,8 +9,4 @@ export const navigation = [
     id: "about",
     href: "/about",
   },
-  {
-    id: "specs",
-    href: "/specs",
-  },
 ] as const satisfies readonly NavigationItem[];

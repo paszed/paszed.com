@@ -11,8 +11,11 @@ export const deFooter: FooterContent = {
       projects: "Projekte",
       about: "Über mich",
       specs: "Spezifikationen",
+      contact: "Kontakt",
     },
   },
+
+  preferencesLabel: "Einstellungen",
 
   social: {
     title: "Kontakt",

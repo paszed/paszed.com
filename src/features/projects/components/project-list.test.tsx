@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { Project } from "../types/project";
 import type { ProjectsContent } from "../types/projects";
 import { trackProjectOpen } from "@/analytics";
+import { projects as projectConfig } from "@/config/projects";
 import { ProjectList } from "./project-list";
 
 vi.mock("@/analytics", () => ({ trackProjectOpen: vi.fn() }));
@@ -96,5 +97,55 @@ describe("ProjectList", () => {
     expect(screen.getAllByRole("link")).toHaveLength(2);
     fireEvent.click(screen.getByRole("link", { name: /Human50/ }));
     expect(trackProjectOpen).toHaveBeenCalledExactlyOnceWith("human50");
+  });
+});
+
+describe("ProjectList artwork variants", () => {
+  const variants = [
+    ["feedchamps", "h-[65%]", "w-auto"],
+    ["notafund", "h-auto", "w-[84%]"],
+    ["oxheaded", "h-[78%]", "w-auto"],
+    ["1bucksoft", "h-[78%]", "w-auto"],
+    ["human50", "h-[76%]", "w-auto"],
+    ["mrrmarkets", "h-[88%]", "w-auto"],
+    ["vaeluma", "h-[48%]", "w-auto"],
+  ] as const;
+
+  it.each(variants)("renders the correct artwork for %s", (slug, height, width) => {
+    const config = projectConfig[slug];
+
+    render(
+      <ProjectList
+        projects={[{ ...project, ...config, title: slug }]}
+        locale="en"
+        labels={labels}
+      />,
+    );
+
+    const artwork = screen.getByRole("img", {
+      name: `${slug} brand artwork`,
+    });
+
+    expect(artwork).toHaveClass(height, width);
+    expect(screen.getByRole("link")).toHaveAttribute("href", config.website);
+  });
+
+  it("renders artwork for projects beyond the priority positions", () => {
+    render(
+      <ProjectList
+        projects={[
+          { ...project, ...projectConfig.feedchamps },
+          { ...project, ...projectConfig.notafund },
+          { ...project, ...projectConfig.vaeluma, title: "Vaeluma" },
+        ]}
+        locale="en"
+        labels={labels}
+      />,
+    );
+
+    expect(screen.getAllByRole("link")).toHaveLength(3);
+    expect(
+      screen.getByRole("img", { name: "Vaeluma brand artwork" }),
+    ).toBeInTheDocument();
   });
 });

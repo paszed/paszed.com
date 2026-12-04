@@ -74,8 +74,8 @@ describe("Navbar", () => {
       expect(screen.getByRole("link", {
         name: content.actions.contactShort,
       })).toHaveAttribute("href", localizePath("/contact", locale));
-      expect(screen.getAllByTestId("language-switcher")).toHaveLength(1);
-      expect(screen.getAllByTestId("theme-toggle")).toHaveLength(1);
+      expect(screen.queryByTestId("language-switcher")).not.toBeInTheDocument();
+      expect(screen.queryByTestId("theme-toggle")).not.toBeInTheDocument();
     },
   );
 
@@ -92,8 +92,8 @@ describe("Navbar", () => {
     expect(close).toHaveAttribute("aria-expanded", "true");
     expect(document.body.style.overflow).toBe("hidden");
     expect(screen.getAllByRole("navigation")).toHaveLength(2);
-    expect(screen.getAllByTestId("language-switcher")).toHaveLength(2);
-    expect(screen.getAllByTestId("theme-toggle")).toHaveLength(2);
+    expect(screen.queryByTestId("language-switcher")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("theme-toggle")).not.toBeInTheDocument();
 
     fireEvent.click(close);
 

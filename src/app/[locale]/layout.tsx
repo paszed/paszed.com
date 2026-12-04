@@ -62,7 +62,7 @@ export default async function LocaleLayout({
               <AnalyticsProvider />
               <Navbar />
 
-              <main className="flex-1">{children}</main>
+              <main className="min-h-0 flex-1 pt-[60px]">{children}</main>
 
               <Footer locale={locale} />
             </div>

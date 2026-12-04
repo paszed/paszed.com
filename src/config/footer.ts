@@ -11,6 +11,10 @@ export const footerNavigation = [
     id: "specs",
     href: "/specs",
   },
+  {
+    id: "contact",
+    href: "/contact",
+  },
 ] as const;
 
 export const footerSocials = [
