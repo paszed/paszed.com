@@ -105,6 +105,8 @@ describe("shared UI", () => {
     ["X", "group-hover:text-fg"],
     ["Reddit", "group-hover:text-[#FF4500]"],
     ["Discord", "group-hover:text-[#5865F2]"],
+    ["Instagram", "group-hover:text-[#E4405F]"],
+    ["TikTok", "group-hover:text-fg"],
     ["Email", "group-hover:text-accent"],
   ])("renders the %s social icon", (name, expectedClass) => {
     const { container } = render(<SocialIcon name={name} className="custom-icon" />);

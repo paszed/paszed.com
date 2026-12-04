@@ -35,6 +35,16 @@ export const footerSocials = [
     href: "https://x.com/paszed_",
   },
   {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/edvard.pasz/",
+  },
+  {
+    id: "tiktok",
+    label: "TikTok",
+    href: "https://www.tiktok.com/@edvard.pasz",
+  },
+  {
     id: "email",
     label: "Email",
     href: "mailto:edvard@paszed.com",

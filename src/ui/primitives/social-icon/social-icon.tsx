@@ -1,6 +1,6 @@
 import { Mail } from "lucide-react";
 import type { IconType } from "react-icons";
-import { FaLinkedin } from "react-icons/fa6";
+import { FaInstagram, FaLinkedin, FaTiktok } from "react-icons/fa6";
 import {
   SiDiscord,
   SiGithub,
@@ -20,6 +20,8 @@ const icons: Record<string, IconType | typeof Mail> = {
   X: SiX,
   Reddit: SiReddit,
   Discord: SiDiscord,
+  Instagram: FaInstagram,
+  TikTok: FaTiktok,
   Email: Mail,
 };
 
@@ -29,6 +31,8 @@ const colors: Record<string, string> = {
   X: "group-hover:text-fg",
   Reddit: "group-hover:text-[#FF4500]",
   Discord: "group-hover:text-[#5865F2]",
+  Instagram: "group-hover:text-[#E4405F]",
+  TikTok: "group-hover:text-fg",
   Email: "group-hover:text-accent",
 };
 
