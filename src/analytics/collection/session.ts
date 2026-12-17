@@ -8,7 +8,7 @@ export function startSession(path: string): void {
   if (typeof window === "undefined") return;
 
   try {
-    getSessionId();
+    if (!getSessionId()) return;
   } catch {
     return;
   }

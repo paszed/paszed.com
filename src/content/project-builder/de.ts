@@ -4,6 +4,9 @@ export const deProjectBuilder = {
   "title": "Projektkonfigurator",
   "description": "Definieren Sie Ihr Projekt, erkunden Sie die Möglichkeiten und bereiten Sie unsere Zusammenarbeit vor.",
   "steps": {
+    "scope": "Projektumfang",
+    "design": "Gestaltungsrichtung",
+    "details": "Projektdetails",
     "type": "Projektart",
     "objectives": "Ziele",
     "capabilities": "Funktionen",
@@ -160,6 +163,7 @@ export const deProjectBuilder = {
     "manual": "Kopieren Sie die folgende Übersicht in Ihre E-Mail."
   },
   "actions": {
+    "close": "Schließen",
     "save": "Änderungen speichern",
     "cancel": "Abbrechen",
     "confirmReset": "Aktuelles Projekt verwerfen und neu beginnen?",

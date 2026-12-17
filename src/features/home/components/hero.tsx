@@ -41,7 +41,7 @@ export function Hero({ content, locale }: HeroProps) {
               fill
               priority
               sizes="(min-width: 1024px) 440px, 90vw"
-              className="object-cover grayscale"
+              className="object-cover"
             />
           </figure>
         </div>

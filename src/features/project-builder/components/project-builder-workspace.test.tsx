@@ -13,8 +13,6 @@ import { createProjectDraft } from "../domain/draft";
 import {
   appearanceIds,
   colorIds,
-  colorAccentIds,
-  projectCapabilities,
 } from "../domain/catalog";
 import {
   projectBudgetRanges,
@@ -111,6 +109,142 @@ function save() {
 }
 
 describe("Project builder workspace", () => {
+
+  it("opens and dismisses the design preview without changing the draft", () => {
+    setup(completed, "design");
+
+    const trigger = screen.getByRole("button", {
+      name: content.preview.title,
+    });
+
+    trigger.focus();
+    fireEvent.click(trigger);
+
+    let dialog = screen.getByRole("dialog", {
+      name: content.preview.title,
+    });
+
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(within(dialog).getAllByRole("heading", {
+      name: content.preview.title,
+    })).toHaveLength(1);
+
+    const close = within(dialog).getByRole("button", {
+      name: content.actions.close,
+    });
+
+    expect(close).toHaveFocus();
+    expect(within(dialog).getByText(content.preview.disclaimer)).toBeInTheDocument();
+
+    fireEvent.click(close);
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+
+    fireEvent.click(trigger);
+
+    dialog = screen.getByRole("dialog", {
+      name: content.preview.title,
+    });
+
+    fireEvent(dialog, new Event("cancel", { cancelable: true }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(trigger).toHaveFocus();
+
+    expect(choice(content.steps.appearance, content.appearances[appearanceIds[0]]))
+      .toHaveAttribute("aria-pressed", "true");
+  });
+
+  it.each(["web-app", "mobile-app", "community"] as const)(
+    "offers relevant design options for %s and preserves legacy selections",
+    (projectType) => {
+      setup({
+        ...completed,
+        projectType,
+        appearance: "editorial",
+        color: "brand",
+        colorAccent: "secondary",
+      }, "design");
+
+      expect(choice(content.steps.appearance, content.appearances.editorial))
+        .toHaveAttribute("aria-pressed", "true");
+
+      expect(choice(content.steps.color, content.colors.brand))
+        .toHaveAttribute("aria-pressed", "true");
+
+      select(content.steps.appearance, content.appearances.editorial);
+      select(content.steps.color, content.colors.brand);
+
+      expect(within(screen.getByRole("group", {
+        name: content.steps.appearance,
+      })).queryByText(content.appearances.editorial)).not.toBeInTheDocument();
+
+      expect(within(screen.getByRole("group", {
+        name: content.steps.color,
+      })).queryByText(content.colors.brand)).not.toBeInTheDocument();
+
+      select(content.steps.appearance, content.appearances.technical);
+      select(content.steps.color, content.colors.neutral);
+
+      expect(choice(content.steps.appearance, content.appearances.technical))
+        .toHaveAttribute("aria-pressed", "true");
+
+      expect(choice(content.steps.color, content.colors.neutral))
+        .toHaveAttribute("aria-pressed", "true");
+
+      select(content.steps.appearance, content.appearances.technical);
+      select(content.steps.color, content.colors.neutral);
+
+      expect(choice(content.steps.appearance, content.appearances.technical))
+        .toHaveAttribute("aria-pressed", "false");
+
+      expect(choice(content.steps.color, content.colors.neutral))
+        .toHaveAttribute("aria-pressed", "false");
+
+      expect(nextButton()).toBeEnabled();
+
+      next();
+
+      expect(screen.getByRole("heading", {
+        name: content.steps.details,
+      })).toBeInTheDocument();
+    },
+  );
+
+  it("focuses and scrolls the active step heading on navigation", () => {
+    const descriptor = Object.getOwnPropertyDescriptor(
+      HTMLElement.prototype,
+      "scrollIntoView",
+    );
+
+    const scroll = vi.fn();
+
+    Object.defineProperty(HTMLElement.prototype, "scrollIntoView", {
+      configurable: true,
+      value: scroll,
+    });
+
+    try {
+      setup(completed, "type");
+
+      next();
+
+      const heading = screen.getByRole("heading", {
+        name: content.steps.scope,
+      });
+
+      expect(heading).toHaveFocus();
+      expect(scroll).toHaveBeenCalledWith({ block: "start" });
+    } finally {
+      if (descriptor) {
+        Object.defineProperty(HTMLElement.prototype, "scrollIntoView", descriptor);
+      } else {
+        Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+      }
+    }
+  });
+
   it("completes a visual project and prepares the contact handoff", () => {
     setup();
 
@@ -122,45 +256,45 @@ describe("Project builder workspace", () => {
 
     next();
 
-    select(content.steps.objectives, content.objectives["manage-data"]);
-    select(content.steps.objectives, content.objectives["improve-operations"]);
-    select(content.steps.objectives, content.objectives["improve-operations"]);
+    select(content.steps.objectives, content.objectives["generate-leads"]);
+    expect(nextButton()).toBeEnabled();
 
-    next();
-
-    const summary = screen.getByText(content.groups.operations)
-      .closest("summary")!;
-
-    fireEvent.click(summary);
-
-    const capability = projectCapabilities.operations[0];
-
-    select(content.groups.operations, content.capabilities[capability]);
-
-    expect(choice(content.groups.operations, content.capabilities[capability]))
-      .toHaveAttribute("aria-pressed", "true");
-
-    next();
-
+    select(content.steps.objectives, content.objectives["generate-leads"]);
     expect(nextButton()).toBeDisabled();
 
-    select(content.steps.appearance, content.appearances[appearanceIds[0]]);
+    select(content.steps.objectives, content.objectives["generate-leads"]);
+
+    select(content.steps.capabilities, content.capabilities.cms);
+
+    expect(choice(content.steps.capabilities, content.capabilities.cms))
+      .toHaveAttribute("aria-pressed", "true");
+
     next();
 
+    expect(nextButton()).toBeEnabled();
+
+    select(content.steps.appearance, content.appearances[appearanceIds[0]]);
     select(content.steps.color, content.colors[colorIds[0]]);
-    select(content.steps.color, content.accents[colorAccentIds[1]]);
+
     next();
+
+    const materials = screen.getByText(
+      `${content.steps.materials} (${content.fields.optional})`,
+    );
+
+    fireEvent.click(materials);
 
     select(content.steps.materials, content.materials["brand-assets"]);
-    select(content.steps.materials, content.materials.nothing);
 
-    expect(choice(content.steps.materials, content.materials.nothing))
+    expect(choice(content.steps.materials, content.materials["brand-assets"]))
       .toHaveAttribute("aria-pressed", "true");
+
+    select(content.steps.materials, content.materials["brand-assets"]);
+
     expect(choice(content.steps.materials, content.materials["brand-assets"]))
       .toHaveAttribute("aria-pressed", "false");
 
     select(content.steps.materials, content.materials["design-file"]);
-    next();
 
     select(content.steps.delivery, content.timelines["specific-deadline"]);
 
@@ -201,8 +335,6 @@ describe("Project builder workspace", () => {
     select(budgetLabel, delivery.custom);
     expect(amount).toHaveValue("2500");
 
-    next();
-
     const notes = screen.getByLabelText(content.fields.notes, {
       exact: false,
     });
@@ -229,6 +361,8 @@ describe("Project builder workspace", () => {
 
     expect(handoff).not.toBeNull();
     expect(handoff?.brief).toContain(content.types.website);
+    expect(handoff?.brief).toContain(content.objectives["generate-leads"]);
+    expect(handoff?.brief).toContain(content.capabilities.cms);
     expect(handoff?.brief).toContain(content.materials["design-file"]);
     expect(handoff?.brief).toContain("Second requirement.");
   });
@@ -245,20 +379,22 @@ describe("Project builder workspace", () => {
 
     next();
 
-    select(content.steps.objectives, content.objectives["automate-workflows"]);
-    next();
+    const objectives = screen.getByRole("group", {
+      name: content.steps.objectives,
+    });
+
+    fireEvent.click(within(objectives).getAllByRole("button")[0]);
+
     next();
 
     expect(screen.getByRole("heading", {
-      name: content.steps.materials,
+      name: content.steps.details,
     })).toBeInTheDocument();
 
     expect(screen.queryByRole("group", {
       name: content.steps.appearance,
     })).not.toBeInTheDocument();
 
-    next();
-    next();
     next();
 
     expect(screen.getByRole("button", {
@@ -270,7 +406,7 @@ describe("Project builder workspace", () => {
     setup(completed, "review");
 
     fireEvent.click(screen.getByRole("button", {
-      name: content.steps.color,
+      name: content.steps.design,
     }));
 
     expect(screen.queryByRole("button", {
@@ -281,7 +417,7 @@ describe("Project builder workspace", () => {
     save();
 
     fireEvent.click(screen.getByRole("button", {
-      name: content.steps.color,
+      name: content.steps.design,
     }));
 
     expect(choice(content.steps.color, content.colors[colorIds[1]]))
@@ -294,7 +430,7 @@ describe("Project builder workspace", () => {
     }));
 
     fireEvent.click(screen.getByRole("button", {
-      name: content.steps.color,
+      name: content.steps.design,
     }));
 
     expect(choice(content.steps.color, content.colors[colorIds[1]]))
@@ -341,7 +477,7 @@ describe("Project builder workspace", () => {
       budget: "Discuss later",
       timeline: "flexible",
       deadline: getDefaultProjectDeadline(),
-    }, "delivery");
+    }, "details");
 
     expect(screen.getByText("Discuss later")).toBeInTheDocument();
 
@@ -374,7 +510,7 @@ describe("Project builder workspace", () => {
     }));
 
     expect(screen.getByRole("group", {
-      name: content.steps.materials,
+      name: content.steps.appearance,
     })).toBeInTheDocument();
   });
 

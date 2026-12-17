@@ -8,11 +8,16 @@ export type BuildTypeId =
   | "landing-page"
   | "website"
   | "web-app"
+  | "commerce"
+  | "mobile-app"
   | "form"
   | "calculator"
   | "other";
 
 export type BuildFunctionId =
+  | "store-products"
+  | "store-services"
+  | "store-enquiry"
   | "present-product"
   | "present-service"
   | "collect-leads"

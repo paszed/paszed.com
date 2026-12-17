@@ -46,14 +46,9 @@ export function toggleSelection<T extends string>(
 export function getProjectSteps(draft: ProjectDraft): ProjectStepId[] {
   return [
     "type",
-    "objectives",
-    "capabilities",
-    ...(draft.visual === true
-      ? (["appearance", "color"] as const)
-      : []),
-    "materials",
-    "delivery",
-    "requirements",
+    "scope",
+    ...(draft.visual === true ? (["design"] as const) : []),
+    "details",
     "review",
   ];
 }

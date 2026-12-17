@@ -23,13 +23,13 @@ describe("persistent project workspace", () => {
     act(() => first.result.current.next());
 
     const expected = first.result.current.draft;
-    expect(first.result.current.navigation.step).toBe("capabilities");
+    expect(first.result.current.navigation.step).toBe("design");
     expect(localStorage.getItem(PROJECT_WORKSPACE_KEY)).not.toBeNull();
     first.unmount();
 
     const restored = renderHook(() => useProjectBuilder());
     expect(restored.result.current.draft).toEqual(expected);
-    expect(restored.result.current.navigation.step).toBe("capabilities");
+    expect(restored.result.current.navigation.step).toBe("design");
     restored.unmount();
   });
 

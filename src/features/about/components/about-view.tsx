@@ -24,7 +24,7 @@ export function AboutView({ content, locale }: AboutViewProps) {
                 alt={content.profile.name}
                 fill
                 sizes="(min-width: 1024px) 440px, 90vw"
-                className="object-cover object-center grayscale"
+                className="object-cover object-center"
                 priority
               />
             </div>

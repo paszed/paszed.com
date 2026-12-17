@@ -5,6 +5,9 @@ import type {
   ColorAccentId,
   ColorId,
 } from "./specimen-types";
+import type { ProjectCapabilityId } from "../../domain/types";
+import { CommerceComposition } from "./compositions/commerce";
+import { MobileAppComposition } from "./compositions/mobile-app";
 import { CalculatorComposition } from "./compositions/calculator";
 import { OtherComposition } from "./compositions/other";
 import { FormComposition } from "./compositions/form";
@@ -17,6 +20,7 @@ import "./specimen-appearance.css";
 
 type SpecimenProps = {
   buildType: BuildTypeId;
+  capabilities?: readonly ProjectCapabilityId[];
   buildFunction?: BuildFunctionId;
   appearance?: AppearanceId;
   color?: ColorId;
@@ -29,6 +33,7 @@ export function Specimen({
   appearance,
   color,
   colorAccent,
+  capabilities = [],
 }: SpecimenProps) {
   return (
     <div
@@ -38,9 +43,17 @@ export function Specimen({
       style={getSpecimenStyle(appearance, color, colorAccent)}
       className="relative isolate h-full w-full min-h-0 min-w-0 overflow-hidden rounded-[var(--preview-radius)] border border-[var(--specimen-border)] transition-[background-color,border-color,border-radius] duration-200 ease-out"
     >
-      <SpecimenShell>
-        <Composition buildType={buildType} buildFunction={buildFunction} />
-      </SpecimenShell>
+      {buildType === "mobile-app" ? (
+        <MobileAppComposition buildFunction={buildFunction} capabilities={capabilities} />
+      ) : (
+        <SpecimenShell>
+          {buildType === "commerce" ? (
+            <CommerceComposition buildFunction={buildFunction} capabilities={capabilities} />
+          ) : (
+            <Composition buildType={buildType} buildFunction={buildFunction} />
+          )}
+        </SpecimenShell>
+      )}
     </div>
   );
 }
@@ -48,7 +61,10 @@ export function Specimen({
 function Composition({
   buildType,
   buildFunction,
-}: Pick<SpecimenProps, "buildType" | "buildFunction">) {
+}: {
+  buildType: Exclude<BuildTypeId, "commerce" | "mobile-app">;
+  buildFunction?: BuildFunctionId;
+}) {
   switch (buildType) {
     case "landing-page":
       return <LandingComposition buildFunction={buildFunction} />;

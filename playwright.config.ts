@@ -17,14 +17,27 @@ export default defineConfig({
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },
-  webServer: {
-    command: production
-      ? `pnpm exec next start --hostname 127.0.0.1 --port ${port}`
-      : `pnpm dev --hostname 127.0.0.1 --port ${port}`,
-    url: baseURL,
-    reuseExistingServer: false,
-    timeout: 120_000,
-  },
+  webServer: [
+    {
+      command: "pnpm e2e:backend",
+      url: "http://127.0.0.1:3101/health",
+      reuseExistingServer: false,
+      timeout: 30_000,
+    },
+    {
+      command: production
+        ? `pnpm exec next start --hostname 127.0.0.1 --port ${port}`
+        : `pnpm dev --hostname 127.0.0.1 --port ${port}`,
+      url: baseURL,
+      reuseExistingServer: false,
+      timeout: 120_000,
+      env: {
+        SUPABASE_URL: "http://127.0.0.1:3101",
+        NEXT_PUBLIC_SUPABASE_URL: "http://127.0.0.1:3101",
+        SUPABASE_SERVICE_ROLE_KEY: "playwright-local-only",
+      },
+    },
+  ],
   projects: [
     {
       name: "chromium",

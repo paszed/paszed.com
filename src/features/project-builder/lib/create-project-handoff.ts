@@ -52,8 +52,8 @@ export function createProjectHandoff(
     ? ` (${getPreviewAccent(draft.color, draft.colorAccent)})`
     : "";
 
-  const sections = getProjectSummary(draft, content).map(({ step, label, value }) => {
-    switch (step) {
+  const sections = getProjectSummary(draft, content).map(({ field, label, value }) => {
+    switch (field) {
       case "objectives":
         return formatListSection(
           label,

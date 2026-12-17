@@ -79,3 +79,15 @@ it("does not transmit analytics without consent", async () => {
   expect(fetchMock).not.toHaveBeenCalled();
   expect(createEventPayload).not.toHaveBeenCalled();
 });
+
+it("does not deliver an event without a session", async () => {
+  const fetchMock = vi.fn();
+  const error = vi.spyOn(console, "error").mockImplementation(() => {});
+  vi.stubGlobal("fetch", fetchMock);
+  vi.mocked(createEventPayload).mockReturnValueOnce(null);
+
+  await track({ type: "page_view", path: "/" });
+
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(error).not.toHaveBeenCalled();
+});

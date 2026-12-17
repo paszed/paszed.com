@@ -1,9 +1,13 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("server-only", () => ({}));
 vi.mock("@supabase/supabase-js", () => ({ createClient: vi.fn() }));
 
 describe("server Supabase client", () => {
+  beforeEach(() => {
+    vi.stubEnv("SUPABASE_URL", "");
+  });
+
   afterEach(() => {
     vi.unstubAllEnvs();
     vi.resetModules();
@@ -44,4 +48,26 @@ describe("server Supabase client", () => {
     expect(() => getSupabase()).toThrow("Missing Supabase environment variables");
     expect(createClient).not.toHaveBeenCalled();
   });
+});
+
+it("prefers the server-side Supabase URL when configured", async () => {
+  vi.stubEnv("SUPABASE_URL", "http://127.0.0.1:3101");
+  vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
+  vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "local-test-key");
+
+  try {
+    const { getSupabase } = await import("./server");
+    const { createClient } = await import("@supabase/supabase-js");
+
+    getSupabase();
+
+    expect(createClient).toHaveBeenCalledExactlyOnceWith(
+      "http://127.0.0.1:3101",
+      "local-test-key",
+    );
+  } finally {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+    vi.clearAllMocks();
+  }
 });

@@ -54,7 +54,7 @@ describe("Project builder lifecycle", () => {
     expect(result.current.navigation.step).toBe("type");
   });
 
-  it("completes a visual project in the intended order", () => {
+  it("completes a visual project in five stages", () => {
     const { result } = renderHook(useProjectBuilder);
 
     act(() => result.current.updateDraft(
@@ -62,39 +62,28 @@ describe("Project builder lifecycle", () => {
     ));
 
     act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("objectives");
+    expect(result.current.navigation.step).toBe("scope");
+    expect(result.current.navigation.canContinue).toBe(false);
 
     act(() => result.current.patchDraft({
-      objectives: ["manage-data"],
+      objectives: ["generate-leads"],
+      capabilities: ["seo"],
     }));
 
     act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("capabilities");
-
-    act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("appearance");
+    expect(result.current.navigation.step).toBe("design");
+    expect(result.current.navigation.canContinue).toBe(true);
 
     act(() => result.current.patchDraft({
       appearance: appearanceIds[0],
-    }));
-
-    act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("color");
-
-    act(() => result.current.patchDraft({
       color: colorIds[0],
     }));
 
     act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("materials");
-
-    act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("delivery");
-
-    act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("requirements");
+    expect(result.current.navigation.step).toBe("details");
 
     act(() => result.current.patchDraft({
+      materials: ["brand-assets"],
       notes: "Additional project requirements.",
     }));
 
@@ -107,7 +96,8 @@ describe("Project builder lifecycle", () => {
     expect(result.current.navigation.step).toBe("review");
   });
 
-  it("skips visual steps for a nonvisual project", () => {
+
+  it("completes a nonvisual project in four stages", () => {
     const { result } = renderHook(useProjectBuilder);
 
     act(() => result.current.updateDraft(
@@ -115,24 +105,26 @@ describe("Project builder lifecycle", () => {
     ));
 
     act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("objectives");
+    expect(result.current.navigation.step).toBe("scope");
 
     act(() => result.current.patchDraft({
       objectives: ["automate-workflows"],
     }));
 
     act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("capabilities");
+    expect(result.current.navigation.step).toBe("details");
 
-    act(() => result.current.next());
-    expect(result.current.navigation.step).toBe("materials");
-
-    act(() => result.current.goTo("appearance"));
-    expect(result.current.navigation.step).toBe("materials");
+    act(() => result.current.goTo("design"));
+    expect(result.current.navigation.step).toBe("details");
 
     act(() => result.current.back());
-    expect(result.current.navigation.step).toBe("capabilities");
+    expect(result.current.navigation.step).toBe("scope");
+
+    act(() => result.current.next());
+    act(() => result.current.next());
+    expect(result.current.navigation.step).toBe("review");
   });
+
 
   it("restores the current step and choices after remounting", () => {
     const first = renderHook(useProjectBuilder);
@@ -154,7 +146,7 @@ describe("Project builder lifecycle", () => {
 
     const second = renderHook(useProjectBuilder);
 
-    expect(second.result.current.navigation.step).toBe("capabilities");
+    expect(second.result.current.navigation.step).toBe("design");
     expect(second.result.current.draft.projectType).toBe("website");
     expect(second.result.current.draft.objectives).toEqual(["manage-data"]);
     expect(second.result.current.draft.notes).toBe("Keep my work.");
@@ -165,10 +157,10 @@ describe("Project builder lifecycle", () => {
 
     const { result } = renderHook(useProjectBuilder);
 
-    act(() => result.current.goTo("color"));
+    act(() => result.current.goTo("design"));
 
     expect(result.current.editing).toBe(true);
-    expect(result.current.editingStep).toBe("color");
+    expect(result.current.editingStep).toBe("design");
     expect(result.current.displayNavigation.step).toBe("review");
 
     act(() => result.current.patchDraft({
@@ -188,7 +180,7 @@ describe("Project builder lifecycle", () => {
 
     const { result } = renderHook(useProjectBuilder);
 
-    act(() => result.current.goTo("color"));
+    act(() => result.current.goTo("design"));
 
     act(() => result.current.patchDraft({
       color: colorIds[1],
@@ -201,7 +193,7 @@ describe("Project builder lifecycle", () => {
     expect(result.current.draft).toEqual(completeVisualDraft);
   });
 
-  it("resolves newly required design choices before returning to review", () => {
+  it("allows optional design choices after changing to a visual project", () => {
     seedReview(completeNonvisualDraft);
 
     const { result } = renderHook(useProjectBuilder);
@@ -214,18 +206,20 @@ describe("Project builder lifecycle", () => {
 
     act(() => result.current.next());
 
+    expect(result.current.navigation.step).toBe("review");
+    expect(result.current.editing).toBe(false);
+    expect(result.current.draft.projectType).toBe("website");
+    expect(result.current.draft.appearance).toBeNull();
+    expect(result.current.draft.color).toBeNull();
+    expect(result.current.draft.objectives).toEqual(["automate-workflows"]);
+
+    act(() => result.current.goTo("design"));
+
     expect(result.current.editing).toBe(true);
-    expect(result.current.editingStep).toBe("appearance");
-    expect(result.current.displayNavigation.step).toBe("review");
+    expect(result.current.editingStep).toBe("design");
 
     act(() => result.current.patchDraft({
       appearance: appearanceIds[0],
-    }));
-
-    act(() => result.current.next());
-    expect(result.current.editingStep).toBe("color");
-
-    act(() => result.current.patchDraft({
       color: colorIds[0],
     }));
 
@@ -233,16 +227,38 @@ describe("Project builder lifecycle", () => {
 
     expect(result.current.navigation.step).toBe("review");
     expect(result.current.editing).toBe(false);
-    expect(result.current.draft.projectType).toBe("website");
-    expect(result.current.draft.objectives).toEqual(["automate-workflows"]);
+    expect(result.current.draft.color).toBe(colorIds[0]);
   });
+
+  it("resolves incomplete scope before committing a review edit", () => {
+    seedReview(completeVisualDraft);
+
+    const { result } = renderHook(useProjectBuilder);
+
+    act(() => result.current.goTo("type"));
+    act(() => result.current.patchDraft({ objectives: [] }));
+    act(() => result.current.next());
+
+    expect(result.current.editing).toBe(true);
+    expect(result.current.editingStep).toBe("scope");
+    expect(result.current.navigation.canContinue).toBe(false);
+
+    act(() => result.current.patchDraft({
+      objectives: ["generate-leads"],
+    }));
+    act(() => result.current.next());
+
+    expect(result.current.navigation.step).toBe("review");
+    expect(result.current.editing).toBe(false);
+  });
+
 
   it("retains an in-progress review edit after remounting", () => {
     seedReview(completeVisualDraft);
 
     const first = renderHook(useProjectBuilder);
 
-    act(() => first.result.current.goTo("requirements"));
+    act(() => first.result.current.goTo("details"));
 
     act(() => first.result.current.patchDraft({
       notes: "Unsaved change",
@@ -253,7 +269,7 @@ describe("Project builder lifecycle", () => {
     const second = renderHook(useProjectBuilder);
 
     expect(second.result.current.editing).toBe(true);
-    expect(second.result.current.editingStep).toBe("requirements");
+    expect(second.result.current.editingStep).toBe("details");
     expect(second.result.current.draft.notes).toBe("Unsaved change");
 
     act(() => second.result.current.back());

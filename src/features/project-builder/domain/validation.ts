@@ -44,22 +44,15 @@ export function isProjectStepComplete(
   switch (step) {
     case "type":
       return draft.projectType !== null && draft.visual !== null;
-    case "objectives":
+    case "scope":
       return draft.objectives.length > 0;
-    case "capabilities":
+    case "design":
       return true;
-    case "appearance":
-      return draft.appearance !== null;
-    case "color":
-      return draft.color !== null;
-    case "materials":
-      return true;
-    case "delivery":
+    case "details":
       return isValidProjectBudget(draft.budget)
         && (draft.timeline !== "specific-deadline"
-          || isValidProjectDeadline(draft.deadline));
-    case "requirements":
-      return draft.notes.length <= projectLimits.notes
+          || isValidProjectDeadline(draft.deadline))
+        && draft.notes.length <= projectLimits.notes
         && !hasInvalidMultilineText(draft.notes)
         && !hasExcessiveBlankLines(draft.notes);
     case "review":

@@ -36,11 +36,7 @@ export interface ProjectDraft {
 
 export type ProjectStepId =
   | "type"
-  | "objectives"
-  | "capabilities"
-  | "appearance"
-  | "color"
-  | "materials"
-  | "delivery"
-  | "requirements"
+  | "scope"
+  | "design"
+  | "details"
   | "review";

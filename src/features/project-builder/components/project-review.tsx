@@ -19,37 +19,44 @@ export function ProjectReview({ draft, content, onEdit, compact = false, editing
     (entry) => !compact || entry.value !== content.fields.unspecified,
   );
 
+  const stages = [...new Set(entries.map((entry) => entry.step))];
+
   return (
-    <dl className="divide-y divide-border">
-      {entries.map((entry, index) => (
-        <div key={`${entry.step}:${entry.label}`} className={`${compact ? "py-1.5" : "py-2.5"}`}>
-          <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <dt className="text-xs font-semibold uppercase tracking-wide text-fg-muted">
-              {entry.label}
-            </dt>
-            <dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-fg">
-              {entry.value}
-            </dd>
-          </div>
-          {onEdit && !editingStep ? (
-            <button
-              type="button"
-              aria-label={entry.label}
-              onClick={() => onEdit(entry.step)}
-              className="motion-press shrink-0 rounded-sm border border-border p-2.5 text-fg-secondary hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
-            >
-              <EditIcon />
-            </button>
-          ) : null}
-          </div>
-          {editingStep === entry.step
-            && entries.findIndex((item) => item.step === entry.step) === index ? (
-              <dd className="mt-2">{editor}</dd>
+    <div className="divide-y divide-border">
+      {stages.map((step) => (
+        <section key={step} className={compact ? "py-2" : "py-4"}>
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="font-semibold text-fg">{content.steps[step]}</h3>
+            {onEdit && !editingStep ? (
+              <button
+                type="button"
+                aria-label={content.steps[step]}
+                data-analytics-id={`project-builder.review.edit.${step}`}
+                onClick={() => onEdit(step)}
+                className="motion-press flex size-11 shrink-0 items-center justify-center rounded-sm border border-border text-fg-secondary hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-accent"
+              >
+                <EditIcon />
+              </button>
             ) : null}
-        </div>
+          </div>
+
+          <dl className="mt-3 space-y-3">
+            {entries.filter((entry) => entry.step === step).map((entry) => (
+              <div key={entry.field}>
+                <dt className="text-xs font-medium text-fg-muted">
+                  {entry.label}
+                </dt>
+                <dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-fg">
+                  {entry.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+
+          {editingStep === step ? <div className="mt-4">{editor}</div> : null}
+        </section>
       ))}
-    </dl>
+    </div>
   );
 }
 

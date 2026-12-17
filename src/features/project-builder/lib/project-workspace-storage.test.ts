@@ -74,7 +74,7 @@ describe("Stored project workspace parsing", () => {
       editing: completed,
     };
 
-    expect(parseProjectWorkspace(JSON.stringify(value))).toEqual(value);
+    expect(parseProjectWorkspace(JSON.stringify(value))).toEqual({ ...value, current: "details" });
   });
 
   it("recovers an unavailable step to the earliest incomplete step", () => {
@@ -96,6 +96,41 @@ describe("Stored project workspace parsing", () => {
     }))).toEqual({
       draft: completed,
       current: "review",
+      editing: null,
+    });
+  });
+});
+
+
+describe("Legacy project step migration", () => {
+  const visual = {
+    ...createProjectDraft(),
+    projectType: "website",
+    visual: true,
+    objectives: ["generate-leads"],
+  };
+
+  it.each([
+    ["objectives", "scope"],
+    ["capabilities", "scope"],
+    ["appearance", "design"],
+    ["color", "design"],
+    ["materials", "details"],
+    ["delivery", "details"],
+    ["requirements", "details"],
+    ["type", "type"],
+    ["scope", "scope"],
+    ["design", "design"],
+    ["details", "details"],
+    ["review", "review"],
+  ])("migrates %s to %s without losing project data", (current, expected) => {
+    expect(parseProjectWorkspace(JSON.stringify({
+      draft: visual,
+      current,
+      editing: null,
+    }))).toEqual({
+      draft: visual,
+      current: expected,
       editing: null,
     });
   });

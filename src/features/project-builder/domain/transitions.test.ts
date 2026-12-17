@@ -115,19 +115,19 @@ describe("Project transitions", () => {
 describe("Project navigation", () => {
   it("starts at the first valid step for an unavailable route", () => {
     const draft = selectProjectType(createProjectDraft(), "automation");
-    const navigation = getProjectNavigation(draft, "appearance");
+    const navigation = getProjectNavigation(draft, "design");
 
     expect(navigation.step).toBe("type");
     expect(navigation.previous).toBeNull();
     expect(navigation.position).toBe(0);
-    expect(canVisitProjectStep(draft, "appearance")).toBe(false);
+    expect(canVisitProjectStep(draft, "design")).toBe(false);
   });
 
   it("does not allow incomplete required steps to be skipped", () => {
     const draft = createProjectDraft();
 
     expect(canVisitProjectStep(draft, "type")).toBe(true);
-    expect(canVisitProjectStep(draft, "objectives")).toBe(false);
+    expect(canVisitProjectStep(draft, "scope")).toBe(false);
     expect(canVisitProjectStep(draft, "review")).toBe(false);
   });
 
@@ -140,12 +140,7 @@ describe("Project navigation", () => {
       selectProjectType(createProjectDraft(), "automation"),
     );
 
-    expect(visual).toContain("appearance");
-    expect(visual).toContain("color");
-    expect(nonvisual).not.toContain("appearance");
-    expect(nonvisual).not.toContain("color");
-    expect(visual.length).toBe(nonvisual.length + 2);
-    expect(visual.at(-1)).toBe("review");
-    expect(nonvisual.at(-1)).toBe("review");
+    expect(visual).toEqual(["type", "scope", "design", "details", "review"]);
+    expect(nonvisual).toEqual(["type", "scope", "details", "review"]);
   });
 });

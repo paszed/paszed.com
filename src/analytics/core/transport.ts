@@ -4,9 +4,13 @@ import { getBrowserContext } from "../context/browser";
 import { getSessionId } from "../session";
 
 export function createEventPayload(event: TrackEventInput) {
+  const sessionId = getSessionId();
+
+  if (!sessionId) return null;
+
   return {
     id: crypto.randomUUID(),
-    sessionId: getSessionId(),
+    sessionId,
     source: "browser" as const,
     timestamp: new Date().toISOString(),
     ...event,
@@ -23,7 +27,10 @@ export function sendEventBeacon(event: TrackEventInput): boolean {
       return false;
     }
 
-    const payload = JSON.stringify(createEventPayload(event));
+    const eventPayload = createEventPayload(event);
+    if (!eventPayload) return false;
+
+    const payload = JSON.stringify(eventPayload);
     return navigator.sendBeacon(
       "/api/analytics",
       new Blob([payload], { type: "application/json" }),

@@ -2,7 +2,19 @@ import { formatProjectBudget } from "./budget";
 import type { ProjectBuilderContent } from "../content";
 import type { ProjectDraft, ProjectStepId } from "./types";
 
+type ProjectSummaryField =
+  | "type"
+  | "objectives"
+  | "capabilities"
+  | "appearance"
+  | "color"
+  | "materials"
+  | "delivery"
+  | "budget"
+  | "requirements";
+
 export interface ProjectSummaryEntry {
+  field: ProjectSummaryField;
   step: ProjectStepId;
   label: string;
   value: string;
@@ -15,17 +27,20 @@ export function getProjectSummary(
   const empty = content.fields.unspecified;
   const entries: ProjectSummaryEntry[] = [
     {
+      field: "type",
       step: "type",
       label: content.steps.type,
       value: draft.projectType ? content.types[draft.projectType] : empty,
     },
     {
-      step: "objectives",
+      field: "objectives",
+      step: "scope",
       label: content.steps.objectives,
       value: draft.objectives.map((id) => content.objectives[id]).join(", ") || empty,
     },
     {
-      step: "capabilities",
+      field: "capabilities",
+      step: "scope",
       label: content.steps.capabilities,
       value: draft.capabilities.map((id) => content.capabilities[id]).join(", ") || empty,
     },
@@ -34,12 +49,14 @@ export function getProjectSummary(
   if (draft.visual === true) {
     entries.push(
       {
-        step: "appearance",
+        field: "appearance",
+        step: "design",
         label: content.steps.appearance,
         value: draft.appearance ? content.appearances[draft.appearance] : empty,
       },
       {
-        step: "color",
+        field: "color",
+        step: "design",
         label: content.steps.color,
         value: draft.color
           ? `${content.colors[draft.color]} / ${content.accents[draft.colorAccent]}`
@@ -50,12 +67,14 @@ export function getProjectSummary(
 
   entries.push(
     {
-      step: "materials",
+      field: "materials",
+      step: "details",
       label: content.steps.materials,
       value: draft.materials.map((id) => content.materials[id]).join(", ") || empty,
     },
     {
-      step: "delivery",
+      field: "delivery",
+      step: "details",
       label: content.steps.delivery,
       value: [
         draft.timeline ? content.timelines[draft.timeline] : empty,
@@ -63,12 +82,14 @@ export function getProjectSummary(
       ].filter(Boolean).join(" / "),
     },
     {
-      step: "delivery",
+      field: "budget",
+      step: "details",
       label: content.fields.budget,
       value: formatProjectBudget(draft.budget) || empty,
     },
     {
-      step: "requirements",
+      field: "requirements",
+      step: "details",
       label: content.fields.notes,
       value: draft.notes.trim() || empty,
     },

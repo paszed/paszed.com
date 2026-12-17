@@ -41,7 +41,7 @@ describe("createEventPayload", () => {
       path: "/",
       context: { locale: "en", trafficClass: "human" },
     });
-    expect(Number.isNaN(Date.parse(payload.timestamp))).toBe(false);
+    expect(Number.isNaN(Date.parse(payload?.timestamp ?? ""))).toBe(false);
     expect(getSessionId).toHaveBeenCalledOnce();
     expect(getBrowserContext).toHaveBeenCalledOnce();
   });
@@ -52,7 +52,7 @@ describe("createEventPayload", () => {
       context: { locale: "hu" },
     } as Parameters<typeof createEventPayload>[0];
 
-    expect(createEventPayload(event).context).toEqual({
+    expect(createEventPayload(event)?.context).toEqual({
       locale: "hu",
       trafficClass: "human",
     });
@@ -104,4 +104,20 @@ it("does not transmit beacons without consent", () => {
   expect(sendEventBeacon(input)).toBe(false);
   expect(sendBeacon).not.toHaveBeenCalled();
   expect(getSessionId).not.toHaveBeenCalled();
+});
+
+it("does not create an event without a session", () => {
+  vi.mocked(getSessionId).mockReturnValueOnce(null);
+
+  expect(createEventPayload(input)).toBeNull();
+  expect(getBrowserContext).not.toHaveBeenCalled();
+});
+
+it("does not send a beacon without a session", () => {
+  const sendBeacon = vi.fn();
+  vi.stubGlobal("navigator", { sendBeacon });
+  vi.mocked(getSessionId).mockReturnValueOnce(null);
+
+  expect(sendEventBeacon(input)).toBe(false);
+  expect(sendBeacon).not.toHaveBeenCalled();
 });

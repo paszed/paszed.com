@@ -22,6 +22,13 @@ const variants = {
     "dashboard", "customer-portal", "internal-tool",
     "data-manager", "booking-scheduling", "tracker-workflow",
   ],
+  commerce: [
+    "store-products", "store-services", "store-enquiry",
+  ],
+  "mobile-app": [
+    "dashboard", "customer-portal", "internal-tool",
+    "data-manager", "booking-scheduling", "tracker-workflow",
+  ],
   form: [
     "contact-information", "application-information", "onboarding",
     "questionnaire", "signup", "request",
@@ -59,7 +66,12 @@ describe("Project preview compositions", () => {
           expect(specimen).toBeInTheDocument();
           expect(specimen).toHaveAttribute("data-appearance", "minimal");
           expect(specimen).toHaveAttribute("data-color", "neutral");
-          expect(specimen?.querySelector(".specimen-content")).not.toBeEmptyDOMElement();
+          if (buildType === "mobile-app") {
+            expect(specimen).not.toBeEmptyDOMElement();
+            expect(specimen).toHaveTextContent(/\S/);
+          } else {
+            expect(specimen?.querySelector(".specimen-content")).not.toBeEmptyDOMElement();
+          }
         },
       );
     });
@@ -107,9 +119,9 @@ describe("Project preview resolution", () => {
   it.each([
     ["landing-page", "landing-page"],
     ["website", "website"],
-    ["commerce", "website"],
+    ["commerce", "commerce"],
     ["web-app", "web-app"],
-    ["mobile-app", "web-app"],
+    ["mobile-app", "mobile-app"],
     ["community", "web-app"],
     ["form", "form"],
     ["calculator", "calculator"],
@@ -140,5 +152,92 @@ describe("Project preview resolution", () => {
     render(<ProjectPreview draft={createProjectDraft()} content={content} />);
 
     expect(screen.getByText(content.empty)).toBeInTheDocument();
+  });
+});
+
+
+describe("Project preview capability integration", () => {
+  const content = getProjectBuilder("en").preview;
+
+  it("shows a product storefront for commerce projects", () => {
+    render(<ProjectPreview
+      content={content}
+      draft={{
+        ...createProjectDraft(),
+        projectType: "commerce",
+        visual: true,
+        objectives: ["sell-products"],
+      }}
+    />);
+
+    expect(screen.getByText("Studio essentials")).toBeInTheDocument();
+    expect(screen.queryByText("Order summary")).not.toBeInTheDocument();
+    expect(screen.queryByText("Membership")).not.toBeInTheDocument();
+  });
+
+  it("shows services, checkout and membership when selected", () => {
+    render(<ProjectPreview
+      content={content}
+      draft={{
+        ...createProjectDraft(),
+        projectType: "commerce",
+        visual: true,
+        objectives: ["sell-services"],
+        capabilities: ["cart-checkout", "subscriptions"],
+      }}
+    />);
+
+    expect(screen.getByText("Find the right service")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Consultation" })).toBeInTheDocument();
+    expect(screen.getByText("Order summary")).toBeInTheDocument();
+    expect(screen.getByText("Checkout")).toBeInTheDocument();
+    expect(screen.getByText("Membership")).toBeInTheDocument();
+  });
+
+  it("supports checkout when payments are requested independently", () => {
+    render(<ProjectPreview
+      content={content}
+      draft={{
+        ...createProjectDraft(),
+        projectType: "commerce",
+        visual: true,
+        capabilities: ["payments"],
+      }}
+    />);
+
+    expect(screen.getByText("Checkout")).toBeInTheDocument();
+  });
+
+  it("renders selected mobile application capabilities", () => {
+    const { container } = render(<ProjectPreview
+      content={content}
+      draft={{
+        ...createProjectDraft(),
+        projectType: "mobile-app",
+        visual: true,
+        capabilities: ["authentication", "payments", "subscriptions"],
+      }}
+    />);
+
+    expect(screen.getByText("Overview")).toBeInTheDocument();
+    expect(screen.getByText("View payment methods")).toBeInTheDocument();
+    expect(screen.getByText("Manage membership")).toBeInTheDocument();
+    expect(container.querySelector("header .lucide-user-round"))
+      .toBeInTheDocument();
+  });
+
+  it("omits unselected mobile application capabilities", () => {
+    render(<ProjectPreview
+      content={content}
+      draft={{
+        ...createProjectDraft(),
+        projectType: "mobile-app",
+        visual: true,
+      }}
+    />);
+
+    expect(screen.getByText("Overview")).toBeInTheDocument();
+    expect(screen.queryByText("View payment methods")).not.toBeInTheDocument();
+    expect(screen.queryByText("Manage membership")).not.toBeInTheDocument();
   });
 });

@@ -4,6 +4,9 @@ export const huProjectBuilder = {
   "title": "Projektkonfigurátor",
   "description": "Határozza meg projektjét, fedezze fel a lehetőségeket, és készítse elő az együttműködést.",
   "steps": {
+    "scope": "Projekt hatóköre",
+    "design": "Arculati irány",
+    "details": "Projekt részletei",
     "type": "Projekt típusa",
     "objectives": "Célok",
     "capabilities": "Funkciók",
@@ -160,6 +163,7 @@ export const huProjectBuilder = {
     "manual": "Másolja az alábbi összefoglalót az e-mailjébe."
   },
   "actions": {
+    "close": "Bezárás",
     "save": "Módosítások mentése",
     "cancel": "Mégse",
     "confirmReset": "Elveti a jelenlegi projektet és újrakezdi?",

@@ -14,8 +14,8 @@ describe("Project summary", () => {
       entry.value === content.fields.unspecified,
     )).toBe(true);
 
-    expect(summary.some(entry => entry.step === "appearance")).toBe(false);
-    expect(summary.some(entry => entry.step === "color")).toBe(false);
+    expect(summary.some(entry => entry.field === "appearance")).toBe(false);
+    expect(summary.some(entry => entry.field === "color")).toBe(false);
   });
 
   it("represents incomplete visual selections", () => {
@@ -25,10 +25,10 @@ describe("Project summary", () => {
       visual: true,
     }, content);
 
-    expect(summary.find(entry => entry.step === "appearance")?.value)
+    expect(summary.find(entry => entry.field === "appearance")?.value)
       .toBe(content.fields.unspecified);
 
-    expect(summary.find(entry => entry.step === "color")?.value)
+    expect(summary.find(entry => entry.field === "color")?.value)
       .toBe(content.fields.unspecified);
   });
 
@@ -47,10 +47,10 @@ describe("Project summary", () => {
       notes: "  Project requirements.  ",
     }, content);
 
-    expect(summary.find(entry => entry.step === "appearance")?.value)
+    expect(summary.find(entry => entry.field === "appearance")?.value)
       .toBe(content.appearances[appearanceIds[0]]);
 
-    expect(summary.find(entry => entry.step === "color")?.value)
+    expect(summary.find(entry => entry.field === "color")?.value)
       .toContain(content.colors[colorIds[0]]);
 
     expect(summary.find(entry => entry.label === content.steps.delivery)?.value)
@@ -59,7 +59,7 @@ describe("Project summary", () => {
     expect(summary.find(entry => entry.label === content.fields.budget)?.value)
       .toBe("Discuss later");
 
-    expect(summary.find(entry => entry.step === "requirements")?.value)
+    expect(summary.find(entry => entry.field === "requirements")?.value)
       .toBe("Project requirements.");
   });
 });

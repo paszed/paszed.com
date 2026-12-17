@@ -58,6 +58,23 @@ export function isStoredProjectDraft(value: unknown): value is ProjectDraft {
     && text(value.notes, projectLimits.notes);
 }
 
+function migrateProjectStep(value: unknown): unknown {
+  switch (value) {
+    case "objectives":
+    case "capabilities":
+      return "scope";
+    case "appearance":
+    case "color":
+      return "design";
+    case "materials":
+    case "delivery":
+    case "requirements":
+      return "details";
+    default:
+      return value;
+  }
+}
+
 export function parseProjectWorkspace(raw: string | null): ProjectWorkspaceState | null {
   if (!raw) return null;
 
@@ -70,7 +87,7 @@ export function parseProjectWorkspace(raw: string | null): ProjectWorkspaceState
     const incomplete = steps.find(
       (step) => step !== "review" && !isProjectStepComplete(step, draft),
     );
-    const current = steps.find((step) => step === value.current)
+    const current = steps.find((step) => step === migrateProjectStep(value.current))
       ?? incomplete
       ?? "review";
 

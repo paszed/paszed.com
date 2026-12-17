@@ -55,3 +55,13 @@ describe("startSession", () => {
     expect(track).not.toHaveBeenCalled();
   });
 });
+
+it("does not start a session without a session identifier", () => {
+  vi.mocked(getSessionId).mockReturnValueOnce(null);
+
+  startSession("/en");
+
+  expect(track).not.toHaveBeenCalled();
+  expect(readAnalyticsStorage).not.toHaveBeenCalled();
+  expect(writeAnalyticsStorage).not.toHaveBeenCalled();
+});

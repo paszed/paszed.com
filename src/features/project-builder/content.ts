@@ -14,7 +14,17 @@ import type {
 export interface ProjectBuilderContent {
   title: string;
   description: string;
-  steps: Record<ProjectStepId, string>;
+  steps: Record<
+    ProjectStepId
+      | "objectives"
+      | "capabilities"
+      | "appearance"
+      | "color"
+      | "materials"
+      | "delivery"
+      | "requirements",
+    string
+  >;
   types: Record<ProjectTypeId, string>;
   typeDescriptions: Record<ProjectTypeId, string>;
   objectives: Record<ProjectObjectiveId, string>;
@@ -45,6 +55,7 @@ export interface ProjectBuilderContent {
     save: string;
     cancel: string;
     confirmReset: string;
+    close: string;
   };
   fields: {
     visual: string;

@@ -4,6 +4,9 @@ export const enProjectBuilder = {
   "title": "Project Builder",
   "description": "Define your project, explore its possibilities and prepare a brief for our conversation.",
   "steps": {
+    "scope": "Project scope",
+    "design": "Design direction",
+    "details": "Project details",
     "type": "Project type",
     "objectives": "Objectives",
     "capabilities": "Capabilities",
@@ -160,6 +163,7 @@ export const enProjectBuilder = {
     "manual": "Copy the brief below and include it in your email."
   },
   "actions": {
+    "close": "Close",
     "save": "Save changes",
     "cancel": "Cancel",
     "confirmReset": "Discard your current project and start over?",

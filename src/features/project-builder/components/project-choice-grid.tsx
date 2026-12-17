@@ -30,7 +30,7 @@ export function ProjectChoiceGrid<T extends string>({
   );
 
   return (
-    <div role="group" aria-label={label} className={`grid gap-2 ${simple ? "grid-cols-[repeat(auto-fit,minmax(min(100%,155px),1fr))]" : "grid-cols-1"}`}>
+    <div role="group" aria-label={label} className={`grid gap-1.5 sm:gap-2 ${simple ? "grid-cols-[repeat(auto-fit,minmax(min(100%,155px),1fr))]" : "grid-cols-1"}`}>
       {options.map((option) => {
         const active = selected.includes(option.id);
         const Icon = option.icon;
@@ -42,7 +42,7 @@ export function ProjectChoiceGrid<T extends string>({
             aria-pressed={active}
             onClick={() => onSelect(option.id)}
             className={[
-              "motion-press flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-sm border px-2.5 py-2 text-left",
+              "motion-press flex min-h-11 min-w-0 items-center justify-between gap-2 rounded-sm border px-2.5 py-1.5 text-left sm:py-2",
               "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent",
               active
                 ? "border-accent bg-accent/10"
@@ -67,7 +67,7 @@ export function ProjectChoiceGrid<T extends string>({
             <span className="min-w-0 flex-1">
               <span className="block break-words text-sm font-medium leading-5 text-fg">{option.label}</span>
               {option.description ? (
-                <span className="mt-0.5 block text-xs leading-5 text-fg-secondary">
+                <span className="mt-0.5 block text-xs leading-4 text-fg-secondary">
                   {option.description}
                 </span>
               ) : null}

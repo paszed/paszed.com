@@ -36,3 +36,20 @@ describe("getSessionId", () => {
     expect(getSessionId()).toBe(sessionId);
   });
 });
+
+it("returns null when session storage cannot be accessed", () => {
+  vi.spyOn(window, "sessionStorage", "get").mockImplementation(() => {
+    throw new DOMException("Storage unavailable", "SecurityError");
+  });
+
+  expect(getSessionId()).toBeNull();
+});
+
+it("returns null when a session cannot be persisted", () => {
+  vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+    throw new DOMException("Storage unavailable", "QuotaExceededError");
+  });
+
+  expect(getSessionId()).toBeNull();
+  expect(window.sessionStorage.getItem(SESSION_KEY)).toBeNull();
+});
