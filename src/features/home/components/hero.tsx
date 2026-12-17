@@ -14,7 +14,7 @@ export function Hero({ content, locale }: HeroProps) {
   return (
     <section className="border-b border-border">
       <Container>
-        <div className="grid min-h-[var(--site-viewport-height)] content-start items-center gap-6 py-6 sm:content-center sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
+        <div className="grid min-h-[var(--site-viewport-height)] content-start items-center gap-6 py-6 sm:content-center sm:gap-12 sm:py-16 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
           <div className="motion-enter min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
               {content.eyebrow}
@@ -34,14 +34,14 @@ export function Hero({ content, locale }: HeroProps) {
               {content.primaryCta.label}
             </ButtonLink>
           </div>
-          <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface lg:mr-0">
+          <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
             <ManagedImage
               src="/images/portrait.jpg"
               alt="Edvard Pasz"
               fill
               priority
               sizes="(min-width: 1024px) 440px, 90vw"
-              className="object-cover"
+              className="object-cover object-center"
             />
           </figure>
         </div>

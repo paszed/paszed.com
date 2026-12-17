@@ -17,7 +17,7 @@ export function AboutView({ content, locale }: AboutViewProps) {
     <div>
       <section className="border-b border-border">
         <Container className="site-viewport justify-center py-10 sm:py-16">
-          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+          <div className="grid items-center gap-10 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
             <div className="ui-media-frame relative order-2 mx-auto lg:order-1 aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
               <ManagedImage
                 src="/images/portrait.jpg"
