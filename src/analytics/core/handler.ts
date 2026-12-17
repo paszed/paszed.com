@@ -5,7 +5,7 @@ import { normalizeReferrer } from "@/analytics/core/referrer";
 import { isValidAnalyticsContext } from "@/analytics/core/validation";
 
 import type { AnalyticsContext, AnalyticsEventType } from "@/analytics/events/types";
-import { supabase } from "@/lib/supabase/server";
+import { getSupabase } from "@/lib/supabase/server";
 
 const EVENT_TYPES = new Set<AnalyticsEventType>([
   "session_start", "session_resume", "heartbeat", "session_end",
@@ -89,37 +89,44 @@ export async function handleAnalyticsPost(request: Request) {
 
   const context = event.context;
 
-  const { data: accepted, error } = await supabase.rpc("ingest_analytics_event", {
-    p_event: {
-    id: event.id,
-    session_id: event.sessionId,
-    source: "browser",
-    type: event.type,
-    path: event.path,
-    previous_path: event.previousPath ?? null,
-    locale: context?.locale ?? null,
-    referrer: normalizeReferrer(context?.referrer),
-    viewport_width: context?.viewport?.width ?? null,
-    viewport_height: context?.viewport?.height ?? null,
-    user_agent: context?.userAgent ?? null,
-    traffic_class: context?.trafficClass ?? null,
-    metadata: context?.metadata ?? null,
-    occurred_at: event.timestamp,
-    created_at: new Date().toISOString(),
-    },
-  });
+  try {
+    const { data: accepted, error } = await getSupabase().rpc("ingest_analytics_event", {
+      p_event: {
+      id: event.id,
+      session_id: event.sessionId,
+      source: "browser",
+      type: event.type,
+      path: event.path,
+      previous_path: event.previousPath ?? null,
+      locale: context?.locale ?? null,
+      referrer: normalizeReferrer(context?.referrer),
+      viewport_width: context?.viewport?.width ?? null,
+      viewport_height: context?.viewport?.height ?? null,
+      user_agent: context?.userAgent ?? null,
+      traffic_class: context?.trafficClass ?? null,
+      metadata: context?.metadata ?? null,
+      occurred_at: event.timestamp,
+      created_at: new Date().toISOString(),
+      },
+    });
 
-  if (error) {
-    console.error("[analytics]", error);
-    return NextResponse.json({ ok: false }, { status: 500 });
-  }
+    if (error) {
+      console.error("[analytics]", error);
+      return NextResponse.json({ ok: false }, { status: 500 });
+    }
 
-  if (!accepted) {
+    if (!accepted) {
+      return NextResponse.json(
+        { ok: false, error: "rate_limited" },
+        { status: 429, headers: { "Retry-After": "60" } },
+      );
+    }
+
+    return NextResponse.json({ ok: true });
+  } catch {
     return NextResponse.json(
-      { ok: false, error: "rate_limited" },
-      { status: 429, headers: { "Retry-After": "60" } },
+      { ok: false, error: "analytics_unavailable" },
+      { status: 503 },
     );
   }
-
-  return NextResponse.json({ ok: true });
 }

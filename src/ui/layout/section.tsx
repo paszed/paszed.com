@@ -10,9 +10,9 @@ interface SectionProps extends HTMLAttributes<HTMLElement> {
 }
 
 const sizeClasses: Record<SectionSize, string> = {
-  sm: "py-16 sm:py-20 lg:py-24",
-  md: "py-20 sm:py-24 lg:py-32",
-  lg: "py-24 sm:py-28 lg:py-36",
+  sm: "py-12 sm:py-16 lg:py-20",
+  md: "py-16 sm:py-20 lg:py-28",
+  lg: "py-20 sm:py-24 lg:py-32",
 };
 
 export function Section({

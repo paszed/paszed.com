@@ -10,16 +10,11 @@ interface FooterBrandProps {
 
 export function FooterBrand({ content, locale }: FooterBrandProps) {
   return (
-    <div className="flex min-w-0 flex-col items-start lg:max-w-sm">
+    <div className="flex min-w-0 flex-col items-start gap-3 lg:max-w-sm">
       <BrandWordmark
+        size="large"
         href={localizePath("/", locale)}
-        className="text-xl sm:text-2xl"
       />
-
-      <p className="mt-5 text-xl font-black tracking-tight text-fg">
-        {content.brand.description}
-      </p>
-
       <FooterPreferences label={content.preferencesLabel} />
     </div>
   );

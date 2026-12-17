@@ -4,21 +4,26 @@ import { brand } from "./brand";
 import { BrandWordmark } from "./brand-wordmark";
 
 describe("BrandWordmark", () => {
-  it("renders the default home link and split wordmark", () => {
+  it("renders the emblem and wordmark in an accessible home link", () => {
     render(<BrandWordmark />);
     const link = screen.getByRole("link", { name: "Paszed home" });
     expect(link).toHaveAttribute("href", "/");
-    expect(link).toHaveClass("inline-flex");
     expect(link).toHaveTextContent(brand.wordmark);
-    expect(link.querySelectorAll("span")[0]).toHaveTextContent(brand.wordmark.slice(0, -1));
-    expect(link.querySelectorAll("span")[1]).toHaveTextContent(brand.wordmark.slice(-1));
+    expect(link.querySelector("[aria-hidden=true]")).toHaveClass("bg-accent");
+    expect(link.querySelector("[aria-hidden=true]")).toHaveClass("size-10");
+  });
+
+  it("supports the large brand variant", () => {
+    render(<BrandWordmark size="large" />);
+    const link = screen.getByRole("link", { name: "Paszed home" });
+    expect(link.querySelector("[aria-hidden=true]")).toHaveClass("size-14");
+    expect(link).toHaveTextContent(brand.wordmark);
   });
 
   it("accepts a localized href and custom className", () => {
     render(<BrandWordmark href="/de" className="custom-wordmark" />);
-    expect(screen.getByRole("link", { name: "Paszed home" }))
-      .toHaveAttribute("href", "/de");
-    expect(screen.getByRole("link", { name: "Paszed home" }))
-      .toHaveClass("custom-wordmark");
+    const link = screen.getByRole("link", { name: "Paszed home" });
+    expect(link).toHaveAttribute("href", "/de");
+    expect(link).toHaveClass("custom-wordmark");
   });
 });

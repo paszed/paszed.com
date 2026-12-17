@@ -17,6 +17,12 @@ export const projects = {
   feedchamps: {
     slug: "feedchamps",
     artwork: "/projects/feedchamps.svg",
+    artworkLight: "/projects/feedchamps-light.svg",
+    artworkBackground: {
+      light: "#F5F7F9",
+      dark: "#080F17",
+    },
+    artworkClassName: "h-[65%] w-auto",
     website: "https://feedchamps.com",
   },
   human50: {
@@ -32,6 +38,12 @@ export const projects = {
   notafund: {
     slug: "notafund",
     artwork: "/projects/notafund.svg",
+    artworkLight: "/projects/notafund-light.svg",
+    artworkBackground: {
+      light: "#F0EEE7",
+      dark: "#20211F",
+    },
+    artworkClassName: "h-auto w-[84%]",
     website: "https://notafund.com",
   },
   "foundation-js": {

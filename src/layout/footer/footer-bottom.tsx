@@ -1,15 +1,19 @@
 import { site } from "@/config/site";
-import type { FooterContent } from "@/content/footer/types";
+import type { Locale } from "@/i18n";
+import { CookiePreferences } from "@/features/privacy/components/cookie-preferences";
 
-export function FooterBottom({ content }: { content: FooterContent }) {
-  const copyright = content.bottom.copyright
-    .replace("{year}", String(new Date().getFullYear()))
-    .replace("{owner}", site.owner);
+import { FooterClock } from "./footer-clock";
 
+export function FooterBottom({ locale }: { locale: Locale }) {
   return (
-    <div className="grid gap-5 border-t border-border py-7 text-xs text-fg-muted sm:grid-cols-2 sm:items-center">
-      <span>{copyright}</span>
-      <span className="sm:text-right">{content.bottom.tagline}</span>
+    <div className="grid items-center gap-4 border-t border-border py-6 text-sm text-fg-muted sm:grid-cols-3">
+      <span className="text-center sm:text-left">
+        © {new Date().getFullYear()} {site.owner}
+      </span>
+      <div className="flex justify-center">
+        <CookiePreferences locale={locale} />
+      </div>
+      <FooterClock locale={locale} />
     </div>
   );
 }

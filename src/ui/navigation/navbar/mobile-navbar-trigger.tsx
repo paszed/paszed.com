@@ -20,9 +20,9 @@ export function MobileNavbarTrigger({
       aria-label={isOpen ? "Close navigation" : "Open navigation"}
       aria-expanded={isOpen}
       onClick={() => onOpenChange(!isOpen)}
-      className="inline-flex size-10 items-center justify-center rounded-lg text-fg-secondary transition-colors duration-200 hover:bg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+      className="inline-flex size-11 items-center justify-center rounded-sm border border-border text-fg transition-colors duration-200 hover:bg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >
-      <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+      <Icon aria-hidden="true" className="size-6" strokeWidth={1.75} />
     </button>
   );
 }

@@ -13,6 +13,12 @@ export interface Project {
   slug: string;
   website?: string;
   artwork?: string;
+  artworkLight?: string;
+  artworkBackground?: {
+    light: string;
+    dark: string;
+  };
+  artworkClassName?: string;
   title: string;
   tagline: string;
   summary: string;
@@ -35,4 +41,10 @@ export interface Project {
 
 interface ProjectLink { label: string; href: string; }
 
-export type ProjectContent = Omit<Project, "website" | "artwork">;
+export type ProjectContent = Omit<Project,
+  | "website"
+  | "artwork"
+  | "artworkLight"
+  | "artworkBackground"
+  | "artworkClassName"
+>;

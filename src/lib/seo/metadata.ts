@@ -3,6 +3,12 @@ import type { Metadata } from "next";
 import { site } from "@/config/site";
 import { locales, localizePath, type Locale } from "@/i18n";
 
+const socialLocales = {
+  en: "en_US",
+  de: "de_AT",
+  hu: "hu_HU",
+} as const;
+
 interface PageMetadataOptions {
   title: string;
   description: string;
@@ -42,16 +48,15 @@ export function createPageMetadata({
       siteName: site.name,
       title: pageTitle,
       description,
-      locale: {
-        en: "en_US",
-        de: "de_DE",
-        hu: "hu_HU",
-      }[locale],
+      locale: socialLocales[locale],
+      alternateLocale: locales
+        .filter((language) => language !== locale)
+        .map((language) => socialLocales[language]),
       images: [{
         url: "/brand/share-card.png",
         width: 1200,
         height: 630,
-        alt: `${site.owner} — ${title}`,
+        alt: site.owner,
       }],
     },
     twitter: {

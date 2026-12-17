@@ -1,15 +1,16 @@
+import { readAnalyticsStorage, writeAnalyticsStorage } from "../core/storage";
 import { track } from "../core/client";
 
 const HISTORY_INDEX_KEY = "paszed:analytics:history-index";
 
 function getHistoryIndex(): number {
-  const value = window.sessionStorage.getItem(HISTORY_INDEX_KEY);
+  const value = readAnalyticsStorage(HISTORY_INDEX_KEY);
   const index = value ? Number(value) : 0;
   return Number.isFinite(index) ? index : 0;
 }
 
 function setHistoryIndex(index: number): void {
-  window.sessionStorage.setItem(HISTORY_INDEX_KEY, String(index));
+  writeAnalyticsStorage(HISTORY_INDEX_KEY, String(index));
 }
 
 export function startNavigationTracking(): () => void {
@@ -36,9 +37,10 @@ export function startNavigationTracking(): () => void {
   }
 
   window.history.pushState = function pushState(state, unused, url) {
-    currentIndex += 1;
+    const nextIndex = currentIndex + 1;
+    originalPushState(stampState(state, nextIndex), unused, url);
+    currentIndex = nextIndex;
     setHistoryIndex(currentIndex);
-    return originalPushState(stampState(state, currentIndex), unused, url);
   };
 
   window.history.replaceState = function replaceState(state, unused, url) {

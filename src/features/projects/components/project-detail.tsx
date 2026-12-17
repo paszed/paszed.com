@@ -1,5 +1,8 @@
 "use client";
 
+import { Container } from "@/ui/layout/container";
+
+
 import type { Project } from "../types/project";
 import type { ProjectsContent } from "../types/projects";
 import { useDiscovery } from "@/analytics";
@@ -21,14 +24,14 @@ function ContentSection({
 }) {
   return (
     <section className="border-b border-border">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12 lg:px-8 lg:py-24">
+      <Container className="grid gap-10 py-16 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12 lg:py-24">
         <Eyebrow>{title}</Eyebrow>
         <div className="max-w-3xl space-y-5 text-lg leading-8 text-fg-secondary">
           {items.map((item) => (
             <p key={item}>{item}</p>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -49,19 +52,19 @@ function CardSection({
 
   return (
     <section ref={discoveryRef} className="border-b border-border">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12 lg:px-8 lg:py-24">
+      <Container className="grid gap-10 py-16 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12 lg:py-24">
         <Eyebrow>{title}</Eyebrow>
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="site-grid sm:grid-cols-2">
           {items.map((item) => (
             <div
               key={item}
-              className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-fg-muted"
+              className="rounded-sm border border-border bg-surface p-5 transition-colors hover:border-fg-muted"
             >
               <p className="mt-4 text-sm leading-7">{item}</p>
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
@@ -70,7 +73,7 @@ export function ProjectDetail({ project, labels }: ProjectDetailProps) {
   return (
     <article>
       <header className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-6 lg:px-8 lg:py-32">
+        <Container className="py-24 lg:py-32">
           <Eyebrow>{project.category}</Eyebrow>
           <h1 className="mt-6 max-w-5xl text-5xl font-semibold tracking-[-0.055em] sm:text-6xl lg:text-8xl lg:leading-[0.95]">
             {project.title}
@@ -89,14 +92,14 @@ export function ProjectDetail({ project, labels }: ProjectDetailProps) {
               </span>
             ) : null}
           </div>
-        </div>
+        </Container>
       </header>
 
       {project.media?.[0] ? (
         <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8 lg:py-16">
+          <Container className="py-10 lg:py-16">
             <ProjectMedia media={project.media[0]} priority />
-          </div>
+          </Container>
         </section>
       ) : null}
 
@@ -127,13 +130,13 @@ export function ProjectDetail({ project, labels }: ProjectDetailProps) {
       {project.roadmap ? <CardSection title={labels.roadmap} items={project.roadmap} /> : null}
 
       <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-6 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12 lg:px-8 lg:py-24">
+        <Container className="grid gap-10 py-16 lg:grid-cols-[0.6fr_1.4fr] lg:gap-12 lg:py-24">
           <Eyebrow>{labels.technology}</Eyebrow>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="site-grid sm:grid-cols-2">
             {project.technologies.map((technology) => (
               <div
                 key={technology.name}
-                className="rounded-xl border border-border bg-surface p-5 transition-colors hover:border-fg-muted"
+                className="rounded-sm border border-border bg-surface p-5 transition-colors hover:border-fg-muted"
               >
                 <div className="flex items-center gap-3">
                   <TechnologyIcon
@@ -148,7 +151,7 @@ export function ProjectDetail({ project, labels }: ProjectDetailProps) {
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
     </article>

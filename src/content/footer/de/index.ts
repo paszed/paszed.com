@@ -1,10 +1,6 @@
 import type { FooterContent } from "../types";
 
 export const deFooter: FooterContent = {
-  brand: {
-    description: "Software mit Biss.",
-  },
-
   navigation: {
     title: "Navigation",
     labels: {
@@ -18,12 +14,8 @@ export const deFooter: FooterContent = {
   preferencesLabel: "Einstellungen",
 
   social: {
-    title: "Kontakt",
+    title: "Soziale Medien",
     ariaLabel: "Social-Media-Links",
   },
 
-  bottom: {
-    copyright: "© {year} {owner}. Alle Rechte vorbehalten.",
-    tagline: "Software mit Biss.",
-  },
 };

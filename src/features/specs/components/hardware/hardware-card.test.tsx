@@ -1,4 +1,4 @@
-import { act, render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { HardwareCard } from "./hardware-card";
 
@@ -100,7 +100,7 @@ describe("HardwareCard", () => {
     expect(screen.getByRole("heading", { level: 3, name: "Mac mini" })).toBeInTheDocument();
     expect(screen.getByText("M4 / 16 GB")).toBeInTheDocument();
     expect(screen.getByText("Primary development machine.")).toBeInTheDocument();
-    expect(screen.getByText("3D model")).toBeInTheDocument();
+    expect(screen.getByText("Preview unavailable")).toBeInTheDocument();
     expect(screen.queryByTestId("hardware-scene")).not.toBeInTheDocument();
     expect(observers).toHaveLength(0);
   });
@@ -108,7 +108,7 @@ describe("HardwareCard", () => {
   it("waits until a model card enters the viewport", () => {
     render(<HardwareCard {...hardware} model="/models/mac-mini.glb" />);
 
-    expect(screen.getByText("3D model loading on view")).toBeInTheDocument();
+    expect(screen.getByText("3D preview loads when visible")).toBeInTheDocument();
     expect(screen.queryByTestId("hardware-scene")).not.toBeInTheDocument();
     expect(observers).toHaveLength(1);
     expect(observers[0].options).toEqual({ rootMargin: "200px 0px" });
@@ -160,6 +160,22 @@ describe("HardwareCard", () => {
     expect(observers[0].disconnect).toHaveBeenCalledOnce();
   });
 
+  it("loads the preview without IntersectionObserver support", async () => {
+    vi.stubGlobal("IntersectionObserver", undefined);
 
+    try {
+      render(<HardwareCard {...hardware} model="/models/mac-mini.glb" />);
+
+      await waitFor(() => {
+        expect(screen.getByTestId("hardware-scene")).toHaveAttribute(
+          "data-src", "/models/mac-mini.glb",
+        );
+      });
+
+      expect(observers).toHaveLength(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 
 });

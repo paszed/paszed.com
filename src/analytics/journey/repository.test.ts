@@ -7,7 +7,7 @@ const { fromMock } = vi.hoisted(() => ({
 }));
 
 vi.mock("@/lib/supabase/server", () => ({
-  supabase: { from: fromMock },
+  getSupabase: () => ({ from: fromMock }),
 }));
 
 import { readJourneyEvents } from "./repository";

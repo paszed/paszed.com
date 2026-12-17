@@ -1,6 +1,7 @@
-import { render, waitFor } from "@testing-library/react";
+import { setAnalyticsEnabled } from "@/privacy/analytics-policy";
+import { act, render, waitFor } from "@testing-library/react";
 import { StrictMode } from "react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { usePathname } from "next/navigation";
 
 import { AnalyticsProvider } from "./analytics-provider";
@@ -21,9 +22,15 @@ describe("AnalyticsProvider", () => {
   }));
 
   beforeEach(() => {
+    setAnalyticsEnabled(true);
     vi.clearAllMocks();
     startGlobalAnalytics.mockReturnValue(vi.fn());
     startRouteAnalytics.mockReturnValue(vi.fn());
+  });
+
+  afterEach(() => {
+    window.localStorage.removeItem("paszed:privacy:analytics");
+    window.sessionStorage.clear();
   });
 
   it("starts global and route tracking and cleans both up", async () => {
@@ -222,4 +229,123 @@ describe("AnalyticsProvider", () => {
 
     expect(recordRouteAnalytics).toHaveBeenCalledOnce();
   });
+
+  it("does not load analytics without consent", async () => {
+    window.localStorage.removeItem("paszed:privacy:analytics");
+    vi.mocked(usePathname).mockReturnValue("/en");
+
+    render(<AnalyticsProvider loadLifecycle={loadLifecycle} />);
+    await act(async () => {});
+
+    expect(loadLifecycle).not.toHaveBeenCalled();
+    expect(startGlobalAnalytics).not.toHaveBeenCalled();
+    expect(startRouteAnalytics).not.toHaveBeenCalled();
+  });
+
+  it("stops analytics on withdrawal and restarts on consent", async () => {
+    vi.mocked(usePathname).mockReturnValue("/en");
+
+    const globalStop = vi.fn();
+    const routeStop = vi.fn();
+
+    startGlobalAnalytics.mockReturnValue(globalStop);
+    startRouteAnalytics.mockReturnValue(routeStop);
+
+    render(<AnalyticsProvider loadLifecycle={loadLifecycle} />);
+
+    await waitFor(() => {
+      expect(startGlobalAnalytics).toHaveBeenCalledOnce();
+      expect(startRouteAnalytics).toHaveBeenCalledOnce();
+    });
+
+    act(() => {
+      setAnalyticsEnabled(false);
+    });
+
+    expect(globalStop).toHaveBeenCalledOnce();
+    expect(routeStop).toHaveBeenCalledOnce();
+
+    act(() => {
+      setAnalyticsEnabled(true);
+    });
+
+    await waitFor(() => {
+      expect(startGlobalAnalytics).toHaveBeenCalledTimes(2);
+      expect(startRouteAnalytics).toHaveBeenCalledTimes(2);
+    });
+
+    expect(recordRouteAnalytics).toHaveBeenLastCalledWith("/en", null);
+  });
+
+
+  it.each(["sync", "async"] as const)(
+    "preserves website content when lifecycle loading fails: %s",
+    async (mode) => {
+      vi.mocked(usePathname).mockReturnValue("/en");
+
+      const failingLoad = vi.fn(() => {
+        const error = new Error("Analytics unavailable");
+        if (mode === "sync") throw error;
+        return Promise.reject(error);
+      });
+
+      const { getByText } = render(
+        <>
+          <AnalyticsProvider loadLifecycle={failingLoad} />
+          <main>Website content</main>
+        </>,
+      );
+
+      await act(async () => {});
+
+      expect(failingLoad).toHaveBeenCalledTimes(2);
+      expect(getByText("Website content")).toBeInTheDocument();
+      expect(startGlobalAnalytics).not.toHaveBeenCalled();
+      expect(startRouteAnalytics).not.toHaveBeenCalled();
+    },
+  );
+
+  it("preserves website content when tracker initialization fails", async () => {
+    vi.mocked(usePathname).mockReturnValue("/en");
+
+    startGlobalAnalytics.mockImplementationOnce(() => {
+      throw new Error("Global analytics unavailable");
+    });
+
+    const { getByText } = render(
+      <>
+        <AnalyticsProvider loadLifecycle={loadLifecycle} />
+        <main>Website content</main>
+      </>,
+    );
+
+    await act(async () => {});
+
+    expect(getByText("Website content")).toBeInTheDocument();
+    expect(startRouteAnalytics).toHaveBeenCalledWith("/en");
+  });
+
+  it("contains cleanup failures during unmount", async () => {
+    vi.mocked(usePathname).mockReturnValue("/en");
+
+    const routeStop = vi.fn();
+
+    startGlobalAnalytics.mockReturnValueOnce(() => {
+      throw new Error("Cleanup unavailable");
+    });
+
+    startRouteAnalytics.mockReturnValueOnce(routeStop);
+
+    const { unmount } = render(
+      <AnalyticsProvider loadLifecycle={loadLifecycle} />,
+    );
+
+    await waitFor(() => {
+      expect(startRouteAnalytics).toHaveBeenCalledOnce();
+    });
+
+    expect(() => unmount()).not.toThrow();
+    expect(routeStop).toHaveBeenCalledOnce();
+  });
+
 });

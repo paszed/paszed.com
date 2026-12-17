@@ -1,3 +1,4 @@
+import { getContact } from "@/content/contact";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { Footer } from "@/layout/footer/footer";
@@ -5,6 +6,7 @@ import { ContactView } from "@/features/contact/components/contact-view";
 import { footerNavigation, footerSocials } from "@/config/footer";
 import { site } from "@/config/site";
 import { getFooter } from "@/content/footer";
+import { getLegalNavigation } from "@/content/legal/navigation";
 import { localizePath } from "@/i18n";
 
 const analytics = vi.hoisted(() => ({
@@ -36,10 +38,9 @@ describe("Footer", () => {
     render(<Footer locale={locale} />);
 
     const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByRole("heading", { name: content.preferencesLabel })).toBeInTheDocument();
+    expect(within(footer).getByRole("group", { name: content.preferencesLabel })).toBeInTheDocument();
     expect(within(footer).getByTestId("language-switcher")).toBeInTheDocument();
     expect(within(footer).getByTestId("theme-toggle")).toBeInTheDocument();
-    expect(within(footer).getAllByText(content.brand.description).length).toBeGreaterThan(0);
     expect(within(footer).getByRole("link", { name: "Paszed home" })).toHaveAttribute(
       "href", localizePath("/", locale),
     );
@@ -55,11 +56,24 @@ describe("Footer", () => {
       expect(anchor).toHaveAttribute("data-analytics-id", `footer.navigation.${link.id}`);
     }
 
-    const copyright = content.bottom.copyright
-      .replace("{year}", String(new Date().getFullYear()))
-      .replace("{owner}", site.owner);
-    expect(within(footer).getByText(copyright)).toBeInTheDocument();
-    expect(within(footer).getAllByText(content.bottom.tagline).length).toBeGreaterThan(0);
+    expect(within(footer).getByText(
+      `© ${new Date().getFullYear()} ${site.owner}`,
+    )).toBeInTheDocument();
+
+    expect(within(footer).getByRole("link", {
+      name: "Paszed home",
+    })).toHaveTextContent(/^PASZED$/);
+
+    const legal = getLegalNavigation(locale);
+    const legalNavigation = within(footer).getByRole("navigation", {
+      name: legal.shell.navigationLabel,
+    });
+
+    for (const page of legal.pages) {
+      expect(within(legalNavigation).getByRole("link", {
+        name: page.label,
+      })).toHaveAttribute("href", page.href);
+    }
   });
 
   it.each(["en", "de", "hu"] as const)("renders social links and external-link attributes for %s", (locale) => {
@@ -84,6 +98,28 @@ describe("Footer", () => {
     }
   });
 
+  it.each(["en", "de", "hu"] as const)("renders direct contact links for %s", (locale) => {
+    render(<Footer locale={locale} />);
+
+    const email = screen.getByRole("link", { name: "Email" });
+    expect(email).toHaveAttribute("href", `mailto:${site.email}`);
+    expect(email).toHaveAttribute("data-analytics-id", "footer.contact.email");
+    expect(email).not.toHaveAttribute("target");
+
+    const discord = screen.getByRole("link", { name: "Discord" });
+    expect(discord).toHaveAttribute("href", site.discordUrl);
+    expect(discord).toHaveAttribute("target", "_blank");
+    expect(discord).toHaveAttribute("rel", "noopener noreferrer");
+    expect(discord).toHaveAttribute("data-analytics-id", "footer.contact.discord");
+
+    const socials = screen.getByRole("navigation", {
+      name: getFooter(locale).social.ariaLabel,
+    });
+
+    expect(within(socials).queryByRole("link", { name: "Email" })).not.toBeInTheDocument();
+    expect(within(socials).queryByRole("link", { name: "Discord" })).not.toBeInTheDocument();
+  });
+
   it("tracks GitHub clicks without tracking other social links as GitHub clicks", () => {
     render(<Footer locale="en" />);
     const navigation = screen.getByRole("navigation", {
@@ -95,7 +131,7 @@ describe("Footer", () => {
     expect(analytics.trackGithubClick).toHaveBeenCalledExactlyOnceWith(github!.href);
 
     fireEvent.click(within(navigation).getByRole("link", { name: "LinkedIn" }));
-    fireEvent.click(within(navigation).getByRole("link", { name: "Email" }));
+    fireEvent.click(screen.getByRole("link", { name: "Email" }));
     expect(analytics.trackGithubClick).toHaveBeenCalledTimes(1);
   });
 });
@@ -106,19 +142,10 @@ describe("ContactView", () => {
   });
 
   it("renders both email links and tracks each CTA independently", () => {
-    const content = {
-      eyebrow: "Contact",
-      title: "Get in touch",
-      description: "Contact details",
-      emailLabel: "Email address",
-      email: "hello@example.com",
-      availability: "Available for projects.",
-      sendEmailLabel: "Send an email",
-    };
+    const content = getContact("en");
     render(<ContactView content={content} />);
 
     expect(screen.getByText(content.emailLabel)).toBeInTheDocument();
-    expect(screen.getByText(content.availability)).toBeInTheDocument();
 
     const address = screen.getByRole("link", { name: content.email });
     const send = screen.getByRole("link", { name: content.sendEmailLabel });

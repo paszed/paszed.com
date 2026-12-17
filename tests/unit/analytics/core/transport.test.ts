@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { setAnalyticsEnabled } from "@/privacy/analytics-policy";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { createEventPayload, sendEventBeacon } from "../../../../src/analytics/core/transport";
 import { getBrowserContext } from "../../../../src/analytics/context/browser";
 import { getSessionId } from "../../../../src/analytics/session";
@@ -15,8 +16,14 @@ const input = {
   path: "/",
 } as Parameters<typeof createEventPayload>[0];
 
+beforeEach(() => {
+  setAnalyticsEnabled(true);
+});
+
 afterEach(() => {
   vi.unstubAllGlobals();
+  setAnalyticsEnabled(false);
+  window.localStorage.removeItem("paszed:privacy:analytics");
   vi.restoreAllMocks();
   vi.clearAllMocks();
 });
@@ -87,4 +94,14 @@ describe("sendEventBeacon", () => {
     vi.stubGlobal("navigator", { sendBeacon: vi.fn().mockReturnValue(false) });
     expect(sendEventBeacon(input)).toBe(false);
   });
+});
+
+it("does not transmit beacons without consent", () => {
+  setAnalyticsEnabled(false);
+  const sendBeacon = vi.fn();
+  vi.stubGlobal("navigator", { sendBeacon });
+
+  expect(sendEventBeacon(input)).toBe(false);
+  expect(sendBeacon).not.toHaveBeenCalled();
+  expect(getSessionId).not.toHaveBeenCalled();
 });

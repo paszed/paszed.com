@@ -1,8 +1,4 @@
 export interface FooterContent {
-  brand: {
-    description: string;
-  };
-
   navigation: {
     title: string;
     labels: {
@@ -20,8 +16,4 @@ export interface FooterContent {
     ariaLabel: string;
   };
 
-  bottom: {
-    copyright: string;
-    tagline: string;
-  };
 }

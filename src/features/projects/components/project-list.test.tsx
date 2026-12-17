@@ -50,7 +50,7 @@ describe("ProjectList", () => {
     const { container } = render(
       <ProjectList projects={[]} locale="en" labels={labels} />,
     );
-    expect(container.querySelector(".grid")).not.toBeNull();
+    expect(container.querySelector(".site-grid")).not.toBeNull();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
 
@@ -63,6 +63,8 @@ describe("ProjectList", () => {
 
     const link = screen.getByRole("link", { name: /Argus cockpit/ });
     expect(link).toHaveAttribute("href", href);
+    expect(link).not.toHaveAttribute("target");
+    expect(link).not.toHaveAttribute("rel");
     expect(screen.getByRole("heading", { name: "Argus cockpit" })).toBeInTheDocument();
     expect(screen.getByText("A digital systems cockpit.")).toBeInTheDocument();
     expect(screen.getByText("In development")).toBeInTheDocument();
@@ -104,11 +106,6 @@ describe("ProjectList artwork variants", () => {
   const variants = [
     ["feedchamps", "h-[65%]", "w-auto"],
     ["notafund", "h-auto", "w-[84%]"],
-    ["oxheaded", "h-[78%]", "w-auto"],
-    ["1bucksoft", "h-[78%]", "w-auto"],
-    ["human50", "h-[76%]", "w-auto"],
-    ["mrrmarkets", "h-[88%]", "w-auto"],
-    ["vaeluma", "h-[48%]", "w-auto"],
   ] as const;
 
   it.each(variants)("renders the correct artwork for %s", (slug, height, width) => {
@@ -122,12 +119,28 @@ describe("ProjectList artwork variants", () => {
       />,
     );
 
-    const artwork = screen.getByRole("img", {
+    const artwork = screen.getAllByRole("img", {
       name: `${slug} brand artwork`,
     });
 
-    expect(artwork).toHaveClass(height, width);
+    expect(artwork).toHaveLength(2);
+
+    const dark = artwork.find((image) =>
+      image.classList.contains("project-artwork-dark"),
+    );
+    const light = artwork.find((image) =>
+      image.classList.contains("project-artwork-light"),
+    );
+
+    expect(new URL(dark!.getAttribute("src")!, document.baseURI).href)
+      .toBe(new URL(config.artwork!, document.baseURI).href);
+    expect(new URL(light!.getAttribute("src")!, document.baseURI).href)
+      .toBe(new URL(config.artworkLight!, document.baseURI).href);
+    expect(dark).toHaveClass(height, width);
+    expect(light).toHaveClass(height, width);
     expect(screen.getByRole("link")).toHaveAttribute("href", config.website);
+    expect(screen.getByRole("link")).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link")).toHaveAttribute("rel", "noopener noreferrer");
   });
 
   it("renders artwork for projects beyond the priority positions", () => {
@@ -136,7 +149,7 @@ describe("ProjectList artwork variants", () => {
         projects={[
           { ...project, ...projectConfig.feedchamps },
           { ...project, ...projectConfig.notafund },
-          { ...project, ...projectConfig.vaeluma, title: "Vaeluma" },
+          { ...project, slug: "third-project", title: "Third project", artwork: "/projects/feedchamps.svg" },
         ]}
         locale="en"
         labels={labels}
@@ -145,7 +158,19 @@ describe("ProjectList artwork variants", () => {
 
     expect(screen.getAllByRole("link")).toHaveLength(3);
     expect(
-      screen.getByRole("img", { name: "Vaeluma brand artwork" }),
+      screen.getByRole("img", { name: "Third project brand artwork" }),
     ).toBeInTheDocument();
   });
+});
+
+it("uses default sizing for light artwork without a custom class", () => {
+  render(
+    <ProjectList
+      projects={[{ ...project, artworkLight: "/brand/mark.svg" }]}
+      locale="en"
+      labels={labels}
+    />,
+  );
+  const artwork = screen.getByAltText("Argus cockpit brand artwork");
+  expect(artwork).toHaveClass("project-artwork-light", "h-[65%]", "w-auto");
 });

@@ -1,13 +1,12 @@
+import { Container } from "@/ui/layout/container";
+import { PageHeader } from "@/ui/patterns/page-header";
+import { ProjectList } from "@/features/projects/components/project-list";
 import { describe, expect, it } from "vitest";
 import { getProjects } from "@/content/projects";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import ProjectsPage, { generateMetadata } from "./page";
 
-const descriptions = {
-  en: "I’m preparing a selection of work to share here.",
-  de: "Ich bereite eine Auswahl meiner Arbeiten vor, die ich hier vorstellen werde.",
-  hu: "Hamarosan bemutatok itt néhány munkámat.",
-} as const;
+
 
 describe("localized projects page", () => {
   it.each(["en", "de", "hu"] as const)(
@@ -15,13 +14,30 @@ describe("localized projects page", () => {
       expect(await generateMetadata({ params: Promise.resolve({ locale }) }))
         .toEqual(createPageMetadata({
           title: getProjects(locale).title,
-          description: descriptions[locale],
+          description: getProjects(locale).description,
           path: "/projects",
           locale,
         }));
       const page = await ProjectsPage({ params: Promise.resolve({ locale }) });
-      expect(page?.type).toBe("div");
-      expect(page?.props.children).toHaveLength(4);
+      expect(page?.type).toBe(Container);
+      expect(page?.props.children).toHaveLength(2);
+
+      const [header, list] = page!.props.children;
+      const content = getProjects(locale);
+
+      expect(header.type).toBe(PageHeader);
+      expect(header.props).toMatchObject({
+        eyebrow: content.eyebrow,
+        title: content.title,
+        description: content.description,
+      });
+
+      expect(list.type).toBe(ProjectList);
+      expect(list.props).toMatchObject({
+        projects: content.projects,
+        locale,
+        labels: content.labels,
+      });
     },
   );
 

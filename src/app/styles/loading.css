@@ -1,0 +1,16 @@
+/* Paszed signature loading animation */
+@keyframes paszed-mark-spin {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+.paszed-loading-mark {
+  animation: paszed-mark-spin 1.8s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paszed-loading-mark {
+    animation: none;
+  }
+}

@@ -1,4 +1,4 @@
 export const brand = {
   name: "Paszed",
-  wordmark: "paszed_",
+  wordmark: "PASZED",
 } as const;

@@ -20,9 +20,9 @@ describe("SpecsContactSection", () => {
   ] as const)("renders the localized CTA for %s", (locale: Locale, href) => {
     render(<SpecsContactSection contact={contact} locale={locale} />);
 
-    expect(screen.getByText("Get in touch")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 2, name: "Build something together." })).toBeInTheDocument();
-    expect(screen.getByText("Discuss a project or collaboration.")).toBeInTheDocument();
+    expect(screen.getByText(getAbout(locale).contact.eyebrow, { selector: "p" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: `${getAbout(locale).contact.lead} ${getAbout(locale).contact.emphasis}` })).toBeInTheDocument();
+    expect(screen.getByText(getAbout(locale).contact.description)).toBeInTheDocument();
 
     const link = screen.getByRole("link", { name: getAbout(locale).contact.cta });
     expect(link).toHaveAttribute("href", href);

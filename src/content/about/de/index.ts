@@ -1,48 +1,45 @@
 import type { AboutContent } from "@/features/about/types";
 
 export const deAbout: AboutContent = {
-  eyebrow: "Über mich",
-  title: "Edvard Pasz — Softwareentwickler",
-  introduction:
-    "Ich entwickle Webanwendungen, Backend-Systeme und Entwicklerwerkzeuge und interessiere mich dafür, wie das gesamte System zusammenspielt.",
-  profile: {
-    name: "Edvard Pasz",
-    role: "Softwareentwickler / Builder",
-    bio: [
-      "Ich entwickle Webanwendungen, Backend-Systeme und Entwicklerwerkzeuge. Mich interessiert, wie die einzelnen Teile zusammenspielen — von der Benutzeroberfläche bis zur Infrastruktur dahinter.",
-      "Ich arbeite mich lieber durch ein Problem, teste Ideen und verstehe die Abwägungen, bevor ich mich auf eine Architektur festlege.",
-    ],
+  "eyebrow": "Über mich",
+  "title": "Über Edvard Pasz",
+  "introduction": "Unabhängiger Softwareentwickler in Wien mit Interesse an Technologie, Unternehmertum und den Ideen, die unsere Welt prägen.",
+  "profile": {
+    "name": "Edvard Pasz",
+    "role": "Software und Unternehmertum",
+    "bio": [
+      "Ich bin unabhängiger Softwareentwickler in Wien. Meine Arbeit dreht sich um digitale Produkte, neue Ideen und das Verständnis dafür, wie Dinge funktionieren.",
+      "Neben Software interessieren mich Unternehmertum, Wirtschaft, Geschichte und das Zusammenspiel von Technologie und Gesellschaft."
+    ]
   },
-  perspective: {
-    eyebrow: "Perspektive",
-    lead: "Ich will das gesamte",
-    emphasis: "System verstehen",
-    description:
-      "Die Benutzeroberfläche, die Daten, die Architektur, die Infrastruktur — und die Entscheidungen, die alles verbinden. Jeder Teil beeinflusst die Möglichkeiten der anderen.",
+  "perspective": {
+    "eyebrow": "Perspektive",
+    "lead": "Angetrieben von",
+    "emphasis": "Neugier",
+    "description": "Ich beschäftige mich gerne mit unbekannten Themen, hinterfrage Annahmen und verbinde Ideen aus unterschiedlichen Disziplinen. Tiefes Verständnis ist oft der Ausgangspunkt für etwas Wertvolles."
   },
-  work: {
-    eyebrow: "Die Arbeit",
-    title: "Bauen. Verstehen. Verbessern.",
-    lead: "Bauen. Verstehen.",
-    emphasis: "Verbessern",
-    paragraphs: [
-      "Meine Arbeit bewegt sich zwischen Produkten, internen Systemen, Entwicklerwerkzeugen und Automatisierung. Mich interessieren die Verbindungen zwischen ihnen, nicht nur einzelne Funktionen.",
-      "Ich mache aus einem unklaren Problem gerne etwas Konkretes: eine funktionierende Umsetzung, die sich testen, hinterfragen und verbessern lässt.",
-    ],
+  "work": {
+    "eyebrow": "Meine Arbeit",
+    "title": "Von der Idee zur Wirklichkeit",
+    "lead": "Von der Idee",
+    "emphasis": "zur Wirklichkeit",
+    "paragraphs": [
+      "Meine Arbeit umfasst digitale Produkte, Softwareinfrastruktur und Entwicklerwerkzeuge. Ich begleite Ideen gerne von ihren Anfängen über die Gestaltung bis zur technischen Umsetzung.",
+      "Besonders interessieren mich der Aufbau unabhängiger Unternehmen und die Entwicklung von Produkten, die langfristigen Mehrwert schaffen."
+    ]
   },
-  principle: {
-    eyebrow: "Engineering",
-    lead: "Komplexität muss",
-    emphasis: "ihren Platz verdienen",
-    description:
-      "Jede Abstraktion, Abhängigkeit und zusätzliche Komponente sollte ein echtes Problem lösen. Zuständigkeiten müssen klar sein, die maßgebliche Datenquelle eindeutig und zusätzliche Komplexität begründet.",
+  "principle": {
+    "eyebrow": "Grundsätze",
+    "lead": "Substanz",
+    "emphasis": "statt Schein",
+    "description": "Ich schätze Unabhängigkeit, intellektuelle Aufrichtigkeit und handwerkliche Qualität. Gute Arbeit entsteht durch Verständnis, Verantwortung für die Details und kontinuierliche Verbesserung."
   },
-  contact: {
-    eyebrow: "Zusammenarbeit",
-    title: "Du suchst jemanden, der über die Oberfläche hinausdenkt?",
-    lead: "Du suchst jemanden, der",
-    emphasis: "über die Oberfläche hinausdenkt?",
-    description: "Erzähl mir, woran du arbeitest und wo du nicht weiterkommst. Wir schauen uns das Problem gemeinsam an.",
-    cta: "Projekt besprechen",
-  },
+  "contact": {
+    "eyebrow": "Korrespondenz",
+    "title": "Kontakt aufnehmen",
+    "lead": "Kontakt",
+    "emphasis": "aufnehmen",
+    "description": "Ich freue mich über berufliche Anfragen, Zusammenarbeit und interessante Gespräche.",
+    "cta": "Kontakt"
+  }
 };

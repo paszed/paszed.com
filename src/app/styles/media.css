@@ -1,0 +1,33 @@
+.ui-managed-image[data-image-state="failed"] {
+  background: var(--muted);
+  color: var(--fg-secondary);
+  font-size: 0.875rem;
+}
+
+.ui-media-frame {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ui-media-frame:has(.ui-managed-image[data-image-state="loading"]:not(.project-artwork-light):not(.project-artwork-dark))::before,
+html:not(.dark) .ui-media-frame:has(.project-artwork-light[data-image-state="loading"])::before,
+.dark .ui-media-frame:has(.project-artwork-dark[data-image-state="loading"])::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  z-index: -1;
+  background: var(--muted);
+  animation: media-loading 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes media-loading {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-media-frame::before { animation: none !important; }
+}

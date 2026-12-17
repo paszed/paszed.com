@@ -11,6 +11,10 @@ vi.mock("next/font/google", () => ({
     fontMock("Inter", options);
     return { variable: "font-sans" };
   },
+  Bodoni_Moda: (options: unknown) => {
+    fontMock("Bodoni_Moda", options);
+    return { variable: "font-editorial" };
+  },
   JetBrains_Mono: (options: unknown) => {
     fontMock("JetBrains_Mono", options);
     return { variable: "font-mono" };
@@ -51,14 +55,16 @@ describe("LocaleLayout", () => {
     );
   });
 
-  it("applies both font families to the document", async () => {
+  it("applies all three font families to the document", async () => {
     const layout = await LocaleLayout({
       children: <p>Page content</p>,
       params: Promise.resolve({ locale: "en" }),
     });
 
     expect(layout).not.toBeNull();
-    expect(layout?.props.className).toBe("font-sans font-mono");
+    expect(layout?.props.className.split(" ")).toEqual(
+      expect.arrayContaining(["font-sans", "font-editorial", "font-mono"]),
+    );
   });
 
   it.each(locales)("renders the %s document and application shell", async (locale) => {
@@ -71,7 +77,7 @@ describe("LocaleLayout", () => {
 
     expect(document.documentElement).toHaveAttribute("lang", locale);
     expect(document.documentElement).toHaveClass(
-      "font-sans", "font-mono",
+      "font-sans", "font-editorial", "font-mono",
     );
     expect(screen.getByTestId("theme-provider")).toContainElement(
       screen.getByTestId("mobile-navigation-provider"),
@@ -84,12 +90,12 @@ describe("LocaleLayout", () => {
     expect(screen.getByTestId("footer")).toHaveAttribute("data-locale", locale);
   });
 
-  it("returns null for an unsupported locale", async () => {
-    const layout = await LocaleLayout({
+  it("rejects an unsupported locale with a 404", async () => {
+    await expect(LocaleLayout({
       children: <p>Should not render</p>,
       params: Promise.resolve({ locale: "unsupported" }),
+    })).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
     });
-
-    expect(layout).toBeNull();
   });
 });

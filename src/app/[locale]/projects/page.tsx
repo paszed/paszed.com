@@ -1,3 +1,5 @@
+import { Container } from "@/ui/layout/container";
+import { PageHeader } from "@/ui/patterns/page-header";
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
@@ -9,23 +11,7 @@ interface ProjectsPageProps {
   params: Promise<{ locale: string }>;
 }
 
-const messages = {
-  en: {
-    title: "Projects",
-    titleEmphasis: "coming soon",
-    description: "I’m preparing a selection of work to share here.",
-  },
-  de: {
-    title: "Projekte",
-    titleEmphasis: "folgen in Kürze",
-    description: "Ich bereite eine Auswahl meiner Arbeiten vor, die ich hier vorstellen werde.",
-  },
-  hu: {
-    title: "Hamarosan érkeznek",
-    titleEmphasis: "a projektek",
-    description: "Hamarosan bemutatok itt néhány munkámat.",
-  },
-} as const;
+
 
 export async function generateMetadata({
   params,
@@ -38,7 +24,7 @@ export async function generateMetadata({
 
   return createPageMetadata({
     title: content.title,
-    description: messages[locale].description,
+    description: content.description,
     path: "/projects",
     locale,
   });
@@ -54,19 +40,17 @@ export default async function ProjectsPage({
   const content = getProjects(locale);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 py-20 sm:px-6 lg:px-8">
-      <p className="font-mono text-xs uppercase tracking-[0.18em] text-fg-muted">
-        {content.eyebrow}
-      </p>
-      <h1 className="mt-6 max-w-3xl text-4xl font-semibold tracking-[-0.045em] sm:text-6xl">
-        {content.title}
-      </h1>
-      <p className="mt-6 max-w-xl text-base leading-8 text-fg-secondary sm:text-lg">
-        {content.description}
-      </p>
-      <div className="mt-12">
-        <ProjectList projects={content.projects} locale={locale} labels={content.labels} />
-      </div>
-    </div>
+    <Container className="site-viewport py-6 lg:py-8">
+      <PageHeader
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.description}
+      />
+      <ProjectList
+        projects={content.projects}
+        locale={locale}
+        labels={content.labels}
+      />
+    </Container>
   );
 }

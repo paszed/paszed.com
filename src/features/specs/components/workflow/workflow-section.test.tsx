@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { WorkflowSection } from "./workflow-section";
 
 describe("WorkflowSection", () => {
-  it("renders every workflow item and emphasizes the final title word", () => {
+  it("renders every workflow item in an ordered list", () => {
     const { container } = render(
       <WorkflowSection workflow={{
         eyebrow: "How I work",
@@ -17,8 +17,8 @@ describe("WorkflowSection", () => {
     expect(screen.getByText("Research the problem.")).toBeInTheDocument();
     expect(screen.getByText("Build the solution.")).toBeInTheDocument();
     expect(screen.getByText("Verify the result.")).toBeInTheDocument();
-    expect(container.querySelector("h2 span")).toHaveTextContent("workflow");
-    expect(container.querySelector("h2 span")).toHaveClass("text-fg-secondary");
+    expect(screen.getAllByRole("listitem")).toHaveLength(3);
+    expect(container.querySelector("h2")).toHaveClass("font-editorial");
   });
 
   it("handles a single-word title and an empty item list", () => {
@@ -26,7 +26,7 @@ describe("WorkflowSection", () => {
       <WorkflowSection workflow={{ eyebrow: "Process", title: "Execution", items: [] }} />,
     );
     expect(screen.getByRole("heading", { name: "Execution" })).toBeInTheDocument();
-    expect(container.querySelector("h2 span")).toHaveTextContent("Execution");
+    expect(screen.queryAllByRole("listitem")).toHaveLength(0);
     expect(container.querySelectorAll("section p")).toHaveLength(1);
   });
 });

@@ -13,7 +13,7 @@ export function Container({
   return (
     <div
       className={cn(
-        "mx-auto w-full min-w-0 max-w-7xl px-5 sm:px-6 lg:px-8",
+        "mx-auto w-full min-w-0 max-w-[var(--site-container-width)] pl-[max(var(--site-gutter),var(--site-safe-left))] pr-[max(var(--site-gutter),var(--site-safe-right))]",
         className,
       )}
       {...props}

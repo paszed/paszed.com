@@ -1,3 +1,4 @@
+import { isAnalyticsEnabled } from "@/privacy/analytics-policy";
 import type { TrackEventInput } from "../events";
 import { getBrowserContext } from "../context/browser";
 import { getSessionId } from "../session";
@@ -17,13 +18,17 @@ export function createEventPayload(event: TrackEventInput) {
 }
 
 export function sendEventBeacon(event: TrackEventInput): boolean {
-  if (typeof window === "undefined" || !navigator.sendBeacon) {
+  try {
+    if (!isAnalyticsEnabled() || !navigator.sendBeacon) {
+      return false;
+    }
+
+    const payload = JSON.stringify(createEventPayload(event));
+    return navigator.sendBeacon(
+      "/api/analytics",
+      new Blob([payload], { type: "application/json" }),
+    );
+  } catch {
     return false;
   }
-
-  const payload = JSON.stringify(createEventPayload(event));
-  return navigator.sendBeacon(
-    "/api/analytics",
-    new Blob([payload], { type: "application/json" }),
-  );
 }

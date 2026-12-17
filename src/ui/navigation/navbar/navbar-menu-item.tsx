@@ -26,19 +26,19 @@ export function NavbarMenuItem({
       data-analytics-id={`navbar.desktop.${item.id}`}
       href={href}
       aria-current={active ? "page" : undefined}
-      className={`group/nav relative flex h-full items-center text-[15px] font-semibold tracking-[-0.025em] transition-colors duration-150 ${
+      className={`group/nav relative flex h-full items-center text-base font-medium transition-colors duration-150 ${
         active
           ? "text-fg"
-          : "text-fg-secondary hover:text-accent focus-visible:text-accent"
+          : "text-fg hover:text-accent focus-visible:text-accent"
       }`}
     >
       {content.items[item.id].label}
 
       <span
         aria-hidden="true"
-        className={`absolute inset-x-0 bottom-0 h-[3px] bg-accent transition-[transform,opacity,box-shadow] duration-200 ${
+        className={`absolute inset-x-0 bottom-0 h-0.5 bg-accent transition-[transform,opacity] duration-200 ${
           active
-            ? "scale-x-100 opacity-100 shadow-[0_-2px_12px_color-mix(in_srgb,var(--accent)_45%,transparent)]"
+            ? "scale-x-100 opacity-100"
             : "scale-x-0 opacity-0"
         }`}
       />

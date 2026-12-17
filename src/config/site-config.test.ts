@@ -45,6 +45,12 @@ describe("site configuration", () => {
     expect(projects.notafund).toEqual({
       slug: "notafund",
       artwork: "/projects/notafund.svg",
+      artworkLight: "/projects/notafund-light.svg",
+      artworkBackground: {
+        dark: "#20211F",
+        light: "#F0EEE7",
+      },
+      artworkClassName: "h-auto w-[84%]",
       website: "https://notafund.com",
     });
     expect(projects["paszed-com"]).toEqual({

@@ -51,7 +51,7 @@ describe("AboutView", () => {
   it("renders the profile, sections, and localized contact CTA", () => {
     render(<AboutView content={content} locale="de" />);
     expect(screen.getByRole("img", { name: "Edvard Pasz" })).toHaveAttribute(
-      "data-src", "/images/about.jpg",
+      "data-src", "/images/portrait.jpg",
     );
     expect(screen.getByRole("heading", { level: 1 }))
       .toHaveTextContent("Edvard Pasz");

@@ -1,4 +1,6 @@
+import { Section } from "@/ui/layout/section";
 import { describe, expect, it } from "vitest";
+import { getProjects } from "@/content/projects";
 import { getHome } from "@/content/home";
 import { createPageMetadata } from "@/lib/seo/metadata";
 import HomePage, { generateMetadata } from "./page";
@@ -9,7 +11,7 @@ describe("localized home page", () => {
       const content = getHome(locale);
       expect(await generateMetadata({ params: Promise.resolve({ locale }) }))
         .toEqual(createPageMetadata({
-          title: content.hero.title,
+          title: `${content.hero.title} ${content.hero.titleEmphasis}`,
           description: content.hero.description,
           path: "/",
           locale,
@@ -21,7 +23,7 @@ describe("localized home page", () => {
     const content = getHome("en");
     expect(await generateMetadata({ params: Promise.resolve({ locale: "xx" }) }))
       .toEqual(createPageMetadata({
-        title: content.hero.title,
+        title: `${content.hero.title} ${content.hero.titleEmphasis}`,
         description: content.hero.description,
         path: "/",
         locale: "en",
@@ -40,7 +42,20 @@ describe("localized home page", () => {
       expect(page?.type).toBe("div");
       const children = Array.isArray(page?.props.children)
         ? page.props.children : [page?.props.children];
-      expect(children).toHaveLength(6);
+      expect(children).toHaveLength(5);
+
+      expect(children[1].props.content).toEqual(getHome(locale).hero);
+      expect(children[1].props.locale).toBe(locale);
+      expect(children[2].props.content).toEqual(getHome(locale).introduction);
+      expect(children[3].type).toBe(Section);
+      expect(children[4].props.content).toEqual(getHome(locale).contact);
+
+      const projectList = children[3].props.children.props.children.props.children[1];
+      const projects = getProjects(locale);
+
+      expect(projectList.props.projects).toEqual(projects.projects);
+      expect(projectList.props.labels).toEqual(projects.labels);
+      expect(projectList.props.locale).toBe(locale);
       if (locale === "en") {
         expect(children[0]).not.toBeNull();
       } else {

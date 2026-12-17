@@ -23,9 +23,11 @@
     "analyze": "ANALYZE=true next build --webpack",
     "verify": "pnpm check",
     "check": "pnpm lint && pnpm typecheck && pnpm test:coverage && pnpm build && pnpm e2e && pnpm knip:report && pnpm architecture && pnpm dedupe --check",
-    "knip:report": "knip --no-exit-code"
+    "knip:report": "knip --no-exit-code",
+    "check:files": "node scripts/check-file-lengths.mjs"
   },
   "dependencies": {
+    "@radix-ui/react-dialog": "^1.3.4",
     "@react-three/drei": "^10.7.8",
     "@react-three/fiber": "^9.8.2",
     "@supabase/supabase-js": "^2.120.1",

@@ -8,6 +8,11 @@ for (const route of routes) {
     await page.goto(route);
     await expect(page.getByRole("main")).toHaveCount(1);
 
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+    });
+
     const results = await new AxeBuilder({ page }).analyze();
     expect(results.violations).toEqual([]);
   });

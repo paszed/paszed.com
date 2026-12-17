@@ -1,9 +1,13 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { trackServer } from "../../../../src/analytics/core/server";
-import { supabase } from "../../../../src/lib/supabase/server";
+import { getSupabase } from "../../../../src/lib/supabase/server";
+
+const supabase = vi.hoisted(() => ({
+  from: vi.fn(),
+}));
 
 vi.mock("../../../../src/lib/supabase/server", () => ({
-  supabase: { from: vi.fn() },
+  getSupabase: vi.fn(() => supabase),
 }));
 
 const input = {
@@ -19,7 +23,7 @@ afterEach(() => {
 describe("trackServer", () => {
   it("inserts an event with defaults when optional fields are absent", async () => {
     const insert = vi.fn().mockResolvedValue({ error: null });
-    vi.mocked(supabase.from).mockReturnValue({ insert } as unknown as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase.from).mockReturnValue({ insert });
 
     await trackServer(input);
 
@@ -45,7 +49,7 @@ describe("trackServer", () => {
 
   it("inserts provided optional fields and normalizes the referrer", async () => {
     const insert = vi.fn().mockResolvedValue({ error: null });
-    vi.mocked(supabase.from).mockReturnValue({ insert } as unknown as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase.from).mockReturnValue({ insert });
 
     await trackServer({
       ...input,
@@ -75,10 +79,31 @@ describe("trackServer", () => {
   it("logs a database error without throwing", async () => {
     const failure = { message: "database unavailable" };
     const insert = vi.fn().mockResolvedValue({ error: failure });
-    vi.mocked(supabase.from).mockReturnValue({ insert } as unknown as ReturnType<typeof supabase.from>);
+    vi.mocked(supabase.from).mockReturnValue({ insert });
     const error = vi.spyOn(console, "error").mockImplementation(() => {});
 
     await expect(trackServer(input)).resolves.toBeUndefined();
     expect(error).toHaveBeenCalledWith("[analytics:server]", failure);
   });
+
+  it("contains database initialization failures", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    vi.mocked(getSupabase).mockImplementationOnce(() => {
+      throw new Error("Database unavailable");
+    });
+
+    await expect(trackServer(input)).resolves.toBeUndefined();
+    expect(supabase.from).not.toHaveBeenCalled();
+  });
+
+  it("contains rejected database requests", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const insert = vi.fn().mockRejectedValue(new Error("Connection failed"));
+    supabase.from.mockReturnValueOnce({ insert });
+
+    await expect(trackServer(input)).resolves.toBeUndefined();
+  });
+
 });

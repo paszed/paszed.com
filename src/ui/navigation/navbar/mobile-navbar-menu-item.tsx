@@ -25,7 +25,7 @@ export function MobileNavbarMenuItem({
       data-analytics-id={`navbar.mobile.${item.id}`}
       href={localizePath(item.href, locale)}
       onClick={onClose}
-      className="flex min-h-14 items-center py-3 text-lg font-medium text-fg transition-colors hover:text-accent"
+      className="flex min-h-16 items-center py-4 text-xl font-medium text-fg transition-colors hover:text-accent"
     >
       {itemContent.label}
     </Link>

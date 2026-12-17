@@ -4,6 +4,7 @@ import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 
 import { track } from "@/analytics";
+import { transitionTheme } from "./transition-theme";
 
 const emptySubscribe = () => () => {};
 
@@ -18,7 +19,7 @@ export function ThemeToggle() {
         type="button"
         aria-label="Toggle theme"
         disabled
-        className="inline-flex size-9 items-center justify-center rounded-md border border-border font-mono text-xs text-fg-muted opacity-70"
+        className="inline-flex size-11 items-center justify-center rounded-md border border-border font-mono text-xs text-fg-muted opacity-70"
       >
         ◐
       </button>
@@ -43,10 +44,10 @@ export function ThemeToggle() {
             },
           },
         });
-        setTheme(nextTheme);
+        transitionTheme(() => setTheme(nextTheme));
       }}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex size-9 items-center justify-center rounded-md border border-border font-mono text-xs text-fg-muted transition-colors hover:bg-surface hover:text-fg"
+      className="inline-flex size-11 items-center justify-center rounded-md border border-border font-mono text-xs text-fg-muted transition-colors hover:bg-surface hover:text-fg"
     >
       {isDark ? "☼" : "◐"}
     </button>

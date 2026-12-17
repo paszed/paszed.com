@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const port = 3100;
+const production = process.env.PLAYWRIGHT_PRODUCTION === "1";
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
@@ -17,7 +18,9 @@ export default defineConfig({
     screenshot: "only-on-failure",
   },
   webServer: {
-    command: `pnpm dev --hostname 127.0.0.1 --port ${port}`,
+    command: production
+      ? `pnpm exec next start --hostname 127.0.0.1 --port ${port}`
+      : `pnpm dev --hostname 127.0.0.1 --port ${port}`,
     url: baseURL,
     reuseExistingServer: false,
     timeout: 120_000,

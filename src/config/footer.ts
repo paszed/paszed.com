@@ -1,11 +1,11 @@
 export const footerNavigation = [
   {
-    id: "projects",
-    href: "/projects",
-  },
-  {
     id: "about",
     href: "/about",
+  },
+  {
+    id: "projects",
+    href: "/projects",
   },
   {
     id: "specs",
@@ -48,9 +48,8 @@ export const footerSocials = [
     label: "TikTok",
     href: "https://www.tiktok.com/@edvard.pasz",
   },
-  {
-    id: "email",
-    label: "Email",
-    href: "mailto:edvard@paszed.com",
-  },
-] as const;
+] as const satisfies readonly {
+  id: string;
+  label: string;
+  href: `https://${string}`;
+}[];

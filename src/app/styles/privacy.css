@@ -1,0 +1,91 @@
+/* Cookie preferences dialog */
+
+@keyframes cookie-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes cookie-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes cookie-dialog-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 8px)) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes cookie-dialog-out {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + 6px)) scale(0.995);
+  }
+}
+
+.cookie-overlay[data-state="open"] {
+  animation: cookie-overlay-in 180ms ease-out both;
+}
+
+.cookie-overlay[data-state="closed"] {
+  animation: cookie-overlay-out 140ms ease-in both;
+}
+
+.cookie-dialog[data-state="open"] {
+  animation: cookie-dialog-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.cookie-dialog[data-state="closed"] {
+  animation: cookie-dialog-out 160ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookie-overlay,
+  .cookie-dialog {
+    animation: none !important;
+  }
+}
+
+/* Privacy Center accordion */
+.privacy-accordion {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease;
+}
+
+.privacy-accordion[data-expanded="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.privacy-accordion > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .privacy-accordion {
+    transition: none;
+  }
+}
+

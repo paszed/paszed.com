@@ -15,6 +15,7 @@ export function MenuPopover({
     <div
       className={cn(
         `
+          motion-popover
           overflow-hidden
           rounded-xl
           border

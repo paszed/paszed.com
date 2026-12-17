@@ -1,48 +1,45 @@
 import type { AboutContent } from "@/features/about/types";
 
 export const huAbout: AboutContent = {
-  eyebrow: "Rólam",
-  title: "Edvard Pasz — Szoftverfejlesztő",
-  introduction:
-    "Webalkalmazásokat, háttérrendszereket és fejlesztői eszközöket építek. Az érdekel, hogyan áll össze a teljes rendszer.",
-  profile: {
-    name: "Edvard Pasz",
-    role: "Szoftverfejlesztő / Builder",
-    bio: [
-      "Webalkalmazásokat, háttérrendszereket és fejlesztői eszközöket építek. Az érdekel, hogyan kapcsolódnak egymáshoz az egyes részek — a felhasználói felülettől a mögötte működő infrastruktúráig.",
-      "Szeretek elmélyülni egy problémában, kipróbálni az ötleteket és megérteni a kompromisszumokat, mielőtt döntök az architektúráról.",
-    ],
+  "eyebrow": "Rólam",
+  "title": "Edvard Pasz bemutatkozása",
+  "introduction": "Bécsben élő független szoftverfejlesztő, akit a technológia, a vállalkozás és a világunkat formáló gondolatok érdekelnek.",
+  "profile": {
+    "name": "Edvard Pasz",
+    "role": "Szoftver és vállalkozás",
+    "bio": [
+      "Bécsben élő független szoftverfejlesztő vagyok. Digitális termékek fejlesztésével, új ötletek felfedezésével és a dolgok működésének megértésével foglalkozom.",
+      "A szoftverfejlesztés mellett a vállalkozás, a közgazdaságtan, a történelem, valamint a technológia és a társadalom kapcsolata érdekel."
+    ]
   },
-  perspective: {
-    eyebrow: "Szemlélet",
-    lead: "A teljes rendszert",
-    emphasis: "akarom megérteni",
-    description:
-      "A felhasználói felületet, az adatokat, az architektúrát, az infrastruktúrát — és az ezeket összekötő döntéseket. Minden rész hatással van a többire.",
+  "perspective": {
+    "eyebrow": "Szemlélet",
+    "lead": "Ami hajt:",
+    "emphasis": "a kíváncsiság",
+    "description": "Szeretek új területeket felfedezni, feltételezéseket megkérdőjelezni és különböző tudományágak gondolatait összekapcsolni. A mély megértés gyakran az értékteremtés kiindulópontja."
   },
-  work: {
-    eyebrow: "A munka",
-    title: "Építsd meg. Értsd meg. Tedd jobbá.",
-    lead: "Építsd meg. Értsd meg.",
-    emphasis: "Tedd jobbá",
-    paragraphs: [
-      "Termékeken, belső rendszereken, fejlesztői eszközökön és automatizáción dolgozom. Nemcsak az egyes funkciók érdekelnek, hanem az is, hogyan kapcsolódnak egymáshoz.",
-      "Szeretek egy tisztázatlan problémából kézzelfogható megoldást készíteni: működő szoftvert, amelyet lehet tesztelni, megkérdőjelezni és továbbfejleszteni.",
-    ],
+  "work": {
+    "eyebrow": "Munkám",
+    "title": "Az ötlettől a megvalósításig",
+    "lead": "Az ötlettől",
+    "emphasis": "a megvalósításig",
+    "paragraphs": [
+      "Digitális termékeken, szoftverinfrastruktúrán és fejlesztői eszközökön dolgozom. Szeretem végigkísérni az ötleteket a kezdetektől a tervezésen át a megvalósításig.",
+      "Különösen érdekel a független vállalkozások építése és a tartós értéket teremtő termékek fejlesztése."
+    ]
   },
-  principle: {
-    eyebrow: "Mérnöki szemlélet",
-    lead: "A komplexitásnak",
-    emphasis: "meg kell indokolnia a helyét",
-    description:
-      "Minden absztrakciónak, függőségnek és további elemnek valós problémát kell megoldania. Legyenek egyértelműek a felelősségi körök és a hiteles adatforrás, a komplexitás pedig csak indokolt esetben növekedjen.",
+  "principle": {
+    "eyebrow": "Alapelvek",
+    "lead": "Tartalom",
+    "emphasis": "a látszat helyett",
+    "description": "Fontos számomra a függetlenség, a szellemi tisztesség és a minőségi munka. A jó munka alapja a megértés, a részletekért vállalt felelősség és a folyamatos fejlődés."
   },
-  contact: {
-    eyebrow: "Dolgozzunk együtt",
-    title: "Olyan fejlesztőt keresel, aki a felületen túl is gondolkodik?",
-    lead: "Olyan fejlesztőt keresel, aki",
-    emphasis: "a felületen túl is gondolkodik?",
-    description: "Írd meg, min dolgozol, és hol akadtál el. Nézzük meg együtt a problémát.",
-    cta: "Projekt megbeszélése",
-  },
+  "contact": {
+    "eyebrow": "Kapcsolat",
+    "title": "Lépj velem kapcsolatba",
+    "lead": "Lépj velem",
+    "emphasis": "kapcsolatba",
+    "description": "Szívesen fogadok szakmai megkereséseket, együttműködési lehetőségeket és érdekes beszélgetéseket.",
+    "cta": "Kapcsolat"
+  }
 };

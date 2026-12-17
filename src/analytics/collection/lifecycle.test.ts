@@ -92,4 +92,55 @@ describe("analytics lifecycle", () => {
       expect(vi.mocked(start).mock.results[0]?.value).toHaveBeenCalledOnce();
     }
   });
+
+  it("isolates a failed global collector", () => {
+    vi.mocked(startClickTracking).mockImplementationOnce(() => {
+      throw new Error("Collector unavailable");
+    });
+
+    const cleanup = vi.fn();
+    vi.mocked(startVisibilityTracking).mockReturnValueOnce(cleanup);
+
+    const stop = startGlobalAnalytics();
+
+    expect(startExitTracking).toHaveBeenCalledOnce();
+    expect(startNavigationTracking).toHaveBeenCalledOnce();
+    expect(startVisibilityTracking).toHaveBeenCalledOnce();
+
+    expect(() => stop()).not.toThrow();
+    expect(cleanup).toHaveBeenCalledOnce();
+  });
+
+  it("isolates a failed route collector", () => {
+    vi.mocked(startHeartbeat).mockImplementationOnce(() => {
+      throw new Error("Heartbeat unavailable");
+    });
+
+    const cleanup = vi.fn();
+    vi.mocked(startScrollTracking).mockReturnValueOnce(cleanup);
+
+    const stop = startRouteAnalytics("/en");
+
+    expect(startScrollTracking).toHaveBeenCalledOnce();
+    expect(() => stop()).not.toThrow();
+    expect(cleanup).toHaveBeenCalledOnce();
+  });
+
+  it("continues cleanup when a collector throws", () => {
+    const cleanup = vi.fn();
+
+    vi.mocked(startClickTracking).mockReturnValueOnce(cleanup);
+    vi.mocked(startVisibilityTracking).mockReturnValueOnce(() => {
+      throw new Error("Cleanup failed");
+    });
+
+    const stop = startGlobalAnalytics();
+
+    expect(() => stop()).not.toThrow();
+    expect(cleanup).toHaveBeenCalledOnce();
+
+    stop();
+    expect(cleanup).toHaveBeenCalledOnce();
+  });
+
 });

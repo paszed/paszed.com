@@ -4,7 +4,6 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import { getContact } from "@/content/contact";
 import { ContactView } from "@/features/contact/components";
 import { isLocale } from "@/i18n";
-import { PageHero } from "@/ui/patterns";
 
 interface ContactPageProps {
   params: Promise<{ locale: string }>;
@@ -34,14 +33,5 @@ export default async function ContactPage({ params }: ContactPageProps) {
 
   const content = getContact(locale);
 
-  return (
-    <div>
-      <PageHero
-        eyebrow={content.eyebrow}
-        title={content.title}
-        description={content.description}
-      />
-      <ContactView content={content} />
-    </div>
-  );
+  return <ContactView content={content} />;
 }

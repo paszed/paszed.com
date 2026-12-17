@@ -15,15 +15,18 @@ export function TechnologyCard({
   detail,
 }: TechnologyCardProps) {
   return (
-    <Card className="group">
-      <div className="relative flex min-h-52 items-center justify-center overflow-hidden border-b border-border bg-background">
-        <div aria-hidden="true" className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(128,128,128,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.12)_1px,transparent_1px)] [background-size:32px_32px]" />
-        <TechnologyIcon name={icon} className="relative size-12 sm:size-14" />
-      </div>
-      <div className="p-5 sm:p-6">
-        {detail ? <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">{detail}</p> : null}
-        <h3 className="mt-2 text-lg font-semibold tracking-tight text-fg">{name}</h3>
-        <p className="mt-2 text-sm leading-6 text-fg-secondary">{description}</p>
+    <Card className="h-full">
+      <div className="flex items-start gap-5 p-5 sm:p-6">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-sm border border-border bg-background text-fg">
+          <TechnologyIcon name={icon} className="size-7" />
+        </div>
+        <div className="min-w-0 flex-1">
+          {detail && (
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-fg-muted">{detail}</p>
+          )}
+          <h3 className="text-xl font-semibold tracking-tight text-fg">{name}</h3>
+          <p className="mt-2 text-base leading-7 text-fg-secondary">{description}</p>
+        </div>
       </div>
     </Card>
   );

@@ -4,19 +4,20 @@ const path = require("node:path");
 
 module.exports = async function createShareCard(root) {
   const mark = await fs.readFile(path.join(root, "src/brand/mark.svg"), "utf8");
-  const symbol = mark.replace("<svg ", "<svg x=\"820\" y=\"205\" width=\"280\" height=\"280\" ");
+  const place = (x, y, size) => mark.replace("<svg ", `<svg x="${x}" y="${y}" width="${size}" height="${size}" `);
+
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-    <rect width="1200" height="630" fill="#050608"/>
-    <rect x="28" y="28" width="1144" height="574" rx="16" fill="none" stroke="#302d29"/>
-    <path d="M76 151H1124" stroke="#302d29"/>
-    <text x="76" y="105" fill="#e8dfc9" font-family="monospace" font-size="34" font-weight="700" letter-spacing="-2">paszed<tspan fill="#c9a24a">_</tspan></text>
-    <text x="1124" y="101" text-anchor="end" fill="#b8ae9c" font-family="monospace" font-size="15" letter-spacing="2">INDEPENDENT ENGINEER</text>
-    <text x="70" y="283" fill="#e8dfc9" font-family="sans-serif" font-size="100" font-weight="800" letter-spacing="-5">Edvard</text>
-    <text x="70" y="387" fill="#e8dfc9" font-family="sans-serif" font-size="100" font-weight="800" letter-spacing="-5">Pasz<tspan fill="#c9a24a">_</tspan></text>
-    <text x="76" y="453" fill="#b8ae9c" font-family="sans-serif" font-size="25">Software Engineering, Systems &amp; AI</text>
-    <text x="76" y="493" fill="#8e8577" font-family="sans-serif" font-size="21">Building software. Documenting the work.</text>
-    <path d="M76 552H112" stroke="#c9a24a" stroke-width="3"/>
-    <text x="128" y="559" fill="#c9a24a" font-family="monospace" font-size="19" letter-spacing="2">PASZED.COM</text>
-    ${symbol}
+    <rect width="1200" height="630" fill="#050505"/>
+    <rect x="28" y="28" width="1144" height="574" rx="12" fill="none" stroke="#302d29"/>
+    ${place(70, 60, 56)}
+    <text x="138" y="100" fill="#eeeae2" font-family="sans-serif" font-size="30" font-weight="800" letter-spacing="4">PASZED</text>
+    <text x="1124" y="100" text-anchor="end" fill="#b5a078" font-family="monospace" font-size="16" letter-spacing="2">VIENNA, AUSTRIA</text>
+    <path d="M76 145H1124" stroke="#302d29"/>
+    <text x="70" y="281" fill="#eeeae2" font-family="Georgia, serif" font-size="112">Edvard</text>
+    <text x="70" y="390" fill="#eeeae2" font-family="Georgia, serif" font-size="112">Pasz</text>
+    <text x="76" y="453" fill="#a6a097" font-family="sans-serif" font-size="25">Software, entrepreneurship and</text>
+    <text x="76" y="489" fill="#a6a097" font-family="sans-serif" font-size="25">the pursuit of understanding.</text>
+    <text x="76" y="559" fill="#b5a078" font-family="monospace" font-size="19" letter-spacing="3">PASZED.COM</text>
+    ${place(735, 180, 370)}
   </svg>`);
 };

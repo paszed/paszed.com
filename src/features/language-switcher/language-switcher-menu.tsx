@@ -31,7 +31,7 @@ export function LanguageSwitcherMenu({
   onClose,
 }: LanguageSwitcherMenuProps) {
   return (
-    <div role="menu" className="absolute left-1/2 bottom-full z-50 min-w-28 -translate-x-1/2 pb-2">
+    <div className="absolute left-1/2 bottom-full z-50 min-w-28 -translate-x-1/2 pb-2">
       <MenuPopover>
         {locales
           .filter((locale) => locale !== currentLocale)
@@ -40,7 +40,6 @@ export function LanguageSwitcherMenu({
               key={locale}
               data-analytics-id={`preferences.language.${locale}`}
               href={getLocalizedPath(pathname, locale)}
-              role="menuitem"
               onClick={() => {
                 document.cookie = `NEXT_LOCALE=${locale}; Path=/; Max-Age=31536000; SameSite=Lax`;
                 void track({
@@ -56,7 +55,7 @@ export function LanguageSwitcherMenu({
                 });
                 onClose();
               }}
-              className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+              className="flex min-h-11 items-center gap-2 rounded-sm px-3 py-2 text-sm transition-colors duration-200 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
             >
               <span className="text-[18px] leading-none">
                 {localeFlags[locale]}

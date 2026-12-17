@@ -1,10 +1,6 @@
 import type { FooterContent } from "../types";
 
 export const huFooter: FooterContent = {
-  brand: {
-    description: "Harapós szoftver.",
-  },
-
   navigation: {
     title: "Navigáció",
     labels: {
@@ -18,12 +14,8 @@ export const huFooter: FooterContent = {
   preferencesLabel: "Beállítások",
 
   social: {
-    title: "Kapcsolat",
+    title: "Közösségi média",
     ariaLabel: "Közösségi linkek",
   },
 
-  bottom: {
-    copyright: "© {year} {owner}. Minden jog fenntartva.",
-    tagline: "Harapós szoftver.",
-  },
 };

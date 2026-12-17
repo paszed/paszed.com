@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { setAnalyticsEnabled } from "@/privacy/analytics-policy";
+import { beforeEach, afterEach, describe, expect, it, vi } from "vitest";
 import { track } from "../../../../src/analytics/core/client";
 import { createEventPayload } from "../../../../src/analytics/core/transport";
 
@@ -6,8 +7,14 @@ vi.mock("../../../../src/analytics/core/transport", () => ({
   createEventPayload: vi.fn(() => ({ id: "event-1" })),
 }));
 
+beforeEach(() => {
+  setAnalyticsEnabled(true);
+});
+
 afterEach(() => {
   vi.unstubAllGlobals();
+  setAnalyticsEnabled(false);
+  window.localStorage.removeItem("paszed:privacy:analytics");
   vi.restoreAllMocks();
   vi.clearAllMocks();
 });
@@ -27,6 +34,7 @@ describe("track", () => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id: "event-1" }),
       keepalive: true,
+      signal: expect.any(AbortSignal),
     });
   });
 
@@ -59,4 +67,15 @@ describe("track", () => {
     expect(fetchMock).not.toHaveBeenCalled();
     expect(createEventPayload).not.toHaveBeenCalled();
   });
+});
+
+it("does not transmit analytics without consent", async () => {
+  setAnalyticsEnabled(false);
+  const fetchMock = vi.fn();
+  vi.stubGlobal("fetch", fetchMock);
+
+  await track({ type: "page_view", path: "/" });
+
+  expect(fetchMock).not.toHaveBeenCalled();
+  expect(createEventPayload).not.toHaveBeenCalled();
 });

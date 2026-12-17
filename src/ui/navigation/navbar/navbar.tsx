@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
+import { Container } from "@/ui/layout/container";
 import { BrandWordmark } from "@/brand";
 import { getNavigation } from "@/content/navigation";
 import { getLocale, localizePath } from "@/i18n";
@@ -21,10 +22,10 @@ export function Navbar() {
   } = useMobileNavigation();
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-7 lg:px-8">
+    <header className="fixed inset-x-0 top-0 z-50 pt-[var(--site-safe-top)] border-b border-border bg-background/95 backdrop-blur">
+      <Container>
         <div
-          className="grid h-[60px] grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]"
+          className="grid h-[var(--site-header-row-height)] grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]"
         >
           <div className="justify-self-start">
             <BrandWordmark href={localizePath("/", locale)} />
@@ -48,10 +49,10 @@ export function Navbar() {
             />
           </div>
         </div>
-      </div>
+      </Container>
 
       {isMobileNavigationOpen ? (
-        <div className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-60px)] overflow-y-auto border-t border-border-muted bg-background px-5 py-6 shadow-xl lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-border-muted bg-background pl-[max(var(--site-gutter),var(--site-safe-left))] pr-[max(var(--site-gutter),var(--site-safe-right))] pt-6 pb-[calc(1.5rem+var(--site-safe-bottom))] lg:hidden">
           <MobileNavbarMenu
             locale={locale}
             content={content}

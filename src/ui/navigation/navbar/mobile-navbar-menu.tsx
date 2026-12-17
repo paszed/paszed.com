@@ -20,7 +20,7 @@ export function MobileNavbarMenu({
   return (
     <nav
       aria-label={content.accessibility.primaryNavigation}
-      className="mx-auto flex max-w-2xl flex-col"
+      className="motion-popover mx-auto flex max-w-2xl flex-col"
     >
       <div className="divide-y divide-border-muted border-y border-border-muted">
         {navigation.map((item) => (

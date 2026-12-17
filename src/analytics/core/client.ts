@@ -1,8 +1,9 @@
+import { isAnalyticsEnabled } from "@/privacy/analytics-policy";
 import { createEventPayload } from "./transport";
 import type { TrackEventInput } from "../events";
 
 export async function track(event: TrackEventInput): Promise<void> {
-  if (typeof window === "undefined") return;
+  if (!isAnalyticsEnabled()) return;
 
   try {
     const response = await fetch("/api/analytics", {
@@ -12,6 +13,7 @@ export async function track(event: TrackEventInput): Promise<void> {
       },
       body: JSON.stringify(createEventPayload(event)),
       keepalive: true,
+      signal: AbortSignal.timeout(5_000),
     });
 
     if (!response.ok) {

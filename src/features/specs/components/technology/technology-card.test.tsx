@@ -23,7 +23,7 @@ describe("TechnologyCard", () => {
     expect(screen.getByText("Typed application code.")).toBeInTheDocument();
     expect(screen.getByText("Language")).toBeInTheDocument();
     expect(screen.getByTestId("technology-icon")).toHaveAttribute("data-name", "TypeScript");
-    expect(screen.getByTestId("technology-icon")).toHaveClass("size-12", "sm:size-14");
+    expect(screen.getByTestId("technology-icon")).toHaveClass("size-7");
   });
 
   it("omits the detail when it is not supplied", () => {

@@ -13,7 +13,7 @@ export function NavbarActions({ locale, content }: NavbarActionsProps) {
     <div className="flex items-center gap-3">
       <Link
         href={localizePath("/contact", locale)}
-        className="inline-flex min-h-11 items-center px-2 text-sm font-medium text-accent transition-colors hover:text-accent-hover"
+        className="inline-flex min-h-11 items-center justify-center rounded-sm border border-border px-6 text-base font-medium text-fg transition-colors hover:border-accent hover:text-accent"
       >
         {content.actions.contactShort}
       </Link>

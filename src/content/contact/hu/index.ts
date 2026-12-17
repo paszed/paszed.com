@@ -1,9 +1,11 @@
+import { huContactFlow } from "./flow";
 import type { ContactContent } from "@/features/contact/types";
 
 export const huContact: ContactContent = {
-  eyebrow: "Kapcsolat",
-  title: "Beszéljünk a projektedről",
-  description: "Írd meg, mit szeretnél megépíteni, továbbfejleszteni vagy automatizálni.",
+  ...huContactFlow,
+  eyebrow: "Levelezés",
+  title: "Kapcsolat",
+  description: "Szakmai megkeresésekhez, együttműködésekhez és beszélgetésekhez.",
   emailLabel: "E-mail",
   email: "edvard@paszed.com",
   availability: "Kezdésnek elég a probléma és az igényeid rövid leírása.",

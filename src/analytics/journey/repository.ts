@@ -1,6 +1,6 @@
 import "server-only";
 
-import { supabase } from "@/lib/supabase/server";
+import { getSupabase } from "@/lib/supabase/server";
 import type { AnalyticsEvent } from "../events/types";
 
 interface AnalyticsEventRow {
@@ -32,7 +32,7 @@ export async function readJourneyEvents(
   const events: AnalyticsEvent[] = [];
 
   for (let offset = 0; offset <= MAX_EVENTS; offset += PAGE_SIZE) {
-    const { data, error } = await supabase
+    const { data, error } = await getSupabase()
       .from("analytics_events")
       .select(
         "id, session_id, source, type, path, previous_path, occurred_at, metadata",

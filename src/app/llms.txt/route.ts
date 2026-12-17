@@ -12,6 +12,9 @@ ${site.description}
 - [Projects](${site.url}/projects)
 - [Specifications](${site.url}/specs)
 - [Contact](${site.url}/contact)
+- [Privacy](${site.url}/privacy)
+- [Cookies and storage](${site.url}/cookies)
+- [Legal notice](${site.url}/imprint)
 
 ## Discovery
 

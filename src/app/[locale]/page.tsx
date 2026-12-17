@@ -1,3 +1,5 @@
+import { Section } from "@/ui/layout/section";
+import { SectionTitle } from "@/ui/typography";
 import type { Metadata } from "next";
 
 import { JsonLd } from "@/lib/seo/components/json-ld";
@@ -9,9 +11,11 @@ import { createPageMetadata } from "@/lib/seo/metadata";
 import {
   ContactSection,
   Hero,
-  HomeSection,
   IntroductionSection,
 } from "@/features/home/components";
+import { Container } from "@/ui";
+import { getProjects } from "@/content/projects";
+import { ProjectList } from "@/features/projects/components/project-list";
 import { getHome } from "@/content/home";
 import { isLocale } from "@/i18n";
 
@@ -24,7 +28,7 @@ export async function generateMetadata({ params }: HomePageProps): Promise<Metad
   const content = isLocale(locale) ? getHome(locale) : getHome("en");
 
   return createPageMetadata({
-    title: content.hero.title,
+    title: `${content.hero.title} ${content.hero.titleEmphasis}`,
     description: content.hero.description,
     path: "/",
     locale: isLocale(locale) ? locale : "en",
@@ -37,6 +41,7 @@ export default async function HomePage({ params }: HomePageProps) {
   if (!isLocale(locale)) return null;
 
   const content = getHome(locale);
+  const projects = getProjects(locale);
 
   return (
     <div>
@@ -48,9 +53,21 @@ export default async function HomePage({ params }: HomePageProps) {
       ) : null}
       <Hero content={content.hero} locale={locale} />
       <IntroductionSection content={content.introduction} />
-      <HomeSection content={content.capabilities} variant="capabilities" />
-      <HomeSection content={content.approach} variant="approach" />
-      <ContactSection content={content.contact} />
+      <Section>
+        <Container>
+          <div>
+            <SectionTitle className="mb-10">
+              {projects.eyebrow}
+            </SectionTitle>
+            <ProjectList
+              projects={projects.projects}
+              locale={locale}
+              labels={projects.labels}
+            />
+          </div>
+        </Container>
+      </Section>
+      <ContactSection content={content.contact} locale={locale} />
     </div>
   );
 }

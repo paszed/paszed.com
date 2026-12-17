@@ -12,13 +12,13 @@ describe("shared UI", () => {
     render(<Container className="custom-container" data-testid="container">Content</Container>);
     const element = screen.getByTestId("container");
     expect(element).toHaveTextContent("Content");
-    expect(element).toHaveClass("mx-auto", "max-w-7xl", "custom-container");
+    expect(element).toHaveClass("mx-auto", "max-w-[var(--site-container-width)]", "pl-[max(var(--site-gutter),var(--site-safe-left))]", "pr-[max(var(--site-gutter),var(--site-safe-right))]", "custom-container");
   });
 
   it.each([
-    ["sm", "py-16"],
-    ["md", "py-20"],
-    ["lg", "py-24"],
+    ["sm", "py-12"],
+    ["md", "py-16"],
+    ["lg", "py-20"],
   ] as const)("renders Section size %s", (size, expectedClass) => {
     render(<Section size={size} data-testid="section">{size}</Section>);
     expect(screen.getByTestId("section")).toHaveClass(expectedClass, "border-b");
@@ -26,7 +26,7 @@ describe("shared UI", () => {
 
   it("uses Section defaults and supports disabling its border", () => {
     const { rerender } = render(<Section data-testid="section">Default</Section>);
-    expect(screen.getByTestId("section")).toHaveClass("py-20", "border-b");
+    expect(screen.getByTestId("section")).toHaveClass("py-16", "border-b");
     rerender(<Section border={false} className="custom-section" data-testid="section">No border</Section>);
     expect(screen.getByTestId("section")).not.toHaveClass("border-b");
     expect(screen.getByTestId("section")).toHaveClass("custom-section");
@@ -78,7 +78,7 @@ describe("shared UI", () => {
 
   it("renders the default SectionHeader with optional content", () => {
     render(<SectionHeader eyebrow="Eyebrow" title="Heading" description="Description" className="custom-header" />);
-    expect(screen.getByText("Eyebrow")).toHaveClass("text-[10px]");
+    expect(screen.getByText("Eyebrow")).toHaveClass("text-xs");
     expect(screen.getByRole("heading", { name: "Heading" })).toHaveClass("mt-3");
     expect(screen.getByText("Description")).toHaveClass("mt-4");
     expect(screen.getByRole("heading", { name: "Heading" }).closest("header")).toHaveClass("custom-header");
@@ -96,7 +96,7 @@ describe("shared UI", () => {
     const element = screen.getByTestId("card");
     expect(element.tagName).toBe("ARTICLE");
     expect(element).toHaveTextContent("Card content");
-    expect(element).toHaveClass("rounded-xl", "custom-card");
+    expect(element).toHaveClass("rounded-sm", "custom-card");
   });
 
   it.each([

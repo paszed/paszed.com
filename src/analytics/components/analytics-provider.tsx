@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { useAnalyticsConsent } from "@/privacy/use-analytics-consent";
+import { isAnalyticsEnabled, clearAnalyticsSession } from "@/privacy/analytics-policy";
 
 type AnalyticsLifecycle = typeof import("@/analytics/collection/lifecycle");
 
@@ -13,36 +15,53 @@ function loadAnalyticsLifecycle(): Promise<AnalyticsLifecycle> {
   return import("@/analytics/collection/lifecycle");
 }
 
+async function safelyLoadLifecycle(
+  load: () => Promise<AnalyticsLifecycle>,
+): Promise<AnalyticsLifecycle> {
+  return load();
+}
+
 export function AnalyticsProvider({
   loadLifecycle = loadAnalyticsLifecycle,
 }: AnalyticsProviderProps) {
   const pathname = usePathname();
+  const enabled = useAnalyticsConsent();
   const previousPathname = useRef<string | null>(null);
 
   useEffect(() => {
+    if (!enabled) {
+      previousPathname.current = null;
+      clearAnalyticsSession();
+      return;
+    }
+
     let active = true;
     let cleanup: (() => void) | undefined;
 
-    void loadLifecycle().then(({ startGlobalAnalytics }) => {
-      if (!active) return;
+    void safelyLoadLifecycle(loadLifecycle).then(({ startGlobalAnalytics }) => {
+      if (!active || !isAnalyticsEnabled()) return;
       cleanup = startGlobalAnalytics();
-    });
+    }).catch(() => undefined);
 
     return () => {
       active = false;
-      cleanup?.();
+      try {
+        cleanup?.();
+      } catch {
+        // Optional analytics cleanup must not interrupt the website.
+      }
     };
-  }, [loadLifecycle]);
+  }, [enabled, loadLifecycle]);
 
   useEffect(() => {
-    if (!pathname) return;
+    if (!enabled || !pathname) return;
 
     let active = true;
     let cleanup: (() => void) | undefined;
 
-    void loadLifecycle().then(
+    void safelyLoadLifecycle(loadLifecycle).then(
       ({ recordRouteAnalytics, startRouteAnalytics }) => {
-        if (!active) return;
+        if (!active || !isAnalyticsEnabled()) return;
 
         if (previousPathname.current !== pathname) {
           recordRouteAnalytics(pathname, previousPathname.current);
@@ -51,13 +70,17 @@ export function AnalyticsProvider({
 
         cleanup = startRouteAnalytics(pathname);
       },
-    );
+    ).catch(() => undefined);
 
     return () => {
       active = false;
-      cleanup?.();
+      try {
+        cleanup?.();
+      } catch {
+        // Optional analytics cleanup must not interrupt the website.
+      }
     };
-  }, [loadLifecycle, pathname]);
+  }, [enabled, loadLifecycle, pathname]);
 
   return null;
 }

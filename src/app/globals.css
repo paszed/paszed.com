@@ -1,23 +1,32 @@
 @import "tailwindcss";
+@import "./styles/media.css";
+@import "./styles/controls.css";
+@import "./styles/viewport.css";
+@import "./styles/privacy.css";
+@import "./styles/typography.css";
+@import "./styles/loading.css";
+@import "./styles/motion.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #f8f5ef;
-  --foreground: #2b2622;
+  --background: #f3f0e8;
+  --foreground: #171613;
 
-  --surface: #f4f2ee;
+  --surface: #eae6dc;
   --card: #ffffff;
   --muted: #eeebe6;
 
   --border: #ddd8d0;
   --border-muted: #e9e5df;
 
-  --fg: #2b2622;
+  --fg: #171613;
   --fg-secondary: #5c5247;
-  --fg-muted: #766858;
+  --fg-muted: #6b5e50;
 
-  --accent: #684a32;
-  --accent-hover: #553a27;
-  --accent-foreground: #f8f5ef;
+  --accent: #665d1e;
+  --accent-hover: #504918;
+  --accent-foreground: #f3f0e8;
 
   --success: #55613b;
   --warning: #9b7b3d;
@@ -27,26 +36,26 @@
 }
 
 .dark {
-  --background: #050608;
-  --foreground: #e8dfc9;
+  --background: #050505;
+  --foreground: #eeeae2;
 
-  --surface: #0d0f12;
-  --card: #15171b;
-  --muted: #1c1e22;
+  --surface: #101010;
+  --card: #161616;
+  --muted: #1d1d1d;
 
   --border: #302d29;
   --border-muted: #242320;
 
-  --fg: #e8dfc9;
-  --fg-secondary: #b8ae9c;
+  --fg: #eeeae2;
+  --fg-secondary: #a6a097;
   --fg-muted: #8e8577;
 
-  --accent: #c9a24a;
-  --accent-hover: #e0b85d;
+  --accent: #b5a078;
+  --accent-hover: #cbb894;
   --accent-foreground: #211b10;
 
   --success: #68764a;
-  --warning: #c9a24a;
+  --warning: #b5a078;
   --danger: #b76545;
 
   --shadow-color: rgba(0, 0, 0, 0.35);
@@ -77,6 +86,7 @@
 
   --font-sans: var(--site-font-sans);
   --font-mono: var(--site-font-mono);
+  --font-editorial: var(--site-font-editorial);
 }
 
 *,
@@ -90,6 +100,7 @@ html {
   background: var(--background);
   color-scheme: light;
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-header-height) + 1rem);
 }
 
 html.dark {
@@ -113,11 +124,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(
-    in srgb,
-    var(--accent) 24%,
-    transparent
-  );
+  background: color-mix(in srgb, var(--accent) 24%, transparent);
   color: var(--foreground);
 }
 
@@ -131,13 +138,16 @@ canvas {
 
 button,
 a {
-  -webkit-tap-highlight-color: transparent;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-button {
+button:not(:disabled) {
   cursor: pointer;
 }
 
+button:disabled {
+  cursor: not-allowed;
+}
 
 :focus-visible {
   outline: 2px solid var(--accent);
@@ -174,4 +184,16 @@ button {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+.project-artwork-dark {
+  display: none;
+}
+
+.dark .project-artwork-dark {
+  display: block;
+}
+
+.dark .project-artwork-light {
+  display: none;
 }

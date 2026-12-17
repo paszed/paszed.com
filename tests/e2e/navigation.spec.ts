@@ -54,7 +54,7 @@ test("language switching renders both locales without React script warnings", as
     await expect(trigger.locator("..")).toHaveAttribute("data-hydrated", "true");
     await trigger.click();
     await expect(trigger).toHaveAttribute("aria-expanded", "true");
-    await page.getByRole("menuitem", { name: new RegExp(" " + locale.toUpperCase() + "$") }).click();
+    await page.getByRole("link", { name: new RegExp(" " + locale.toUpperCase() + "$") }).click();
   };
 
   await switchTo("de");

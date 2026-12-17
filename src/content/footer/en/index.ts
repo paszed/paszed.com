@@ -1,10 +1,6 @@
 import type { FooterContent } from "../types";
 
 export const enFooter: FooterContent = {
-  brand: {
-    description: "Software with bite.",
-  },
-
   navigation: {
     title: "Navigation",
     labels: {
@@ -18,12 +14,8 @@ export const enFooter: FooterContent = {
   preferencesLabel: "Preferences",
 
   social: {
-    title: "Contact",
+    title: "Socials",
     ariaLabel: "Social links",
   },
 
-  bottom: {
-    copyright: "© {year} {owner}. All rights reserved.",
-    tagline: "Software with bite.",
-  },
 };

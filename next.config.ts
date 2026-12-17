@@ -6,14 +6,40 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
+  poweredByHeader: false,
   experimental: {
+    globalNotFound: true,
     inlineCss: true,
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+      {
+        source: "/recovery-worker.js",
+        headers: [
+          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          { key: "Service-Worker-Allowed", value: "/" },
+        ],
+      },
+    ];
   },
   async rewrites() {
     return [
       { source: "/", destination: "/en" },
       { source: "/about", destination: "/en/about" },
       { source: "/contact", destination: "/en/contact" },
+      { source: "/privacy", destination: "/en/privacy" },
+      { source: "/cookies", destination: "/en/cookies" },
+      { source: "/imprint", destination: "/en/imprint" },
       { source: "/specs", destination: "/en/specs" },
       { source: "/projects", destination: "/en/projects" },
       { source: "/projects/:slug", destination: "/en/projects/:slug" },

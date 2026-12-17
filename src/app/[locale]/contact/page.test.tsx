@@ -1,3 +1,4 @@
+import { ContactView } from "@/features/contact/components";
 import { describe, expect, it } from "vitest";
 import { getContact } from "@/content/contact";
 import { createPageMetadata } from "@/lib/seo/metadata";
@@ -15,8 +16,8 @@ describe("localized contact page", () => {
           locale,
         }));
       const page = await ContactPage({ params: Promise.resolve({ locale }) });
-      expect(page?.type).toBe("div");
-      expect(page?.props.children).toHaveLength(2);
+      expect(page?.type).toBe(ContactView);
+      expect(page?.props.content).toEqual(content);
     },
   );
 

@@ -1,5 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
+import { Section } from "@/ui/layout/section";
+import { Eyebrow, SectionTitle } from "@/ui/typography";
+import { Container } from "@/ui/layout/container";
+import { ManagedImage } from "@/ui/primitives/image";
+import { ButtonLink } from "@/ui/primitives/button";
 
 import type { AboutContent } from "../types";
 import { localizePath, type Locale } from "@/i18n";
@@ -13,98 +16,98 @@ export function AboutView({ content, locale }: AboutViewProps) {
   return (
     <div>
       <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-12 sm:px-6 lg:px-8 lg:py-20">
-          <div className="grid overflow-hidden border border-border lg:grid-cols-[0.8fr_1.2fr]">
-            <div className="relative min-h-[24rem] bg-muted/20 sm:min-h-[30rem] lg:min-h-[36rem]">
-              <Image
-                src="/images/about.jpg"
+        <Container className="site-viewport justify-center py-10 sm:py-16">
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
+            <div className="ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
+              <ManagedImage
+                src="/images/portrait.jpg"
                 alt={content.profile.name}
                 fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
+                sizes="(min-width: 1024px) 440px, 90vw"
                 className="object-cover object-center grayscale"
                 priority
               />
             </div>
-            <div className="flex flex-col justify-center border-t border-border p-7 sm:p-10 lg:border-l lg:border-t-0 lg:p-14">
-              <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.profile.role}</p>
-              <h1 className="mt-5 text-4xl font-semibold tracking-[-0.05em] sm:text-5xl lg:text-6xl">
+            <div className="flex flex-col justify-center">
+              <Eyebrow>{content.profile.role}</Eyebrow>
+              <h1 className="mt-5 font-editorial text-5xl font-normal leading-[1.05] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 {content.profile.name.split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="text-fg-secondary">{content.profile.name.split(" ").at(-1)}</span>
               </h1>
-              <div className="mt-10 max-w-xl space-y-6 text-base leading-8 text-fg-secondary lg:mt-12">
+              <div className="mt-8 max-w-2xl space-y-6 text-lg leading-8 text-fg-secondary">
                 {content.profile.bio.map((paragraph) => (
                   <p key={paragraph}>{paragraph}</p>
                 ))}
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-6 lg:px-8 lg:py-36">
-          <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.perspective.eyebrow}</p>
-          <h2 className="mt-8 max-w-6xl text-4xl font-semibold leading-[1.05] tracking-[-0.055em] sm:text-5xl lg:text-7xl">
+      <Section>
+        <Container>
+          <Eyebrow>{content.perspective.eyebrow}</Eyebrow>
+          <SectionTitle className="mt-8 max-w-6xl">
             {content.perspective.lead}{" "}
             <span className="text-fg-secondary">{content.perspective.emphasis}</span>
-          </h2>
+          </SectionTitle>
           <p className="mt-10 max-w-2xl text-lg leading-8 text-fg-secondary">
             {content.perspective.description}
           </p>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-24 sm:px-6 lg:grid-cols-[0.65fr_1.35fr] lg:gap-20 lg:px-8 lg:py-32">
-          <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.work.eyebrow}</p>
+      <Section>
+        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-20">
+          <Eyebrow>{content.work.eyebrow}</Eyebrow>
           <div>
-            <h2 className="max-w-3xl text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-5xl lg:text-6xl">
+            <SectionTitle className="max-w-3xl">
               {content.work.lead}{" "}
               <span className="text-fg-secondary">{content.work.emphasis}</span>
-            </h2>
+            </SectionTitle>
             <div className="mt-10 max-w-2xl space-y-6 text-base leading-8 text-fg-secondary sm:text-lg">
               {content.work.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      <section className="border-b border-border">
-        <div className="mx-auto max-w-7xl px-5 py-24 sm:px-6 lg:px-8 lg:py-36">
-          <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.principle.eyebrow}</p>
-          <h2 className="mt-8 max-w-6xl text-4xl font-semibold leading-[1.05] tracking-[-0.055em] sm:text-5xl lg:text-7xl">
+      <Section>
+        <Container>
+          <Eyebrow>{content.principle.eyebrow}</Eyebrow>
+          <SectionTitle className="mt-8 max-w-6xl">
             {content.principle.lead}{" "}
             <span className="text-fg-secondary">{content.principle.emphasis}</span>
-          </h2>
+          </SectionTitle>
           <p className="mt-10 max-w-2xl text-lg leading-8 text-fg-secondary">
             {content.principle.description}
           </p>
-        </div>
-      </section>
+        </Container>
+      </Section>
 
-      <section>
-        <div className="mx-auto flex max-w-7xl flex-col items-center px-5 py-24 text-center sm:px-6 lg:px-8 lg:py-32">
+      <Section border={false}>
+        <Container className="flex flex-col items-center text-center">
           <div>
-            <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.contact.eyebrow}</p>
-            <h2 className="mt-8 max-w-5xl text-5xl font-semibold leading-[1.05] tracking-[-0.055em] sm:text-6xl lg:text-7xl">
+            <Eyebrow>{content.contact.eyebrow}</Eyebrow>
+            <SectionTitle className="mt-8 max-w-5xl font-editorial text-5xl font-normal leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-6xl">
               {content.contact.lead}{" "}
               <span className="text-fg-secondary">{content.contact.emphasis}</span>
-            </h2>
+            </SectionTitle>
             <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-fg-secondary">
               {content.contact.description}
             </p>
           </div>
-          <Link
+          <ButtonLink
             data-analytics-id="about.contact.cta"
             href={localizePath("/contact", locale)}
-            className="mt-10 inline-flex min-h-11 items-center rounded-md bg-accent px-6 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
+            className="mt-10"
           >
-            {content.contact.cta} <span aria-hidden="true" className="ml-3">→</span>
-          </Link>
-        </div>
-      </section>
+            {content.contact.cta}
+          </ButtonLink>
+        </Container>
+      </Section>
     </div>
   );
 }

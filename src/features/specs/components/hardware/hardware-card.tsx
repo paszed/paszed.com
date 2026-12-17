@@ -1,20 +1,31 @@
 "use client";
 
+import { useFeedbackContent } from "@/i18n/locale-provider";
 import { useEffect, useRef, useState } from "react";
 
+import { MediaErrorBoundary } from "@/ui/feedback/media-error-boundary";
 import { Card } from "@/ui";
+import { LoadingState } from "@/ui/feedback/loading-state";
+import { LoadingSkeleton } from "@/ui/feedback/loading-skeleton";
 import type { SpecHardwareItem } from "../../types";
 import dynamic from "next/dynamic";
+
+function HardwareLoading() {
+  const copy = useFeedbackContent();
+
+  return (
+    <LoadingState
+      label={copy.loadingModel}
+      className="absolute inset-0 border-0 bg-transparent"
+    />
+  );
+}
 
 const HardwareScene = dynamic(
   () => import("./hardware-scene").then((module) => module.HardwareScene),
   {
     ssr: false,
-    loading: () => (
-      <div className="absolute inset-0 flex items-center font-mono text-xs uppercase tracking-[0.16em] text-fg-muted justify-center">
-        Loading 3D model…
-      </div>
-    ),
+    loading: () => <HardwareLoading />,
   },
 );
 
@@ -29,6 +40,7 @@ export function HardwareCard({
   modelPosition,
   modelRotation,
 }: HardwareCardProps) {
+  const copy = useFeedbackContent();
   const previewRef = useRef<HTMLDivElement>(null);
   const [shouldLoadModel, setShouldLoadModel] = useState(false);
 
@@ -38,9 +50,14 @@ export function HardwareCard({
     const element = previewRef.current;
     if (!element) return;
 
+    if (typeof IntersectionObserver === "undefined") {
+      const frame = requestAnimationFrame(() => setShouldLoadModel(true));
+      return () => cancelAnimationFrame(frame);
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (!entry.isIntersecting) return;
+        if (!entry?.isIntersecting) return;
 
         setShouldLoadModel(true);
         observer.disconnect();
@@ -57,7 +74,7 @@ export function HardwareCard({
     <Card className="group">
       <div
         ref={previewRef}
-        className="relative min-h-72 overflow-hidden border-b border-border bg-background sm:min-h-80"
+        className="relative aspect-[4/3] min-h-64 overflow-hidden border-b border-border bg-background"
       >
         <div
           aria-hidden="true"
@@ -65,16 +82,25 @@ export function HardwareCard({
         />
 
         {model && shouldLoadModel ? (
-          <HardwareScene
-            src={model}
-            scale={modelScale}
-            position={modelPosition}
-            rotation={modelRotation}
-          />
+          <MediaErrorBoundary key={model}>
+            <HardwareScene
+              src={model}
+              scale={modelScale}
+              position={modelPosition}
+              rotation={modelRotation}
+            />
+          </MediaErrorBoundary>
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center font-mono text-xs uppercase tracking-[0.16em] text-fg-muted">
-            {model ? "3D model loading on view" : "3D model"}
-          </div>
+          model ? (
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="sr-only">{copy.deferredModel}</span>
+              <LoadingSkeleton className="h-1/2 w-1/2" />
+            </div>
+          ) : (
+            <div className="absolute inset-0 flex items-center justify-center text-sm text-fg-muted">
+              {copy.previewUnavailable}
+            </div>
+          )
         )}
       </div>
 

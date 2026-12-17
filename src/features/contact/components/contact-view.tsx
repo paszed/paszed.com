@@ -1,4 +1,7 @@
+import { Container } from "@/ui/layout/container";
+import { PageHeader } from "@/ui/patterns/page-header";
 import { ContactLink } from "./contact-link";
+import { ContactFlow } from "./contact-flow";
 import type { ContactContent } from "../types";
 
 interface ContactViewProps {
@@ -7,36 +10,36 @@ interface ContactViewProps {
 
 export function ContactView({ content }: ContactViewProps) {
   return (
-    <section>
-      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-6 lg:px-8 lg:py-24">
-        <div className="grid max-w-4xl gap-12 border-t border-border pt-8 sm:grid-cols-2">
-          <div>
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-fg-muted">
-              {content.emailLabel}
-            </p>
-            <ContactLink
-              href={`mailto:${content.email}`}
-              target="email-address"
-              className="mt-4 inline-block text-xl font-medium tracking-tight transition-colors hover:text-accent sm:text-2xl"
-            >
-              {content.email}
-            </ContactLink>
-          </div>
+    <Container className="site-viewport py-6 lg:py-8">
+      <PageHeader
+        eyebrow={content.eyebrow}
+        title={content.title}
+        description={content.description}
+      />
+      <ContactFlow content={content} />
 
-          <div>
-            <p className="text-sm leading-7 text-fg-secondary">
-              {content.availability}
-            </p>
-            <ContactLink
-              href={`mailto:${content.email}`}
-              target="send-email"
-              className="mt-6 inline-flex min-h-11 items-center rounded-md bg-accent px-6 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-hover"
-            >
-              {content.sendEmailLabel}
-            </ContactLink>
-          </div>
+      <div className="mt-6 flex shrink-0 flex-wrap items-center justify-between gap-5 border-t border-border pt-6">
+        <div>
+          <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">
+            {content.emailLabel}
+          </p>
+          <ContactLink
+            href={`mailto:${content.email}`}
+            target="email-address"
+            className="mt-2 inline-block text-sm text-fg transition-colors hover:text-accent"
+          >
+            {content.email}
+          </ContactLink>
         </div>
+
+        <ContactLink
+          href={`mailto:${content.email}`}
+          target="send-email"
+          className="inline-flex min-h-11 items-center justify-center rounded-sm border border-border px-6 text-sm font-medium transition-colors hover:border-fg"
+        >
+          {content.sendEmailLabel}
+        </ContactLink>
       </div>
-    </section>
+    </Container>
   );
 }

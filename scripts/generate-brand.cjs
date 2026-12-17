@@ -7,8 +7,14 @@ const root = path.resolve(__dirname, "..");
 const checking = process.argv.includes("--check");
 
 async function main() {
-  const source = await fs.readFile(path.join(root, "src/brand/app-icon.svg"));
+  const mark = await fs.readFile(path.join(root, "src/brand/mark.svg"), "utf8");
+  const source = Buffer.from(mark.replace(
+    /(<svg[^>]*>)/,
+    (opening) => `${opening}
+  <rect width="64" height="64" rx="12" fill="#050505"/>`,
+  ));
   const outputs = new Map([
+    ["src/brand/app-icon.svg", source],
     ["src/app/icon.svg", source],
     ["public/brand/app-icon.svg", source],
   ]);
@@ -50,7 +56,7 @@ async function main() {
   outputs.set("public/brand/favicon.ico", ico);
   outputs.set("src/app/apple-icon.png", rasters.get(180));
 
-  outputs.set("public/brand/mark.svg", await fs.readFile(path.join(root, "src/brand/mark.svg")));
+  outputs.set("public/brand/mark.svg", Buffer.from(mark));
   const social = await require("./brand-social.cjs")(root);
   outputs.set("public/brand/share-card.png", await sharp(social).png().toBuffer());
 

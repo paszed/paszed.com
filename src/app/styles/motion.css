@@ -1,0 +1,157 @@
+:root {
+  --motion-fast: 120ms;
+  --motion-interaction: 180ms;
+  --motion-entrance: 450ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes paszed-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes paszed-popover-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-enter {
+  animation: paszed-enter var(--motion-entrance) var(--motion-ease) both;
+}
+
+.motion-popover {
+  animation: paszed-popover-enter var(--motion-interaction) var(--motion-ease) both;
+}
+
+.motion-press {
+  transition-property: color, background-color, border-color, transform;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+
+.motion-press:active:not(:disabled):not([aria-disabled="true"]) {
+  transform: scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-enter,
+  .motion-popover {
+    animation: none;
+  }
+
+  .motion-press {
+    transition: none;
+  }
+
+  .motion-press:active {
+    transform: none !important;
+  }
+}
+
+.motion-delay-portrait {
+  animation-delay: 80ms;
+}
+
+.motion-project {
+  transition: border-color var(--motion-interaction) var(--motion-ease);
+}
+
+.motion-project .ui-media-frame img {
+  transition: transform 350ms var(--motion-ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-project:hover {
+    border-color: var(--accent);
+  }
+
+  .motion-project:hover .ui-media-frame img {
+    transform: scale(1.035);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-project,
+  .motion-project .ui-media-frame img {
+    transition: none;
+  }
+
+  .motion-project:hover .ui-media-frame img {
+    transform: none;
+  }
+}
+
+@keyframes paszed-page-enter {
+  from { opacity: 0.65; }
+  to { opacity: 1; }
+}
+
+.motion-page {
+  animation: paszed-page-enter 280ms var(--motion-ease);
+}
+
+.motion-step {
+  animation: paszed-popover-enter 220ms var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-page,
+  .motion-step {
+    animation: none;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 280ms;
+  animation-timing-function: var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+.motion-brand {
+  perspective: 400px;
+}
+
+.motion-brand-mark {
+  transform-origin: center;
+}
+
+@keyframes paszed-brand-turn {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(360deg); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-brand:hover .motion-brand-mark {
+    animation: paszed-brand-turn 700ms var(--motion-ease);
+  }
+}
+
+.motion-brand:focus-visible .motion-brand-mark {
+  animation: paszed-brand-turn 700ms var(--motion-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-brand:hover .motion-brand-mark,
+  .motion-brand:focus-visible .motion-brand-mark {
+    animation: none;
+  }
+}

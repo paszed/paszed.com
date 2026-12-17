@@ -10,29 +10,38 @@ describe("server Supabase client", () => {
     vi.clearAllMocks();
   });
 
-  it("creates the client with the configured URL and service-role key", async () => {
+  it("creates the client lazily and reuses it", async () => {
     vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "https://example.supabase.co");
     vi.stubEnv("SUPABASE_SERVICE_ROLE_KEY", "service-role-key");
+
     const { createClient } = await import("@supabase/supabase-js");
     const client = { source: "test" };
     vi.mocked(createClient).mockReturnValue(client as unknown as ReturnType<typeof createClient>);
 
-    const { supabase } = await import("./server");
-    expect(createClient).toHaveBeenCalledWith(
+    const { getSupabase } = await import("./server");
+    expect(createClient).not.toHaveBeenCalled();
+
+    expect(getSupabase()).toBe(client);
+    expect(getSupabase()).toBe(client);
+
+    expect(createClient).toHaveBeenCalledExactlyOnceWith(
       "https://example.supabase.co",
       "service-role-key",
     );
-    expect(supabase).toBe(client);
   });
 
   it.each([
     ["NEXT_PUBLIC_SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"],
     ["SUPABASE_SERVICE_ROLE_KEY", "NEXT_PUBLIC_SUPABASE_URL"],
-  ])("rejects a missing %s", async (missing, present) => {
+  ])("allows module loading without %s", async (missing, present) => {
     vi.stubEnv(missing, "");
     vi.stubEnv(present, "configured");
-    await expect(import("./server")).rejects.toThrow(
-      "Missing Supabase environment variables",
-    );
+
+    const { getSupabase } = await import("./server");
+    const { createClient } = await import("@supabase/supabase-js");
+
+    expect(createClient).not.toHaveBeenCalled();
+    expect(() => getSupabase()).toThrow("Missing Supabase environment variables");
+    expect(createClient).not.toHaveBeenCalled();
   });
 });

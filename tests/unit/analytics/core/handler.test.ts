@@ -1,13 +1,17 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { handleAnalyticsPost } from "../../../../src/analytics/core/handler";
 import { readAnalyticsBody } from "../../../../src/analytics/core/request";
-import { supabase } from "../../../../src/lib/supabase/server";
+import { getSupabase } from "../../../../src/lib/supabase/server";
 
 vi.mock("../../../../src/analytics/core/request", () => ({
   readAnalyticsBody: vi.fn(),
 }));
+const supabase = vi.hoisted(() => ({
+  rpc: vi.fn(),
+}));
+
 vi.mock("../../../../src/lib/supabase/server", () => ({
-  supabase: { rpc: vi.fn() },
+  getSupabase: vi.fn(() => supabase),
 }));
 
 const validEvent = () => ({
@@ -168,4 +172,35 @@ describe("handleAnalyticsPost: ingestion", () => {
     expect(response.headers.get("Retry-After")).toBe("60");
     expect(await response.json()).toEqual({ ok: false, error: "rate_limited" });
   });
+
+  it("returns HTTP 503 when database initialization fails", async () => {
+    vi.mocked(readAnalyticsBody).mockResolvedValueOnce(validEvent());
+
+    vi.mocked(getSupabase).mockImplementationOnce(() => {
+      throw new Error("Database unavailable");
+    });
+
+    const response = await handleAnalyticsPost(request);
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      ok: false,
+      error: "analytics_unavailable",
+    });
+    expect(supabase.rpc).not.toHaveBeenCalled();
+  });
+
+  it("returns HTTP 503 when the database request rejects", async () => {
+    vi.mocked(readAnalyticsBody).mockResolvedValueOnce(validEvent());
+    supabase.rpc.mockRejectedValueOnce(new Error("Connection failed"));
+
+    const response = await handleAnalyticsPost(request);
+
+    expect(response.status).toBe(503);
+    expect(await response.json()).toEqual({
+      ok: false,
+      error: "analytics_unavailable",
+    });
+  });
+
 });

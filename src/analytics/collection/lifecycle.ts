@@ -12,17 +12,36 @@ import { startVisibilityTracking } from "./visibility";
 
 type Cleanup = () => void;
 
-export function startGlobalAnalytics(): Cleanup {
-  const stop = [
-    startClickTracking(),
-    startExitTracking(),
-    startNavigationTracking(),
-    startVisibilityTracking(),
-  ];
+function startTrackers(starters: readonly (() => Cleanup)[]): Cleanup {
+  const cleanups: Cleanup[] = [];
+
+  for (const start of starters) {
+    try {
+      cleanups.push(start());
+    } catch {
+      // Optional trackers must remain isolated.
+    }
+  }
 
   return () => {
-    for (const cleanup of stop) cleanup();
+    for (const cleanup of cleanups.reverse()) {
+      try {
+        cleanup();
+      } catch {
+        // Continue cleaning up the remaining trackers.
+      }
+    }
+    cleanups.length = 0;
   };
+}
+
+export function startGlobalAnalytics(): Cleanup {
+  return startTrackers([
+    startClickTracking,
+    startExitTracking,
+    startNavigationTracking,
+    startVisibilityTracking,
+  ]);
 }
 
 export function recordRouteAnalytics(
@@ -47,15 +66,11 @@ export function recordRouteAnalytics(
 }
 
 export function startRouteAnalytics(pathname: string): Cleanup {
-  const stop = [
-    startHeartbeat(pathname),
-    startCtaExposureTracking(pathname),
-    startDwellTracking(),
-    startDiscoveryTracking(),
-    startScrollTracking(),
-  ];
-
-  return () => {
-    for (const cleanup of stop) cleanup();
-  };
+  return startTrackers([
+    () => startHeartbeat(pathname),
+    () => startCtaExposureTracking(pathname),
+    startDwellTracking,
+    startDiscoveryTracking,
+    startScrollTracking,
+  ]);
 }

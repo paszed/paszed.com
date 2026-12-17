@@ -15,3 +15,5 @@ export function getContact(locale: Locale): ContactContent {
   return contactContent[locale];
 }
 
+
+export type { ContactContent } from "@/features/contact/types";

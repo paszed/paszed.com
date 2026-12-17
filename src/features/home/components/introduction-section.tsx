@@ -1,3 +1,5 @@
+import { Section } from "@/ui/layout/section";
+import { Eyebrow, SectionTitle } from "@/ui/typography";
 import type { HomeIntroduction } from "../types/home";
 import { Container } from "@/ui";
 
@@ -7,21 +9,21 @@ interface IntroductionSectionProps {
 
 export function IntroductionSection({ content }: IntroductionSectionProps) {
   return (
-    <section className="border-b border-border">
+    <Section>
       <Container>
-        <div className="py-24 sm:py-28 lg:py-40">
-          <p className="font-mono text-sm font-medium uppercase tracking-[0.14em] text-fg-secondary">{content.eyebrow}</p>
+        <div>
+          <Eyebrow>{content.eyebrow}</Eyebrow>
 
-          <p className="mt-10 max-w-6xl text-4xl font-semibold leading-[1.05] tracking-[-0.05em] sm:text-6xl lg:text-7xl">
+          <SectionTitle className="mt-8 max-w-4xl">
             {content.statement}{" "}
           <span className="text-fg-secondary">{content.statementEmphasis}</span>
-          </p>
+          </SectionTitle>
 
           <p className="mt-10 max-w-2xl text-lg leading-8 text-fg-secondary sm:text-xl sm:leading-9">
             {content.description}
           </p>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }
