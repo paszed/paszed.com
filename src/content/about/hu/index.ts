@@ -3,12 +3,12 @@ import type { AboutContent } from "@/features/about/types";
 export const huAbout: AboutContent = {
   "eyebrow": "Rólam",
   "title": "Edvard Pasz bemutatkozása",
-  "introduction": "Bécsben élő független szoftverfejlesztő, akit a technológia, a vállalkozás és a világunkat formáló gondolatok érdekelnek.",
+  "introduction": "Bécsben élő alapító és független szoftvermérnök, digitális termékek és szoftverrendszerek fejlesztésével foglalkozik.",
   "profile": {
     "name": "Edvard Pasz",
-    "role": "Szoftver és vállalkozás",
+    "role": "Alapító és szoftvermérnök",
     "bio": [
-      "Bécsben élő független szoftverfejlesztő vagyok. Digitális termékek fejlesztésével, új ötletek felfedezésével és a dolgok működésének megértésével foglalkozom.",
+      "Bécsben élő alapító és független szoftvermérnök vagyok. Digitális termékeket és szoftverrendszereket fejlesztek az első tervektől a technikai megvalósításig.",
       "A szoftverfejlesztés mellett a vállalkozás, a közgazdaságtan, a történelem, valamint a technológia és a társadalom kapcsolata érdekel."
     ]
   },
@@ -24,8 +24,8 @@ export const huAbout: AboutContent = {
     "lead": "Az ötlettől",
     "emphasis": "a megvalósításig",
     "paragraphs": [
-      "Digitális termékeken, szoftverinfrastruktúrán és fejlesztői eszközökön dolgozom. Szeretem végigkísérni az ötleteket a kezdetektől a tervezésen át a megvalósításig.",
-      "Különösen érdekel a független vállalkozások építése és a tartós értéket teremtő termékek fejlesztése."
+      "Jelenlegi munkám része a FeedChamps, az X tartalomkészítőinek szánt versenyplatform. A termékfejlesztésen, a versenyfolyamatokon és a platform működését támogató eszközökön dolgozom. A FeedChamps jelenleg az indulásra készül.",
+      "Emellett fejlesztem a NOTAFUND projektet, amely független vállalkozásaim és tartalomkészítői tevékenységem pénzügyi alakulásának nyilvános követésére szolgál."
     ]
   },
   "principle": {

@@ -12,6 +12,7 @@ describe("structured data", () => {
       "@type": "Person",
       "@id": `${site.url}/#person`,
       name: site.owner,
+      jobTitle: "Founder & Software Engineer",
       url: site.url,
       sameAs: footerSocials.map(({ href }) => href),
     });

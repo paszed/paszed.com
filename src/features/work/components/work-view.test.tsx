@@ -19,6 +19,19 @@ describe("WorkView", () => {
         name: content.title,
       })).toBeInTheDocument();
 
+      expect(screen.getByRole("heading", {
+        name: content.process.title,
+        level: 2,
+      })).toBeInTheDocument();
+
+      for (const step of content.process.steps) {
+        expect(screen.getByRole("heading", {
+          name: step.title,
+          level: 3,
+        })).toBeInTheDocument();
+        expect(screen.getByText(step.description)).toBeInTheDocument();
+      }
+
       for (const { id, topic } of workOfferings) {
         const offering = content.offerings[id];
 

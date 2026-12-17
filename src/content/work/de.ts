@@ -3,11 +3,11 @@ import type { WorkContent } from "@/features/work/types";
 export const deWork: WorkContent = {
   eyebrow: "Berufliche Zusammenarbeit",
   title: "Zusammenarbeit",
-  description: "Ich arbeite mit Einzelpersonen, Gründern und Organisationen in den Bereichen Softwareentwicklung, Technologie und digitale Medien zusammen. Mein Interesse gilt der Entwicklung digitaler Produkte, der Lösung technischer Herausforderungen und langfristigen Partnerschaften.",
+  description: "Ich unterstütze Gründer, Einzelpersonen und Organisationen bei der Entwicklung digitaler Produkte, der Verbesserung von Softwaresystemen und Kooperationen in Technologie und digitalen Medien.",
   offerings: {
     web: {
       title: "Webentwicklung & digitale Erlebnisse",
-      description: "Individuelle Websites, professionelle Portfolios, Unternehmenswebsites und digitale Erlebnisse mit Fokus auf Design, Performance und Barrierefreiheit.",
+      description: "Websites und Onlineshops, die Ihr Unternehmen klar präsentieren, Inhalte einfach verwaltbar machen und Besuchern den nächsten Schritt erleichtern.",
       capabilities: [
         "Website-Entwicklung",
         "E-Commerce",
@@ -19,7 +19,7 @@ export const deWork: WorkContent = {
     },
     product: {
       title: "Software- & Produktentwicklung",
-      description: "Von der ersten Idee bis zum produktiven Einsatz. MVPs, SaaS-Plattformen, Webanwendungen und individuelle digitale Produkte.",
+      description: "Von einer konkreten Produktidee zu einem funktionsfähigen MVP oder einer Anwendung mit den benötigten Funktionen und Arbeitsabläufen.",
       capabilities: [
         "MVP-Entwicklung",
         "SaaS-Plattformen",
@@ -31,7 +31,7 @@ export const deWork: WorkContent = {
     },
     infrastructure: {
       title: "Infrastruktur & Automatisierung",
-      description: "APIs, Datenbanken, Systemintegrationen, Analyseinfrastruktur und Automatisierung für zuverlässige und wartbare digitale Systeme.",
+      description: "Dienste verbinden, Daten strukturieren und wiederkehrende Aufgaben automatisieren, um digitale Systeme einfacher zu betreiben und zu warten.",
       capabilities: [
         "APIs und Integrationen",
         "Datenbankarchitektur",
@@ -43,7 +43,7 @@ export const deWork: WorkContent = {
     },
     sponsorships: {
       title: "Medien & Sponsoring",
-      description: "Gesponserte Inhalte, Produktvorstellungen und Markenkampagnen über meine digitalen Kanäle mit Fokus auf Relevanz und Transparenz.",
+      description: "Relevante Produkte und Marken meiner Zielgruppe durch gesponserte Inhalte und individuell vereinbarte Kooperationen vorstellen.",
       capabilities: [
         "Gesponserte Inhalte",
         "Produktvorstellungen",
@@ -55,7 +55,7 @@ export const deWork: WorkContent = {
     },
     partnerships: {
       title: "Strategische Partnerschaften",
-      description: "Langfristige Zusammenarbeit, strategische Partnerschaften, Markenbotschafterprogramme und gemeinsame Unternehmungen.",
+      description: "Langfristige Kooperationen rund um gemeinsame Produkte, Zielgruppen oder Geschäftsmöglichkeiten mit klar definierten Verantwortlichkeiten.",
       capabilities: [
         "Langfristige Zusammenarbeit",
         "Gemeinsame Unternehmungen",
@@ -67,7 +67,7 @@ export const deWork: WorkContent = {
     },
     advisory: {
       title: "Beratung & Consulting",
-      description: "Technische Beratung, Softwarearchitektur, Produktentwicklungsstrategien und praxisorientierte Unterstützung.",
+      description: "Technische Entscheidungen klären, Projektanforderungen definieren und konkrete Verbesserungsmöglichkeiten im Rahmen einer individuell vereinbarten Beratung identifizieren.",
       capabilities: [
         "Technische Strategie",
         "Softwarearchitektur",
@@ -77,6 +77,27 @@ export const deWork: WorkContent = {
         "Projektdefinition",
       ],
     },
+  },
+  process: {
+    "title": "Ablauf der Zusammenarbeit",
+    "steps": [
+      {
+        "title": "Definieren",
+        "description": "Ziele, Anforderungen und Rahmenbedingungen klären. Der Projektkonfigurator hilft bei der Vorbereitung."
+      },
+      {
+        "title": "Planen",
+        "description": "Leistungsumfang, Prioritäten, Zeitrahmen und Konditionen vor Entwicklungsbeginn abstimmen."
+      },
+      {
+        "title": "Entwickeln",
+        "description": "Die vereinbarte Lösung schrittweise entwickeln und überprüfen."
+      },
+      {
+        "title": "Übergeben",
+        "description": "Die vereinbarten Ergebnisse bereitstellen und übergeben. Laufende Betreuung wird separat vereinbart."
+      }
+    ]
   },
   inquire: "Anfragen",
   builder: {

@@ -52,7 +52,7 @@ export default async function HomePage({ params }: HomePageProps) {
         </>
       ) : null}
       <Hero content={content.hero} locale={locale} />
-      <IntroductionSection content={content.introduction} />
+      <IntroductionSection content={content.introduction} locale={locale} />
       <Section>
         <Container>
           <div>

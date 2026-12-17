@@ -2,8 +2,13 @@ export interface HomeHero {
   eyebrow: string;
   title: string;
   titleEmphasis: string;
+  role: string;
   description: string;
   primaryCta: {
+    label: string;
+    href: string;
+  };
+  secondaryCta: {
     label: string;
     href: string;
   };
@@ -14,6 +19,11 @@ export interface HomeIntroduction {
   statement: string;
   statementEmphasis: string;
   description: string;
+  builderDescription: string;
+  builderCta: {
+    label: string;
+    href: string;
+  };
 }
 
 export interface HomeContact {

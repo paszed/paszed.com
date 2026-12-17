@@ -23,16 +23,27 @@ export function Hero({ content, locale }: HeroProps) {
               <span className="block">{content.title}</span>
               <span className="block">{content.titleEmphasis}</span>
             </h1>
-            <p className="mt-4 max-w-lg text-base leading-7 text-fg-secondary sm:mt-8 sm:text-lg sm:leading-8">
+            <p className="mt-5 text-base font-semibold leading-7 text-fg sm:mt-6 sm:text-xl">
+              {content.role}
+            </p>
+            <p className="mt-2 max-w-lg text-base leading-7 text-fg-secondary sm:mt-3 sm:text-lg sm:leading-8">
               {content.description}
             </p>
-            <ButtonLink
-              href={localizePath(content.primaryCta.href, locale)}
-              data-analytics-id="home.hero.primary-cta"
-              className="mt-5 sm:mt-8"
-            >
-              {content.primaryCta.label}
-            </ButtonLink>
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8">
+              <ButtonLink
+                href={localizePath(content.primaryCta.href, locale)}
+                data-analytics-id="home.hero.primary-cta"
+              >
+                {content.primaryCta.label}
+              </ButtonLink>
+              <ButtonLink
+                href={localizePath(content.secondaryCta.href, locale)}
+                data-analytics-id="home.hero.secondary-cta"
+                variant="secondary"
+              >
+                {content.secondaryCta.label}
+              </ButtonLink>
+            </div>
           </div>
           <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
             <ManagedImage

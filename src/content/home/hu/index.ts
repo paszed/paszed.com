@@ -5,8 +5,13 @@ export const huHome: HomeContent = {
     "eyebrow": "BÉCS, AUSZTRIA",
     "title": "Edvard",
     "titleEmphasis": "Pasz",
-    "description": "Szoftver, vállalkozás és a megértésre való törekvés.",
+    "description": "Digitális termékeket, webalkalmazásokat és szoftverrendszereket fejlesztek, független szakemberként alapítókkal és szervezetekkel együttműködve.",
     "primaryCta": {
+      "label": "Dolgozz velem",
+      "href": "/work"
+    },
+    "role": "Alapító és szoftvermérnök",
+    "secondaryCta": {
       "label": "Rólam",
       "href": "/about"
     }
@@ -16,7 +21,12 @@ export const huHome: HomeContent = {
     "eyebrow": "Bemutatkozás",
     "statement": "A kíváncsiságtól",
     "statementEmphasis": "az alkotásig",
-    "description": "Bécsben élő független szoftverfejlesztő vagyok. A technológia, a vállalkozás és a világunkat formáló gondolatok érdekelnek."
+    "description": "Bécsben élő független szoftverfejlesztő vagyok. A technológia, a vállalkozás és a világunkat formáló gondolatok érdekelnek.",
+    "builderDescription": "Van egy projektötleted? Határozd meg az igényeidet, és készíts projektleírást a beszélgetésünkhöz.",
+    "builderCta": {
+      "label": "Projekt konfigurálása",
+      "href": "/work/project"
+    }
   },
 
   contact: {

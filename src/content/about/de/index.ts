@@ -3,12 +3,12 @@ import type { AboutContent } from "@/features/about/types";
 export const deAbout: AboutContent = {
   "eyebrow": "Über mich",
   "title": "Über Edvard Pasz",
-  "introduction": "Unabhängiger Softwareentwickler in Wien mit Interesse an Technologie, Unternehmertum und den Ideen, die unsere Welt prägen.",
+  "introduction": "Gründer und unabhängiger Softwareentwickler in Wien mit Fokus auf digitale Produkte und Softwaresysteme.",
   "profile": {
     "name": "Edvard Pasz",
-    "role": "Software und Unternehmertum",
+    "role": "Gründer & Softwareentwickler",
     "bio": [
-      "Ich bin unabhängiger Softwareentwickler in Wien. Meine Arbeit dreht sich um digitale Produkte, neue Ideen und das Verständnis dafür, wie Dinge funktionieren.",
+      "Ich bin Gründer und unabhängiger Softwareentwickler in Wien. Ich entwickle digitale Produkte und Softwaresysteme von der ersten Gestaltung bis zur technischen Umsetzung.",
       "Neben Software interessieren mich Unternehmertum, Wirtschaft, Geschichte und das Zusammenspiel von Technologie und Gesellschaft."
     ]
   },
@@ -24,8 +24,8 @@ export const deAbout: AboutContent = {
     "lead": "Von der Idee",
     "emphasis": "zur Wirklichkeit",
     "paragraphs": [
-      "Meine Arbeit umfasst digitale Produkte, Softwareinfrastruktur und Entwicklerwerkzeuge. Ich begleite Ideen gerne von ihren Anfängen über die Gestaltung bis zur technischen Umsetzung.",
-      "Besonders interessieren mich der Aufbau unabhängiger Unternehmen und die Entwicklung von Produkten, die langfristigen Mehrwert schaffen."
+      "Zu meiner aktuellen Arbeit gehört FeedChamps, eine Wettbewerbsplattform für Creator auf X. Meine Arbeit umfasst die Produktentwicklung, Wettbewerbsabläufe und operative Werkzeuge der Plattform. FeedChamps befindet sich in der Vorbereitung auf den Start.",
+      "Außerdem entwickle ich NOTAFUND, ein öffentliches Einnahmenregister zur Dokumentation der finanziellen Entwicklung meiner unabhängigen Projekte und Creator-Aktivitäten."
     ]
   },
   "principle": {

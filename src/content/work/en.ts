@@ -3,11 +3,11 @@ import type { WorkContent } from "@/features/work/types";
 export const enWork: WorkContent = {
   eyebrow: "Professional engagements",
   title: "Work with me",
-  description: "I work with individuals, founders and organizations across software development, technology and digital media. I welcome opportunities to build products, solve technical challenges and establish meaningful partnerships.",
+  description: "I help founders, individuals and organizations develop digital products, improve software systems and explore collaborations in technology and digital media.",
   offerings: {
     web: {
       title: "Web & Digital Experiences",
-      description: "Custom websites, professional portfolios, company websites and digital experiences, with an emphasis on design, performance and accessibility.",
+      description: "Build a website or online store that presents your business clearly, makes content manageable and helps visitors take the next step.",
       capabilities: [
         "Website development",
         "E-commerce",
@@ -19,7 +19,7 @@ export const enWork: WorkContent = {
     },
     product: {
       title: "Software & Product Development",
-      description: "From initial concept to production. MVPs, SaaS platforms, web applications and custom digital products built around real requirements.",
+      description: "Turn a defined product idea into a working MVP or application, with the features and workflows your users need.",
       capabilities: [
         "MVP development",
         "SaaS platforms",
@@ -31,7 +31,7 @@ export const enWork: WorkContent = {
     },
     infrastructure: {
       title: "Infrastructure & Automation",
-      description: "APIs, databases, system integrations, analytics infrastructure and automation for reliable and maintainable digital systems.",
+      description: "Connect services, structure data and automate recurring tasks to make your digital systems easier to operate and maintain.",
       capabilities: [
         "APIs and integrations",
         "Database architecture",
@@ -43,7 +43,7 @@ export const enWork: WorkContent = {
     },
     sponsorships: {
       title: "Media & Sponsorships",
-      description: "Sponsored content, product introductions and brand campaigns across my digital presence, with an emphasis on relevance and transparency.",
+      description: "Introduce relevant products and brands to my audience through sponsored content and individually scoped collaborations.",
       capabilities: [
         "Sponsored content",
         "Product introductions",
@@ -55,7 +55,7 @@ export const enWork: WorkContent = {
     },
     partnerships: {
       title: "Strategic Partnerships",
-      description: "Long-term collaborations, strategic partnerships, ambassadorships and joint ventures across technology and digital media.",
+      description: "Explore ongoing collaborations around a shared product, audience or commercial opportunity, with responsibilities agreed together.",
       capabilities: [
         "Long-term collaborations",
         "Joint ventures",
@@ -67,7 +67,7 @@ export const enWork: WorkContent = {
     },
     advisory: {
       title: "Advisory & Consulting",
-      description: "Technical direction, software architecture, product development strategy and practical guidance for individuals and organizations.",
+      description: "Clarify technical decisions, define project requirements and identify practical improvements through a separately scoped advisory engagement.",
       capabilities: [
         "Technical strategy",
         "Software architecture",
@@ -77,6 +77,27 @@ export const enWork: WorkContent = {
         "Project scoping",
       ],
     },
+  },
+  process: {
+    "title": "How we work together",
+    "steps": [
+      {
+        "title": "Define",
+        "description": "Understand the objectives, requirements and constraints. The Project Builder can help prepare an initial brief."
+      },
+      {
+        "title": "Scope",
+        "description": "Agree on deliverables, trade-offs, timeline and commercial terms before development begins."
+      },
+      {
+        "title": "Build",
+        "description": "Develop and validate the agreed solution in manageable iterations."
+      },
+      {
+        "title": "Deliver",
+        "description": "Prepare the agreed deliverables, deployment and handoff. Ongoing support is scoped separately."
+      }
+    ]
   },
   inquire: "Inquire",
   builder: {

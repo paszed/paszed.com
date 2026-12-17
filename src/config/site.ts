@@ -8,7 +8,7 @@ export const site = {
   url: "https://paszed.com",
   title: "Edvard Pasz",
   description:
-    "The personal website of Edvard Pasz. Software, entrepreneurship, projects and perspectives.",
+    "Edvard Pasz, founder and independent software engineer in Vienna. Digital products, software systems and entrepreneurship.",
   locale: "en_US",
 } as const;
 

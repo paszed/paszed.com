@@ -5,8 +5,13 @@ export const enHome: HomeContent = {
     "eyebrow": "VIENNA, AUSTRIA",
     "title": "Edvard",
     "titleEmphasis": "Pasz",
-    "description": "Software, entrepreneurship and the pursuit of understanding.",
+    "description": "I build digital products, web applications and software systems, working independently with founders and organizations.",
     "primaryCta": {
+      "label": "Work with me",
+      "href": "/work"
+    },
+    "role": "Founder & Software Engineer",
+    "secondaryCta": {
       "label": "About me",
       "href": "/about"
     }
@@ -16,7 +21,12 @@ export const enHome: HomeContent = {
     "eyebrow": "Introduction",
     "statement": "Curiosity",
     "statementEmphasis": "into creation",
-    "description": "I am an independent software developer based in Vienna, interested in technology, entrepreneurship and the ideas that shape the world around us."
+    "description": "I am an independent software developer based in Vienna, interested in technology, entrepreneurship and the ideas that shape the world around us.",
+    "builderDescription": "Have a project in mind? Outline your requirements and prepare a brief for our conversation.",
+    "builderCta": {
+      "label": "Configure your project",
+      "href": "/work/project"
+    }
   },
 
   contact: {

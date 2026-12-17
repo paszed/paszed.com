@@ -76,6 +76,28 @@ export function WorkView({ content, locale }: {
           );
         })}
       </div>
+      <section
+        aria-labelledby="work-process-title"
+        className="mt-8 border-t border-border pt-8"
+      >
+        <h2
+          id="work-process-title"
+          className="font-editorial text-3xl font-normal tracking-tight sm:text-4xl"
+        >
+          {content.process.title}
+        </h2>
+        <ol className="mt-6 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+          {content.process.steps.map((step) => (
+            <li key={step.title} className="border-t border-border pt-4">
+              <h3 className="text-lg font-semibold text-fg">{step.title}</h3>
+              <p className="mt-2 text-base leading-7 text-fg-secondary">
+                {step.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <PageContactCta
         content={{
           lead: content.correspondence.title,

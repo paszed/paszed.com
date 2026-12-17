@@ -9,8 +9,10 @@ const hero: HomeContent["hero"] = {
   eyebrow: "Hero eyebrow",
   title: "Edvard",
   titleEmphasis: "Pasz",
+  role: "Founder & Software Engineer",
   description: "Hero description",
-  primaryCta: { label: "Explore work", href: "/projects" },
+  primaryCta: { label: "Explore work", href: "/work" },
+  secondaryCta: { label: "About me", href: "/about" },
 };
 
 const introduction: HomeContent["introduction"] = {
@@ -18,6 +20,8 @@ const introduction: HomeContent["introduction"] = {
   statement: "Independent",
   statementEmphasis: "engineering.",
   description: "Introduction description",
+  builderDescription: "Prepare your project brief",
+  builderCta: { label: "Configure your project", href: "/work/project" },
 };
 
 const contact: HomeContent["contact"] = {
@@ -34,8 +38,12 @@ describe("home components", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/Edvard\s*Pasz/);
     expect(screen.getByText("Hero eyebrow")).toBeInTheDocument();
     expect(screen.getByText("Hero description")).toBeInTheDocument();
+    expect(screen.getByText("Founder & Software Engineer")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "About me" })).toHaveAttribute(
+      "href", "/de/about",
+    );
     expect(screen.getByRole("link", { name: "Explore work" })).toHaveAttribute(
-      "href", "/de/projects",
+      "href", "/de/work",
     );
     expect(screen.getByRole("link", { name: "Explore work" })).toHaveAttribute(
       "data-analytics-id", "home.hero.primary-cta",
@@ -43,12 +51,16 @@ describe("home components", () => {
   });
 
   it("renders the introduction", () => {
-    render(<IntroductionSection content={introduction} />);
+    render(<IntroductionSection content={introduction} locale="hu" />);
     expect(screen.getByText("Introduction eyebrow")).toBeInTheDocument();
     expect(screen.getByText(/Independent/)).toHaveTextContent(
       "Independent engineering.",
     );
     expect(screen.getByText("Introduction description")).toBeInTheDocument();
+    expect(screen.getByText("Prepare your project brief")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Configure your project" })).toHaveAttribute(
+      "href", "/hu/work/project",
+    );
   });
 
   it("renders the contact CTA with its analytics identifier", () => {

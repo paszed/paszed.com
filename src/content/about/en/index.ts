@@ -3,12 +3,12 @@ import type { AboutContent } from "@/features/about/types";
 export const enAbout: AboutContent = {
   "eyebrow": "About",
   "title": "About Edvard Pasz",
-  "introduction": "Independent software developer based in Vienna, exploring technology, entrepreneurship and the ideas that shape our world.",
+  "introduction": "Vienna-based founder and independent software engineer, building digital products and software systems.",
   "profile": {
     "name": "Edvard Pasz",
-    "role": "Software and entrepreneurship",
+    "role": "Founder & Software Engineer",
     "bio": [
-      "I am an independent software developer based in Vienna. My work revolves around building digital products, exploring new ideas and understanding how things work.",
+      "I am a founder and independent software engineer based in Vienna. I develop digital products and software systems, taking ideas from initial design through technical implementation.",
       "Beyond software, I am interested in entrepreneurship, economics, history and the relationship between technology and society."
     ]
   },
@@ -24,8 +24,8 @@ export const enAbout: AboutContent = {
     "lead": "From ideas",
     "emphasis": "to reality",
     "paragraphs": [
-      "My work spans digital products, software infrastructure and developer tools. I enjoy taking an idea from its earliest stages through design, development and implementation.",
-      "I am particularly interested in building independent ventures and creating products that provide lasting value."
+      "My current work includes FeedChamps, a competition platform for creators on X. I work on product development, competition workflows and the operational tools supporting the platform. FeedChamps is currently preparing for launch.",
+      "I also develop NOTAFUND, a public ledger designed to document the financial progress of my independent ventures and creator activity."
     ]
   },
   "principle": {

@@ -3,11 +3,11 @@ import type { WorkContent } from "@/features/work/types";
 export const huWork: WorkContent = {
   eyebrow: "Szakmai együttműködés",
   title: "Együttműködés",
-  description: "Magánszemélyekkel, alapítókkal és szervezetekkel dolgozom együtt a szoftverfejlesztés, a technológia és a digitális média területén. Nyitott vagyok új termékek fejlesztésére, technikai kihívások megoldására és hosszú távú partnerségekre.",
+  description: "Alapítókat, magánszemélyeket és szervezeteket támogatok digitális termékek fejlesztésében, szoftverrendszerek javításában, valamint technológiai és médiapartnerségek kialakításában.",
   offerings: {
     web: {
       title: "Webfejlesztés és digitális élmények",
-      description: "Egyedi weboldalak, professzionális portfóliók, vállalati honlapok és digitális élmények, a dizájnra, a teljesítményre és az akadálymentességre összpontosítva.",
+      description: "Weboldalak és webáruházak, amelyek érthetően mutatják be vállalkozását, egyszerűsítik a tartalomkezelést és segítik a látogatók tájékozódását.",
       capabilities: [
         "Weboldalfejlesztés",
         "E-kereskedelem",
@@ -19,7 +19,7 @@ export const huWork: WorkContent = {
     },
     product: {
       title: "Szoftver- és termékfejlesztés",
-      description: "Az első ötlettől az éles működésig. MVP-k, SaaS-platformok, webalkalmazások és egyedi digitális termékek fejlesztése.",
+      description: "A konkrét termékötlettől a működő MVP-ig vagy alkalmazásig, a felhasználók számára szükséges funkciókkal és munkafolyamatokkal.",
       capabilities: [
         "MVP-fejlesztés",
         "SaaS-platformok",
@@ -31,7 +31,7 @@ export const huWork: WorkContent = {
     },
     infrastructure: {
       title: "Infrastruktúra és automatizálás",
-      description: "API-k, adatbázisok, rendszerintegrációk, analitikai infrastruktúra és automatizálás megbízható digitális rendszerekhez.",
+      description: "Szolgáltatások összekapcsolása, adatok rendszerezése és ismétlődő feladatok automatizálása az egyszerűbb üzemeltetés és karbantartás érdekében.",
       capabilities: [
         "API-k és integrációk",
         "Adatbázis-architektúra",
@@ -43,7 +43,7 @@ export const huWork: WorkContent = {
     },
     sponsorships: {
       title: "Média és szponzoráció",
-      description: "Szponzorált tartalmak, termékbemutatók és márkakampányok digitális csatornáimon, a relevancia és az átláthatóság jegyében.",
+      description: "Releváns termékek és márkák bemutatása a közönségemnek szponzorált tartalmakkal és egyedileg egyeztetett együttműködésekkel.",
       capabilities: [
         "Szponzorált tartalmak",
         "Termékbemutatók",
@@ -55,7 +55,7 @@ export const huWork: WorkContent = {
     },
     partnerships: {
       title: "Stratégiai partnerségek",
-      description: "Hosszú távú együttműködések, stratégiai partnerségek, márkanagyköveti programok és közös vállalkozások.",
+      description: "Hosszú távú együttműködések közös termékek, célközönségek vagy üzleti lehetőségek mentén, egyeztetett felelősségi körökkel.",
       capabilities: [
         "Hosszú távú együttműködések",
         "Közös vállalkozások",
@@ -67,7 +67,7 @@ export const huWork: WorkContent = {
     },
     advisory: {
       title: "Tanácsadás",
-      description: "Technikai iránymutatás, szoftverarchitektúra, termékfejlesztési stratégia és gyakorlati szakmai támogatás.",
+      description: "Technikai döntések tisztázása, projektkövetelmények meghatározása és gyakorlati fejlesztési lehetőségek azonosítása egyedileg egyeztetett tanácsadás keretében.",
       capabilities: [
         "Technikai stratégia",
         "Szoftverarchitektúra",
@@ -77,6 +77,27 @@ export const huWork: WorkContent = {
         "Projektkövetelmények meghatározása",
       ],
     },
+  },
+  process: {
+    "title": "Az együttműködés folyamata",
+    "steps": [
+      {
+        "title": "Meghatározás",
+        "description": "A célok, követelmények és korlátok tisztázása. A projekttervező segít az előkészítésben."
+      },
+      {
+        "title": "Tervezés",
+        "description": "A feladatok, prioritások, időkeret és üzleti feltételek egyeztetése a fejlesztés előtt."
+      },
+      {
+        "title": "Fejlesztés",
+        "description": "A megbeszélt megoldás lépésenkénti fejlesztése és ellenőrzése."
+      },
+      {
+        "title": "Átadás",
+        "description": "A megbeszélt eredmények elkészítése és átadása. A folyamatos támogatás külön megállapodás tárgya."
+      }
+    ]
   },
   inquire: "Érdeklődés",
   builder: {

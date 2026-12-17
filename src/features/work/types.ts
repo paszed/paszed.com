@@ -11,6 +11,13 @@ export interface WorkContent {
   title: string;
   description: string;
   offerings: Record<WorkOfferingId, WorkOfferingContent>;
+  process: {
+    title: string;
+    steps: readonly {
+      title: string;
+      description: string;
+    }[];
+  };
   inquire: string;
   builder: {
     title: string;

@@ -8,6 +8,7 @@ export function createPersonSchema(): Schema {
     "@type": "Person",
     "@id": `${site.url}/#person`,
     name: site.owner,
+    jobTitle: "Founder & Software Engineer",
     url: site.url,
     sameAs: footerSocials.map(({ href }) => href),
     image: `${site.url}/images/portrait.jpg`,
