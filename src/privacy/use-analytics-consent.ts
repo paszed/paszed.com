@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { isAnalyticsEnabled } from "./analytics-policy";
+import { hasAnalyticsPreference, isAnalyticsEnabled } from "./analytics-policy";
 
 function subscribe(onChange: () => void) {
   window.addEventListener("paszed:privacy:change", onChange);
@@ -19,4 +19,12 @@ function getServerSnapshot() {
 
 export function useAnalyticsConsent() {
   return useSyncExternalStore(subscribe, isAnalyticsEnabled, getServerSnapshot);
+}
+
+export function useAnalyticsPreference(): boolean | null {
+  return useSyncExternalStore<boolean | null>(
+    subscribe,
+    hasAnalyticsPreference,
+    () => null,
+  );
 }

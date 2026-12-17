@@ -7,6 +7,7 @@ export const huFooter: FooterContent = {
       projects: "Projektek",
       about: "Rólam",
       specs: "Specifikációk",
+      work: "Együttműködés",
       contact: "Kapcsolat",
     },
   },

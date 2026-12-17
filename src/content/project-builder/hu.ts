@@ -1,0 +1,181 @@
+import type { ProjectBuilderContent } from "@/features/project-builder/content";
+
+export const huProjectBuilder = {
+  "title": "Projektkonfigurátor",
+  "description": "Határozza meg projektjét, fedezze fel a lehetőségeket, és készítse elő az együttműködést.",
+  "steps": {
+    "type": "Projekt típusa",
+    "objectives": "Célok",
+    "capabilities": "Funkciók",
+    "appearance": "Megjelenés",
+    "color": "Színek",
+    "materials": "Meglévő anyagok",
+    "delivery": "Határidő és költségkeret",
+    "requirements": "További követelmények",
+    "review": "Projektösszefoglaló"
+  },
+  "types": {
+    "landing-page": "Landing oldal",
+    "website": "Weboldal",
+    "commerce": "Webáruház",
+    "web-app": "Webalkalmazás",
+    "mobile-app": "Mobilalkalmazás",
+    "community": "Közösségi platform",
+    "form": "Űrlap",
+    "calculator": "Kalkulátor",
+    "automation": "Automatizálás",
+    "integration": "Integráció",
+    "infrastructure": "Infrastruktúra",
+    "custom": "Egyedi projekt"
+  },
+  "typeDescriptions": {
+    "landing-page": "Egy konkrét célra összpontosító oldal.",
+    "website": "Teljes digitális jelenlét vállalkozása vagy márkája számára.",
+    "commerce": "Digitális áruház termékekhez és tranzakciókhoz.",
+    "web-app": "Böngészőből elérhető interaktív szoftver.",
+    "mobile-app": "Mobil eszközökre tervezett alkalmazás.",
+    "community": "Tagoknak és közösségi interakcióknak szánt platform.",
+    "form": "Strukturált adatgyűjtés és beküldés.",
+    "calculator": "Interaktív számítások, becslések és összehasonlítások.",
+    "automation": "Automatizált folyamatok és ismétlődő munkafolyamatok.",
+    "integration": "Összekapcsolt rendszerek, szolgáltatások és adatfolyamok.",
+    "infrastructure": "Megbízható szoftverrendszerek technikai alapjai.",
+    "custom": "Egyedi megoldás az előre meghatározott kategóriákon túl."
+  },
+  "objectives": {
+    "establish-presence": "Digitális jelenlét kialakítása",
+    "present-product": "Termék bemutatása",
+    "present-service": "Szolgáltatás bemutatása",
+    "generate-leads": "Érdeklődők szerzése",
+    "drive-signups": "Regisztrációk növelése",
+    "validate-idea": "Ötlet validálása",
+    "sell-products": "Termékek értékesítése",
+    "sell-services": "Szolgáltatások értékesítése",
+    "manage-content": "Tartalom kezelése",
+    "manage-customers": "Ügyfelek kezelése",
+    "manage-data": "Adatok kezelése",
+    "improve-operations": "Működés javítása",
+    "automate-workflows": "Munkafolyamatok automatizálása",
+    "connect-systems": "Rendszerek összekapcsolása",
+    "build-community": "Közösség építése",
+    "measure-performance": "Teljesítmény mérése",
+    "modernize-existing": "Meglévő rendszer korszerűsítése",
+    "other": "Egyéb célok"
+  },
+  "groups": {
+    "commerce": "Kereskedelem",
+    "operations": "Üzleti folyamatok",
+    "content": "Tartalom",
+    "growth": "Növekedés",
+    "community": "Közösség",
+    "integrations": "Integrációk",
+    "infrastructure": "Infrastruktúra"
+  },
+  "capabilities": {
+    "product-catalogue": "Termékkatalógus",
+    "cart-checkout": "Kosár és fizetés",
+    "payments": "Fizetések",
+    "subscriptions": "Előfizetések",
+    "order-management": "Rendeléskezelés",
+    "booking-scheduling": "Foglalás és időpontkezelés",
+    "crm": "Ügyfélkezelés",
+    "workflow-automation": "Munkafolyamat-automatizálás",
+    "internal-dashboard": "Belső irányítópult",
+    "reporting": "Jelentések",
+    "cms": "Tartalomkezelő rendszer",
+    "structured-content": "Strukturált tartalom",
+    "content-migration": "Tartalommigráció",
+    "editorial-workflows": "Szerkesztési folyamatok",
+    "localization": "Lokalizáció",
+    "seo": "Keresőoptimalizálás",
+    "analytics": "Analitika",
+    "lead-generation": "Érdeklődőszerzés",
+    "conversion-tracking": "Konverziókövetés",
+    "campaign-infrastructure": "Kampányinfrastruktúra",
+    "authentication": "Hitelesítés",
+    "access-control": "Hozzáférés-kezelés",
+    "user-profiles": "Felhasználói profilok",
+    "member-areas": "Tagi felületek",
+    "user-interaction": "Felhasználói interakció",
+    "third-party-platforms": "Külső platformok",
+    "external-apis": "Külső API-k",
+    "data-synchronization": "Adatszinkronizálás",
+    "custom-integrations": "Egyedi integrációk",
+    "webhooks": "Webhookok",
+    "database": "Adatbázis",
+    "backend": "Backend",
+    "deployment": "Telepítés",
+    "monitoring": "Monitorozás",
+    "security-hardening": "Biztonsági megerősítés",
+    "testing": "Tesztelés"
+  },
+  "appearances": {
+    "minimal": "Minimalista",
+    "bold": "Karakteres",
+    "warm": "Meleg",
+    "technical": "Technikai",
+    "playful": "Játékos",
+    "editorial": "Szerkesztőségi"
+  },
+  "colors": {
+    "neutral": "Semleges",
+    "monochrome": "Monokróm",
+    "warm": "Meleg",
+    "cool": "Hideg",
+    "colorful": "Színes",
+    "brand": "Márka ihlette"
+  },
+  "accents": {
+    "primary": "Elsődleges",
+    "secondary": "Másodlagos",
+    "tertiary": "Harmadlagos",
+    "quaternary": "Negyedleges"
+  },
+  "materials": {
+    "design-file": "Dizájnfájlok",
+    "website-reference": "Weboldalreferenciák",
+    "brand-assets": "Arculati elemek",
+    "content": "Szöveges tartalom",
+    "images": "Képek",
+    "existing-codebase": "Meglévő kódbázis",
+    "nothing": "Még nincs semmi"
+  },
+  "timelines": {
+    "flexible": "Rugalmas",
+    "within-month": "Egy hónapon belül",
+    "one-to-three-months": "Egy-három hónap",
+    "three-months-plus": "Három hónap vagy több",
+    "specific-deadline": "Konkrét határidő"
+  },
+  "preview": {
+    "title": "Dizájnelőnézet",
+    "empty": "Válasszon vizuális projektet a dizájnirány felfedezéséhez.",
+    "disclaimer": "Szemléltető dizájnkoncepció. Nem végleges terv vagy árajánlat."
+  },
+  "handoff": {
+    "attached": "Mellékelt projektösszefoglaló",
+    "remove": "Projektösszefoglaló eltávolítása",
+    "copyFallback": "A projektösszefoglaló bekerül az e-mailbe. Ha a levelezőprogram nem tudja megnyitni a teljes üzenetet, másolja át az összefoglalót kézzel.",
+    "failed": "A projektösszefoglaló automatikus átvitele sikertelen.",
+    "manual": "Másolja az alábbi összefoglalót az e-mailjébe."
+  },
+  "actions": {
+    "save": "Módosítások mentése",
+    "cancel": "Mégse",
+    "confirmReset": "Elveti a jelenlegi projektet és újrakezdi?",
+    "back": "Vissza",
+    "next": "Tovább",
+    "contact": "Projekt megbeszélése",
+    "reset": "Újrakezdés"
+  },
+  "fields": {
+    "visual": "Szüksége van a projektnek vizuális felületre?",
+    "yes": "Igen",
+    "no": "Nem",
+    "budget": "Becsült költségkeret",
+    "deadline": "Kívánt határidő",
+    "notes": "Projektkövetelmények",
+    "optional": "Opcionális",
+    "unspecified": "Nincs megadva"
+  }
+} satisfies ProjectBuilderContent;

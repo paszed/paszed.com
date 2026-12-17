@@ -1,3 +1,5 @@
+import { PageContactCta } from "@/ui/patterns/page-contact-cta";
+import { projectCta } from "@/content/projects/cta";
 import { Container } from "@/ui/layout/container";
 import { PageHeader } from "@/ui/patterns/page-header";
 import { ProjectList } from "@/features/projects/components/project-list";
@@ -20,9 +22,17 @@ describe("localized projects page", () => {
         }));
       const page = await ProjectsPage({ params: Promise.resolve({ locale }) });
       expect(page?.type).toBe(Container);
-      expect(page?.props.children).toHaveLength(2);
+      expect(page?.props.children).toHaveLength(3);
 
-      const [header, list] = page!.props.children;
+      const [header, list, cta] = page!.props.children;
+
+      expect(cta.props.children.type).toBe(PageContactCta);
+      expect(cta.props.children.props).toMatchObject({
+        content: projectCta[locale],
+        href: locale === "en" ? "/work" : `/${locale}/work`,
+        analyticsId: "projects.work.cta",
+        variant: "compact",
+      });
       const content = getProjects(locale);
 
       expect(header.type).toBe(PageHeader);

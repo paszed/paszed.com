@@ -1,3 +1,4 @@
+import type { correspondenceTemplates } from "@/content/contact/correspondence";
 import type { enContactFlow } from "@/content/contact/en/flow";
 
 type Localized<T> = T extends string
@@ -7,6 +8,7 @@ type Localized<T> = T extends string
     : { [K in keyof T]: Localized<T[K]> };
 
 export interface ContactContent extends Localized<typeof enContactFlow> {
+  correspondence: (typeof correspondenceTemplates)[keyof typeof correspondenceTemplates];
   eyebrow: string;
   title: string;
   description: string;

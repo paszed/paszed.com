@@ -1,0 +1,181 @@
+import type { ProjectBuilderContent } from "@/features/project-builder/content";
+
+export const deProjectBuilder = {
+  "title": "Projektkonfigurator",
+  "description": "Definieren Sie Ihr Projekt, erkunden Sie die Möglichkeiten und bereiten Sie unsere Zusammenarbeit vor.",
+  "steps": {
+    "type": "Projektart",
+    "objectives": "Ziele",
+    "capabilities": "Funktionen",
+    "appearance": "Erscheinungsbild",
+    "color": "Farben",
+    "materials": "Vorhandene Materialien",
+    "delivery": "Zeit- und Budgetrahmen",
+    "requirements": "Weitere Anforderungen",
+    "review": "Projektübersicht"
+  },
+  "types": {
+    "landing-page": "Landingpage",
+    "website": "Website",
+    "commerce": "E-Commerce",
+    "web-app": "Webanwendung",
+    "mobile-app": "Mobile Anwendung",
+    "community": "Community-Plattform",
+    "form": "Formular",
+    "calculator": "Rechner",
+    "automation": "Automatisierung",
+    "integration": "Integration",
+    "infrastructure": "Infrastruktur",
+    "custom": "Individuelles Projekt"
+  },
+  "typeDescriptions": {
+    "landing-page": "Eine fokussierte Seite für ein konkretes Ziel.",
+    "website": "Ein vollständiger digitaler Auftritt für Ihr Unternehmen oder Ihre Marke.",
+    "commerce": "Ein digitaler Shop für Produkte und Transaktionen.",
+    "web-app": "Interaktive Software für den Browser.",
+    "mobile-app": "Eine Anwendung für mobile Endgeräte.",
+    "community": "Eine Plattform für Mitglieder und Interaktion.",
+    "form": "Strukturierte Datenerfassung und Übermittlung.",
+    "calculator": "Interaktive Berechnungen, Schätzungen und Vergleiche.",
+    "automation": "Automatisierte Prozesse und wiederkehrende Arbeitsabläufe.",
+    "integration": "Vernetzte Systeme, Dienste und Datenflüsse.",
+    "infrastructure": "Technische Grundlagen für zuverlässige Softwaresysteme.",
+    "custom": "Eine individuelle Lösung außerhalb vorgegebener Kategorien."
+  },
+  "objectives": {
+    "establish-presence": "Digitale Präsenz aufbauen",
+    "present-product": "Produkt präsentieren",
+    "present-service": "Dienstleistung präsentieren",
+    "generate-leads": "Anfragen generieren",
+    "drive-signups": "Registrierungen steigern",
+    "validate-idea": "Idee validieren",
+    "sell-products": "Produkte verkaufen",
+    "sell-services": "Dienstleistungen verkaufen",
+    "manage-content": "Inhalte verwalten",
+    "manage-customers": "Kunden verwalten",
+    "manage-data": "Daten verwalten",
+    "improve-operations": "Betriebsabläufe verbessern",
+    "automate-workflows": "Arbeitsabläufe automatisieren",
+    "connect-systems": "Systeme verbinden",
+    "build-community": "Community aufbauen",
+    "measure-performance": "Leistung messen",
+    "modernize-existing": "Bestehendes System modernisieren",
+    "other": "Weitere Ziele"
+  },
+  "groups": {
+    "commerce": "Handel",
+    "operations": "Geschäftsprozesse",
+    "content": "Inhalte",
+    "growth": "Wachstum",
+    "community": "Community",
+    "integrations": "Integrationen",
+    "infrastructure": "Infrastruktur"
+  },
+  "capabilities": {
+    "product-catalogue": "Produktkatalog",
+    "cart-checkout": "Warenkorb und Checkout",
+    "payments": "Zahlungen",
+    "subscriptions": "Abonnements",
+    "order-management": "Bestellverwaltung",
+    "booking-scheduling": "Buchung und Terminplanung",
+    "crm": "Kundenmanagement",
+    "workflow-automation": "Workflow-Automatisierung",
+    "internal-dashboard": "Internes Dashboard",
+    "reporting": "Berichtswesen",
+    "cms": "Content-Management-System",
+    "structured-content": "Strukturierte Inhalte",
+    "content-migration": "Inhaltsmigration",
+    "editorial-workflows": "Redaktionelle Arbeitsabläufe",
+    "localization": "Lokalisierung",
+    "seo": "Suchmaschinenoptimierung",
+    "analytics": "Analytics",
+    "lead-generation": "Leadgenerierung",
+    "conversion-tracking": "Conversion-Tracking",
+    "campaign-infrastructure": "Kampagneninfrastruktur",
+    "authentication": "Authentifizierung",
+    "access-control": "Zugriffskontrolle",
+    "user-profiles": "Benutzerprofile",
+    "member-areas": "Mitgliederbereiche",
+    "user-interaction": "Benutzerinteraktion",
+    "third-party-platforms": "Drittanbieterplattformen",
+    "external-apis": "Externe APIs",
+    "data-synchronization": "Datensynchronisierung",
+    "custom-integrations": "Individuelle Integrationen",
+    "webhooks": "Webhooks",
+    "database": "Datenbank",
+    "backend": "Backend",
+    "deployment": "Deployment",
+    "monitoring": "Monitoring",
+    "security-hardening": "Sicherheitshärtung",
+    "testing": "Tests"
+  },
+  "appearances": {
+    "minimal": "Minimalistisch",
+    "bold": "Markant",
+    "warm": "Warm",
+    "technical": "Technisch",
+    "playful": "Verspielt",
+    "editorial": "Redaktionell"
+  },
+  "colors": {
+    "neutral": "Neutral",
+    "monochrome": "Monochrom",
+    "warm": "Warm",
+    "cool": "Kühl",
+    "colorful": "Farbenfroh",
+    "brand": "Markeninspiriert"
+  },
+  "accents": {
+    "primary": "Primär",
+    "secondary": "Sekundär",
+    "tertiary": "Tertiär",
+    "quaternary": "Quartär"
+  },
+  "materials": {
+    "design-file": "Designdateien",
+    "website-reference": "Website-Referenzen",
+    "brand-assets": "Markenmaterialien",
+    "content": "Textinhalte",
+    "images": "Bilder",
+    "existing-codebase": "Bestehende Codebasis",
+    "nothing": "Noch nichts vorhanden"
+  },
+  "timelines": {
+    "flexible": "Flexibel",
+    "within-month": "Innerhalb eines Monats",
+    "one-to-three-months": "Ein bis drei Monate",
+    "three-months-plus": "Drei Monate oder länger",
+    "specific-deadline": "Konkreter Termin"
+  },
+  "preview": {
+    "title": "Designvorschau",
+    "empty": "Wählen Sie ein visuelles Projekt, um die Designrichtung zu erkunden.",
+    "disclaimer": "Unverbindliches Designbeispiel. Kein finales Design oder Angebot."
+  },
+  "handoff": {
+    "attached": "Beigefügte Projektübersicht",
+    "remove": "Projektübersicht entfernen",
+    "copyFallback": "Ihre Projektübersicht wird in die E-Mail übernommen. Falls Ihr E-Mail-Programm die vollständige Nachricht nicht öffnen kann, kopieren Sie die Übersicht manuell.",
+    "failed": "Die Projektübersicht konnte nicht automatisch übertragen werden.",
+    "manual": "Kopieren Sie die folgende Übersicht in Ihre E-Mail."
+  },
+  "actions": {
+    "save": "Änderungen speichern",
+    "cancel": "Abbrechen",
+    "confirmReset": "Aktuelles Projekt verwerfen und neu beginnen?",
+    "back": "Zurück",
+    "next": "Weiter",
+    "contact": "Projekt besprechen",
+    "reset": "Neu beginnen"
+  },
+  "fields": {
+    "visual": "Benötigt Ihr Projekt eine visuelle Oberfläche?",
+    "yes": "Ja",
+    "no": "Nein",
+    "budget": "Geschätztes Budget",
+    "deadline": "Gewünschter Termin",
+    "notes": "Projektanforderungen",
+    "optional": "Optional",
+    "unspecified": "Nicht angegeben"
+  }
+} satisfies ProjectBuilderContent;

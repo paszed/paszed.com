@@ -41,6 +41,8 @@ const nextConfig: NextConfig = {
       { source: "/cookies", destination: "/en/cookies" },
       { source: "/imprint", destination: "/en/imprint" },
       { source: "/specs", destination: "/en/specs" },
+      { source: "/work", destination: "/en/work" },
+      { source: "/work/project", destination: "/en/work/project" },
       { source: "/projects", destination: "/en/projects" },
       { source: "/projects/:slug", destination: "/en/projects/:slug" },
     ];

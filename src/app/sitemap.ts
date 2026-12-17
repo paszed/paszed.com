@@ -3,7 +3,7 @@ import type { MetadataRoute } from "next";
 import { site } from "@/config/site";
 import { locales, localizePath } from "@/i18n";
 
-const routes = ["/", "/about", "/contact", "/privacy", "/cookies", "/imprint", "/projects", "/specs"] as const;
+const routes = ["/", "/about", "/contact", "/privacy", "/cookies", "/imprint", "/projects", "/specs", "/work", "/work/project"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.flatMap((path) => {

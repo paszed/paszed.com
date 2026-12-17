@@ -1,3 +1,6 @@
+import type { ContactEntryPreset } from "./contact-types";
+import type { ProjectBuilderContent } from "@/features/project-builder/content";
+import type { ContactTopic } from "@/config/contact";
 import { Container } from "@/ui/layout/container";
 import { PageHeader } from "@/ui/patterns/page-header";
 import { ContactLink } from "./contact-link";
@@ -6,9 +9,19 @@ import type { ContactContent } from "../types";
 
 interface ContactViewProps {
   content: ContactContent;
+  initialTopic?: ContactTopic | null;
+  initialPreset?: ContactEntryPreset | null;
+  projectSource?: boolean;
+  projectCopy?: ProjectBuilderContent["handoff"];
 }
 
-export function ContactView({ content }: ContactViewProps) {
+export function ContactView({
+  content,
+  initialTopic = null,
+  projectSource = false,
+  projectCopy,
+  initialPreset = null,
+}: ContactViewProps) {
   return (
     <Container className="site-viewport py-6 lg:py-8">
       <PageHeader
@@ -16,7 +29,14 @@ export function ContactView({ content }: ContactViewProps) {
         title={content.title}
         description={content.description}
       />
-      <ContactFlow content={content} />
+      <ContactFlow
+        key={`${initialTopic}:${projectSource}:${initialPreset?.id ?? ""}`}
+        content={content}
+        initialTopic={initialTopic}
+        initialPreset={initialPreset}
+        projectSource={projectSource}
+        projectCopy={projectCopy}
+      />
 
       <div className="mt-6 flex shrink-0 flex-wrap items-center justify-between gap-5 border-t border-border pt-6">
         <div>

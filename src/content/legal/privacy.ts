@@ -27,7 +27,7 @@ const privacy = {
       },
       {
         heading: "Browser storage",
-        text: ["Language, appearance and privacy preferences are stored locally to remember your selections. Optional analytics uses session storage when enabled. Browser cache storage may also support offline functionality. Further information is available in the Cookies and storage document."],
+        text: ["Language, appearance and privacy preferences are stored locally to remember your selections. Optional analytics uses session storage when enabled. Browser cache storage may also support offline functionality. Project Builder drafts, including requirements, budget and notes, are stored locally in your browser until you reset the builder or clear your browser data. Project briefs transferred to the contact form are stored in session storage for the browser tab session, unless removed earlier. Resetting the builder also removes its stored handoff. Project Builder drafts, including requirements, budget and notes, are stored locally in your browser until you reset the builder or clear your browser data. Project briefs transferred to the contact form are stored in session storage for the browser tab session, unless removed earlier. Resetting the builder also removes its stored handoff. Further information is available in the Cookies and storage document."],
       },
       {
         heading: "Correspondence and external services",
@@ -69,7 +69,7 @@ const privacy = {
       },
       {
         heading: "Browserspeicher",
-        text: ["Sprach-, Darstellungs- und Datenschutzeinstellungen werden lokal gespeichert. Optionale Analysen verwenden bei Aktivierung den Sitzungsspeicher. Der Browsercache kann die Offline-Funktion unterstützen. Weitere Informationen findest du unter Cookies und Speicher."],
+        text: ["Sprach-, Darstellungs- und Datenschutzeinstellungen werden lokal gespeichert. Optionale Analysen verwenden bei Aktivierung den Sitzungsspeicher. Der Browsercache kann die Offline-Funktion unterstützen. Entwürfe im Projektkonfigurator, einschließlich Anforderungen, Budget und Notizen, werden lokal in deinem Browser gespeichert, bis du den Konfigurator zurücksetzt oder deine Browserdaten löschst. An das Kontaktformular übergebene Projektbeschreibungen werden für die Dauer der Browsersitzung im Sitzungsspeicher gespeichert, sofern sie nicht zuvor entfernt werden. Beim Zurücksetzen wird auch die gespeicherte Projektübergabe entfernt. Entwürfe im Projektkonfigurator, einschließlich Anforderungen, Budget und Notizen, werden lokal in deinem Browser gespeichert, bis du den Konfigurator zurücksetzt oder deine Browserdaten löschst. An das Kontaktformular übergebene Projektbeschreibungen werden für die Dauer der Browsersitzung im Sitzungsspeicher gespeichert, sofern sie nicht zuvor entfernt werden. Beim Zurücksetzen wird auch die gespeicherte Projektübergabe entfernt. Weitere Informationen findest du unter Cookies und Speicher."],
       },
       {
         heading: "Korrespondenz und externe Dienste",
@@ -111,7 +111,7 @@ const privacy = {
       },
       {
         heading: "Böngészőtárhely",
-        text: ["A nyelvi, megjelenítési és adatvédelmi beállítások helyben tárolódnak. Az opcionális elemzés bekapcsoláskor munkamenettárhelyet használ. A böngésző gyorsítótára támogathatja az offline működést. További információ a Sütik és tárolás dokumentumban található."],
+        text: ["A nyelvi, megjelenítési és adatvédelmi beállítások helyben tárolódnak. Az opcionális elemzés bekapcsoláskor munkamenettárhelyet használ. A böngésző gyorsítótára támogathatja az offline működést. A projekttervező piszkozatai, beleértve a követelményeket, a költségkeretet és a megjegyzéseket, helyben tárolódnak a böngésződben, amíg vissza nem állítod a projekttervezőt vagy nem törlöd a böngészőadataidat. A kapcsolatfelvételi űrlapnak átadott projektleírások a böngészőlap munkamenettárhelyén maradnak, amíg a munkamenet véget nem ér, vagy korábban nem törlöd őket. A projekttervező visszaállítása az eltárolt projektátadást is törli. A projekttervező piszkozatai, beleértve a követelményeket, a költségkeretet és a megjegyzéseket, helyben tárolódnak a böngésződben, amíg vissza nem állítod a projekttervezőt vagy nem törlöd a böngészőadataidat. A kapcsolatfelvételi űrlapnak átadott projektleírások a böngészőlap munkamenettárhelyén maradnak, amíg a munkamenet véget nem ér, vagy korábban nem törlöd őket. A projekttervező visszaállítása az eltárolt projektátadást is törli. További információ a Sütik és tárolás dokumentumban található."],
       },
       {
         heading: "Kapcsolattartás és külső szolgáltatások",

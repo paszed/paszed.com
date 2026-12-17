@@ -101,6 +101,8 @@ describe("proxy", () => {
       "/specs",
       "/projects",
       "/projects/:path*",
+      "/work",
+      "/work/project",
     ]);
   });
 });

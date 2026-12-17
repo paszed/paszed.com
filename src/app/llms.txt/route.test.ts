@@ -13,6 +13,9 @@ describe("GET /llms.txt", () => {
     expect(body).toContain(site.owner);
     expect(body).toContain(`${site.url}/about`);
     expect(body).toContain(`${site.url}/contact`);
+    expect(body).toContain(`[Work with me](${site.url}/work)`);
+    expect(body).toContain(`[Project Builder](${site.url}/work/project)`);
+
     expect(body).toContain(`${site.url}/sitemap.xml`);
     expect(body).not.toContain(`${site.url}/journal`);
     expect(body).not.toContain(`${site.url}/rss.xml`);

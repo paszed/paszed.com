@@ -55,19 +55,20 @@ function ProjectCard({ project, locale, labels, isPriority }: {
             alt={`${project.title} brand artwork`}
             width={660}
             height={372}
+            loading={isPriority ? "eager" : "lazy"}
             sizes="(min-width: 768px) 50vw, 100vw"
             className={`object-contain project-artwork-light ${project.artworkClassName ?? "h-[65%] w-auto"}`}
           />
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-6 sm:p-7">
+      <div className="flex flex-1 flex-col p-4 sm:p-7">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-3xl font-semibold tracking-tight">{project.title}</h2>
+          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h2>
         </div>
-        <p className="mt-3 text-base leading-7 text-fg-secondary">{project.summary}</p>
-        <div className="mt-auto pt-7">
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+        <p className="mt-2 text-base leading-6 text-fg-secondary sm:mt-3 sm:leading-7">{project.summary}</p>
+        <div className="mt-auto pt-4 sm:pt-7">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3 sm:pt-4">
             <span className="font-mono text-xs text-fg-muted">{project.status}</span>
             <span className="text-sm font-medium text-fg-secondary">{labels.viewProject}</span>
           </div>

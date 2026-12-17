@@ -14,22 +14,22 @@ export function Hero({ content, locale }: HeroProps) {
   return (
     <section className="border-b border-border">
       <Container>
-        <div className="grid min-h-[var(--site-viewport-height)] content-center items-center gap-10 py-10 sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
+        <div className="grid min-h-[var(--site-viewport-height)] content-start items-center gap-6 py-6 sm:content-center sm:gap-12 sm:py-16 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,0.75fr)] lg:gap-16">
           <div className="motion-enter min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
               {content.eyebrow}
             </p>
-            <h1 className="mt-8 font-editorial text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.88] tracking-[-0.055em]">
+            <h1 className="mt-4 font-editorial sm:mt-8 text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.88] tracking-[-0.055em]">
               <span className="block">{content.title}</span>
               <span className="block">{content.titleEmphasis}</span>
             </h1>
-            <p className="mt-8 max-w-lg text-base leading-8 text-fg-secondary sm:text-lg">
+            <p className="mt-4 max-w-lg text-base leading-7 text-fg-secondary sm:mt-8 sm:text-lg sm:leading-8">
               {content.description}
             </p>
             <ButtonLink
               href={localizePath(content.primaryCta.href, locale)}
               data-analytics-id="home.hero.primary-cta"
-              className="mt-8"
+              className="mt-5 sm:mt-8"
             >
               {content.primaryCta.label}
             </ButtonLink>

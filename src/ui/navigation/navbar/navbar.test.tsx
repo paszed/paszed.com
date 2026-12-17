@@ -168,3 +168,85 @@ describe("Navbar", () => {
     expect(document.body.style.overflow).toBe("scroll");
   });
 });
+
+
+describe("Navbar interaction safeguards", () => {
+  it.each([
+    ["/contact", "en"],
+    ["/en/contact", "en"],
+    ["/de/contact", "de"],
+    ["/hu/contact", "hu"],
+  ] as const)("highlights contact at %s", (pathname, locale) => {
+    renderNavbar(pathname);
+
+    expect(screen.getByRole("link", {
+      name: getNavigation(locale).actions.contactShort,
+    })).toHaveAttribute("aria-current", "page");
+  });
+
+  it("keeps navigation visible during keyboard interaction", () => {
+    const originalPosition = Object.getOwnPropertyDescriptor(window, "scrollY");
+    const root = document.scrollingElement ?? document.documentElement;
+
+    vi.spyOn(root, "scrollHeight", "get")
+      .mockReturnValue(window.innerHeight + 3000);
+
+    function scrollTo(position: number) {
+      Object.defineProperty(window, "scrollY", {
+        configurable: true,
+        value: position,
+      });
+      fireEvent.scroll(window);
+    }
+
+    try {
+      scrollTo(0);
+      renderNavbar();
+
+      const header = screen.getByRole("banner");
+      const home = screen.getByRole("link", { name: "Paszed home" });
+      const contact = screen.getByRole("link", {
+        name: getNavigation("en").actions.contactShort,
+      });
+
+      const originalMatches = home.matches.bind(home);
+      let keyboard = true;
+
+      vi.spyOn(home, "matches").mockImplementation((selector) =>
+        selector === ":focus-visible" ? keyboard : originalMatches(selector),
+      );
+
+      scrollTo(500);
+      expect(header).toHaveAttribute("data-navbar-hidden", "true");
+
+      fireEvent.focus(home);
+      scrollTo(700);
+      expect(header).toHaveAttribute("data-navbar-hidden", "false");
+
+      fireEvent.blur(home, { relatedTarget: contact });
+      scrollTo(900);
+      expect(header).toHaveAttribute("data-navbar-hidden", "false");
+
+      fireEvent.blur(contact, { relatedTarget: document.body });
+      scrollTo(1100);
+      expect(header).toHaveAttribute("data-navbar-hidden", "true");
+
+      fireEvent.focus(home);
+      expect(header).toHaveAttribute("data-navbar-hidden", "false");
+
+      fireEvent.pointerDown(home);
+      scrollTo(1300);
+      expect(header).toHaveAttribute("data-navbar-hidden", "true");
+
+      keyboard = false;
+      fireEvent.focus(home);
+      expect(header).toHaveAttribute("data-navbar-hidden", "true");
+    } finally {
+      vi.restoreAllMocks();
+
+      if (originalPosition) {
+        Object.defineProperty(window, "scrollY", originalPosition);
+      }
+    }
+  });
+});

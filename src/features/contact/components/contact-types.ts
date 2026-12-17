@@ -6,4 +6,12 @@ export interface ContactDraft {
   email: string;
   subject: string;
   message: string;
+  projectBrief?: string;
+}
+
+export interface ContactEntryPreset {
+  id: import("@/config/work").WorkOfferingId;
+  topic: import("@/config/contact").ContactTopic;
+  subject: string;
+  guidance: string;
 }

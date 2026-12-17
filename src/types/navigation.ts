@@ -1,4 +1,4 @@
-type NavigationItemId = "projects" | "about" | "specs";
+type NavigationItemId = "projects" | "about" | "specs" | "work";
 
 export interface NavigationItem {
   id: NavigationItemId;

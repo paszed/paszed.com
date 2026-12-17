@@ -1,3 +1,5 @@
+import { useId, useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { contactRoutes, type ContactTopic } from "@/config/contact";
 import type { ContactContent } from "@/content/contact";
 import { ContactTopicSwitcher } from "./contact-topic-switcher";
@@ -14,19 +16,35 @@ export function ContactSidebar({
   onChange,
 }: ContactSidebarProps) {
   const copy = content.message;
+  const detailsId = useId();
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const route =
     contactRoutes.find((item) => item.value === topic) ??
     contactRoutes[0];
 
   return (
-    <aside className="flex min-w-0 flex-col rounded-sm border border-border bg-surface p-5 xl:p-6">
+    <aside className="flex min-w-0 flex-col rounded-sm border border-border bg-surface p-3 sm:p-5 xl:p-6">
       <ContactTopicSwitcher
         content={content}
         value={topic}
         onChange={onChange}
       />
 
-      <div className="mb-6 mt-5 grid">
+      <button
+        type="button"
+        aria-expanded={detailsOpen}
+        aria-controls={detailsId}
+        onClick={() => setDetailsOpen((open) => !open)}
+        className="mt-1 flex min-h-11 w-full items-center justify-between gap-2 text-left text-sm font-medium text-fg-secondary focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
+      >
+        {copy.useThisFor}
+        <ChevronDown aria-hidden="true" className={`size-4 shrink-0 transition-transform motion-reduce:transition-none ${detailsOpen ? "rotate-180" : ""}`} />
+      </button>
+
+      <div
+        id={detailsId}
+        className={`mb-3 mt-2 lg:mb-6 lg:mt-5 ${detailsOpen ? "grid" : "hidden lg:grid"}`}
+      >
         {contactRoutes.map((item) => {
           const details = content.routes[item.value];
           const selected = route.value === item.value;
@@ -43,8 +61,8 @@ export function ContactSidebar({
                 {details.description}
               </p>
 
-              <div className="mt-5 border-t border-border pt-4">
-                <div className="text-sm font-semibold text-fg-secondary">
+              <div className="mt-3 border-t border-border pt-3 lg:mt-5 lg:pt-4">
+                <div className="hidden text-sm font-semibold text-fg-secondary lg:block">
                   {copy.useThisFor}
                 </div>
 
@@ -65,16 +83,16 @@ export function ContactSidebar({
         })}
       </div>
 
-      <div className="mt-auto border-t border-border pt-5">
+      <div className="mt-2 border-t border-border pt-2 lg:mt-auto lg:pt-5">
         <div className="text-sm font-semibold text-fg-secondary">
           {copy.goesTo}
         </div>
 
-        <div className="mt-3 text-lg font-semibold text-fg">
+        <div className="mt-1 text-sm font-semibold text-fg lg:mt-3 lg:text-lg">
           {route.owner}
         </div>
 
-        <div className="mt-1 break-all text-base text-fg-secondary">
+        <div className="mt-0.5 break-all text-sm text-fg-secondary lg:mt-1 lg:text-base">
           {route.email}
         </div>
       </div>

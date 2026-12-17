@@ -12,6 +12,10 @@ export const footerNavigation = [
     href: "/specs",
   },
   {
+    id: "work",
+    href: "/work",
+  },
+  {
     id: "contact",
     href: "/contact",
   },

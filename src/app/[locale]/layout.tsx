@@ -1,3 +1,4 @@
+import { CookieConsentBanner } from "@/features/privacy/components/cookie-consent-banner";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import type { ReactNode } from "react";
 import type { Viewport } from "next";
@@ -108,6 +109,9 @@ export default async function LocaleLayout({
                 <main id="main-content" tabIndex={-1} className="site-main">{children}</main>
 
                 <Footer locale={locale} />
+                <OptionalFeatureBoundary>
+                  <CookieConsentBanner />
+                </OptionalFeatureBoundary>
               </div>
             </MobileNavigationProvider>
           </ThemeProvider>

@@ -1,10 +1,12 @@
+import { projectCta } from "@/content/projects/cta";
+import { PageContactCta } from "@/ui/patterns/page-contact-cta";
 import { Container } from "@/ui/layout/container";
 import { PageHeader } from "@/ui/patterns/page-header";
 import type { Metadata } from "next";
 import { createPageMetadata } from "@/lib/seo/metadata";
 
 import { getProjects } from "@/content/projects";
-import { isLocale } from "@/i18n";
+import { isLocale, localizePath } from "@/i18n";
 import { ProjectList } from "@/features/projects/components/project-list";
 
 interface ProjectsPageProps {
@@ -51,6 +53,14 @@ export default async function ProjectsPage({
         locale={locale}
         labels={content.labels}
       />
+      <div className="mt-auto pt-8">
+        <PageContactCta
+          content={projectCta[locale]}
+          href={localizePath("/work", locale)}
+          analyticsId="projects.work.cta"
+          variant="compact"
+        />
+      </div>
     </Container>
   );
 }

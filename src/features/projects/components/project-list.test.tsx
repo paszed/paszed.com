@@ -138,6 +138,7 @@ describe("ProjectList artwork variants", () => {
       .toBe(new URL(config.artworkLight!, document.baseURI).href);
     expect(dark).toHaveClass(height, width);
     expect(light).toHaveClass(height, width);
+    expect(light).toHaveAttribute("loading", "eager");
     expect(screen.getByRole("link")).toHaveAttribute("href", config.website);
     expect(screen.getByRole("link")).toHaveAttribute("target", "_blank");
     expect(screen.getByRole("link")).toHaveAttribute("rel", "noopener noreferrer");
@@ -149,7 +150,13 @@ describe("ProjectList artwork variants", () => {
         projects={[
           { ...project, ...projectConfig.feedchamps },
           { ...project, ...projectConfig.notafund },
-          { ...project, slug: "third-project", title: "Third project", artwork: "/projects/feedchamps.svg" },
+          {
+            ...project,
+            slug: "third-project",
+            title: "Third project",
+            artwork: "/projects/feedchamps.svg",
+            artworkLight: "/projects/feedchamps-light.svg",
+          },
         ]}
         locale="en"
         labels={labels}
@@ -157,9 +164,17 @@ describe("ProjectList artwork variants", () => {
     );
 
     expect(screen.getAllByRole("link")).toHaveLength(3);
-    expect(
-      screen.getByRole("img", { name: "Third project brand artwork" }),
-    ).toBeInTheDocument();
+    const artwork = screen.getAllByRole("img", {
+      name: "Third project brand artwork",
+    });
+
+    expect(artwork).toHaveLength(2);
+
+    const light = artwork.find((image) =>
+      image.classList.contains("project-artwork-light"),
+    );
+
+    expect(light).toHaveAttribute("loading", "lazy");
   });
 });
 
@@ -173,4 +188,38 @@ it("uses default sizing for light artwork without a custom class", () => {
   );
   const artwork = screen.getByAltText("Argus cockpit brand artwork");
   expect(artwork).toHaveClass("project-artwork-light", "h-[65%]", "w-auto");
+});
+
+it("renders single artwork without theme-specific visibility classes", () => {
+  render(
+    <ProjectList
+      projects={[{ ...project, artwork: "/brand/mark.svg" }]}
+      locale="en"
+      labels={labels}
+    />,
+  );
+
+  const artwork = screen.getByAltText("Argus cockpit brand artwork");
+
+  expect(artwork).toHaveClass("h-[65%]", "w-auto");
+  expect(artwork).not.toHaveClass("project-artwork-dark");
+  expect(artwork).not.toHaveClass("project-artwork-light");
+  expect(screen.getAllByRole("img")).toHaveLength(1);
+});
+
+it("renders single artwork without theme-specific visibility classes", () => {
+  render(
+    <ProjectList
+      projects={[{ ...project, artwork: "/brand/mark.svg" }]}
+      locale="en"
+      labels={labels}
+    />,
+  );
+
+  const artwork = screen.getByAltText("Argus cockpit brand artwork");
+
+  expect(artwork).toHaveClass("h-[65%]", "w-auto");
+  expect(artwork).not.toHaveClass("project-artwork-dark");
+  expect(artwork).not.toHaveClass("project-artwork-light");
+  expect(screen.getAllByRole("img")).toHaveLength(1);
 });

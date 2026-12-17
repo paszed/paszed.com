@@ -2,7 +2,7 @@ import { Section } from "@/ui/layout/section";
 import { Eyebrow, SectionTitle } from "@/ui/typography";
 import { Container } from "@/ui/layout/container";
 import { ManagedImage } from "@/ui/primitives/image";
-import { ButtonLink } from "@/ui/primitives/button";
+import { PageContactCta } from "@/ui/patterns/page-contact-cta";
 
 import type { AboutContent } from "../types";
 import { localizePath, type Locale } from "@/i18n";
@@ -18,7 +18,7 @@ export function AboutView({ content, locale }: AboutViewProps) {
       <section className="border-b border-border">
         <Container className="site-viewport justify-center py-10 sm:py-16">
           <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-20">
-            <div className="ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
+            <div className="ui-media-frame relative order-2 mx-auto lg:order-1 aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
               <ManagedImage
                 src="/images/portrait.jpg"
                 alt={content.profile.name}
@@ -28,7 +28,7 @@ export function AboutView({ content, locale }: AboutViewProps) {
                 priority
               />
             </div>
-            <div className="flex flex-col justify-center">
+            <div className="order-1 flex flex-col justify-center lg:order-2">
               <Eyebrow>{content.profile.role}</Eyebrow>
               <h1 className="mt-5 font-editorial text-5xl font-normal leading-[1.05] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 {content.profile.name.split(" ").slice(0, -1).join(" ")}{" "}
@@ -88,24 +88,12 @@ export function AboutView({ content, locale }: AboutViewProps) {
       </Section>
 
       <Section border={false}>
-        <Container className="flex flex-col items-center text-center">
-          <div>
-            <Eyebrow>{content.contact.eyebrow}</Eyebrow>
-            <SectionTitle className="mt-8 max-w-5xl font-editorial text-5xl font-normal leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-6xl">
-              {content.contact.lead}{" "}
-              <span className="text-fg-secondary">{content.contact.emphasis}</span>
-            </SectionTitle>
-            <p className="mx-auto mt-8 max-w-2xl text-lg leading-8 text-fg-secondary">
-              {content.contact.description}
-            </p>
-          </div>
-          <ButtonLink
-            data-analytics-id="about.contact.cta"
+        <Container>
+          <PageContactCta
+            content={content.contact}
             href={localizePath("/contact", locale)}
-            className="mt-10"
-          >
-            {content.contact.cta}
-          </ButtonLink>
+            analyticsId="about.contact.cta"
+          />
         </Container>
       </Section>
     </div>

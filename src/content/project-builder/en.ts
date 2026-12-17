@@ -1,0 +1,181 @@
+import type { ProjectBuilderContent } from "@/features/project-builder/content";
+
+export const enProjectBuilder = {
+  "title": "Project Builder",
+  "description": "Define your project, explore its possibilities and prepare a brief for our conversation.",
+  "steps": {
+    "type": "Project type",
+    "objectives": "Objectives",
+    "capabilities": "Capabilities",
+    "appearance": "Appearance",
+    "color": "Colours",
+    "materials": "Existing materials",
+    "delivery": "Delivery preferences",
+    "requirements": "Additional requirements",
+    "review": "Project brief"
+  },
+  "types": {
+    "landing-page": "Landing page",
+    "website": "Website",
+    "commerce": "E-commerce",
+    "web-app": "Web application",
+    "mobile-app": "Mobile application",
+    "community": "Community platform",
+    "form": "Form",
+    "calculator": "Calculator",
+    "automation": "Automation",
+    "integration": "Integration",
+    "infrastructure": "Infrastructure",
+    "custom": "Custom project"
+  },
+  "typeDescriptions": {
+    "landing-page": "A focused page built around a specific objective.",
+    "website": "A complete digital presence for your business or brand.",
+    "commerce": "A digital storefront for products and transactions.",
+    "web-app": "Interactive software accessible through a browser.",
+    "mobile-app": "An application designed for mobile devices.",
+    "community": "A dedicated platform for members and interaction.",
+    "form": "Structured information collection and submissions.",
+    "calculator": "Interactive calculations, estimates and comparisons.",
+    "automation": "Automated processes and recurring workflows.",
+    "integration": "Connected systems, services and data flows.",
+    "infrastructure": "Technical foundations for reliable software systems.",
+    "custom": "An individual solution beyond predefined categories."
+  },
+  "objectives": {
+    "establish-presence": "Establish a digital presence",
+    "present-product": "Present a product",
+    "present-service": "Present a service",
+    "generate-leads": "Generate leads",
+    "drive-signups": "Drive registrations",
+    "validate-idea": "Validate an idea",
+    "sell-products": "Sell products",
+    "sell-services": "Sell services",
+    "manage-content": "Manage content",
+    "manage-customers": "Manage customers",
+    "manage-data": "Manage data",
+    "improve-operations": "Improve operations",
+    "automate-workflows": "Automate workflows",
+    "connect-systems": "Connect systems",
+    "build-community": "Build a community",
+    "measure-performance": "Measure performance",
+    "modernize-existing": "Modernize an existing system",
+    "other": "Other objectives"
+  },
+  "groups": {
+    "commerce": "Commerce",
+    "operations": "Operations",
+    "content": "Content",
+    "growth": "Growth",
+    "community": "Community",
+    "integrations": "Integrations",
+    "infrastructure": "Infrastructure"
+  },
+  "capabilities": {
+    "product-catalogue": "Product catalogue",
+    "cart-checkout": "Cart and checkout",
+    "payments": "Payments",
+    "subscriptions": "Subscriptions",
+    "order-management": "Order management",
+    "booking-scheduling": "Booking and scheduling",
+    "crm": "Customer management",
+    "workflow-automation": "Workflow automation",
+    "internal-dashboard": "Internal dashboard",
+    "reporting": "Reporting",
+    "cms": "Content management system",
+    "structured-content": "Structured content",
+    "content-migration": "Content migration",
+    "editorial-workflows": "Editorial workflows",
+    "localization": "Localization",
+    "seo": "Search engine optimization",
+    "analytics": "Analytics",
+    "lead-generation": "Lead generation",
+    "conversion-tracking": "Conversion tracking",
+    "campaign-infrastructure": "Campaign infrastructure",
+    "authentication": "Authentication",
+    "access-control": "Access control",
+    "user-profiles": "User profiles",
+    "member-areas": "Member areas",
+    "user-interaction": "User interaction",
+    "third-party-platforms": "Third-party platforms",
+    "external-apis": "External APIs",
+    "data-synchronization": "Data synchronization",
+    "custom-integrations": "Custom integrations",
+    "webhooks": "Webhooks",
+    "database": "Database",
+    "backend": "Backend",
+    "deployment": "Deployment",
+    "monitoring": "Monitoring",
+    "security-hardening": "Security hardening",
+    "testing": "Testing"
+  },
+  "appearances": {
+    "minimal": "Minimal",
+    "bold": "Bold",
+    "warm": "Warm",
+    "technical": "Technical",
+    "playful": "Playful",
+    "editorial": "Editorial"
+  },
+  "colors": {
+    "neutral": "Neutral",
+    "monochrome": "Monochrome",
+    "warm": "Warm",
+    "cool": "Cool",
+    "colorful": "Colourful",
+    "brand": "Brand-inspired"
+  },
+  "accents": {
+    "primary": "Primary",
+    "secondary": "Secondary",
+    "tertiary": "Tertiary",
+    "quaternary": "Quaternary"
+  },
+  "materials": {
+    "design-file": "Design files",
+    "website-reference": "Website references",
+    "brand-assets": "Brand assets",
+    "content": "Written content",
+    "images": "Images",
+    "existing-codebase": "Existing codebase",
+    "nothing": "Nothing yet"
+  },
+  "timelines": {
+    "flexible": "Flexible",
+    "within-month": "Within a month",
+    "one-to-three-months": "One to three months",
+    "three-months-plus": "Three months or more",
+    "specific-deadline": "Specific deadline"
+  },
+  "preview": {
+    "title": "Design preview",
+    "empty": "Select a visual project to explore its design direction.",
+    "disclaimer": "Illustrative design concept only. Not a final design or quotation."
+  },
+  "handoff": {
+    "attached": "Attached project brief",
+    "remove": "Remove project brief",
+    "copyFallback": "Your brief will be included in the email. If your email application cannot open the complete message, copy the brief manually.",
+    "failed": "The project brief could not be transferred automatically.",
+    "manual": "Copy the brief below and include it in your email."
+  },
+  "actions": {
+    "save": "Save changes",
+    "cancel": "Cancel",
+    "confirmReset": "Discard your current project and start over?",
+    "back": "Back",
+    "next": "Continue",
+    "contact": "Discuss project",
+    "reset": "Start over"
+  },
+  "fields": {
+    "visual": "Does your project require a visual interface?",
+    "yes": "Yes",
+    "no": "No",
+    "budget": "Estimated budget",
+    "deadline": "Preferred deadline",
+    "notes": "Project requirements",
+    "optional": "Optional",
+    "unspecified": "Not specified"
+  }
+} satisfies ProjectBuilderContent;

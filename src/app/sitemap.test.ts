@@ -6,7 +6,10 @@ import sitemap from "./sitemap";
 
 describe("sitemap", () => {
   const entries = sitemap();
-  const routes = ["/", "/about", "/contact", "/privacy", "/cookies", "/imprint", "/projects", "/specs"] as const;
+  const routes = [
+    "/", "/about", "/contact", "/privacy", "/cookies",
+    "/imprint", "/projects", "/specs", "/work", "/work/project",
+  ] as const;
 
   it("includes every public page in every supported locale", () => {
     expect(entries).toHaveLength(routes.length * locales.length);

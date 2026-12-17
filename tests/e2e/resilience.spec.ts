@@ -15,7 +15,7 @@ test.describe("Website resilience", () => {
 
     await page.goto("/en");
     await expect(page.locator("main")).toBeVisible();
-    await page.locator("header").getByRole("link", { name: "About", exact: true }).click();
+    await page.getByRole("banner").getByRole("link", { name: "About", exact: true }).click();
     await expect(page).toHaveURL(/\/about\/?$/);
     await expect(page.locator("main")).toBeVisible();
     expect(errors).toEqual([]);
@@ -59,7 +59,7 @@ test.describe("Website resilience", () => {
 
       await page.goto("/en");
       await expect(page.locator("main")).toBeVisible();
-      await page.locator("header").getByRole("link", { name: "About", exact: true }).click();
+      await page.getByRole("banner").getByRole("link", { name: "About", exact: true }).click();
       await expect(page).toHaveURL(/\/about\/?$/);
       await expect(page.locator("main")).toBeVisible();
       await expect(page.locator("footer")).toBeVisible();
@@ -103,6 +103,14 @@ test("preserves website content when WebGL is unavailable", async ({ page }) => 
   await page.locator("footer").scrollIntoViewIfNeeded();
   await expect(page.getByText("Preview unavailable", { exact: true }).first()).toBeVisible();
   await expect(page.locator("footer")).toBeVisible();
-  await page.locator("header").getByRole("link", { name: "About", exact: true }).click();
+
+  await page.evaluate(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
+
+  await expect(page.getByRole("banner"))
+    .toHaveAttribute("data-navbar-hidden", "false");
+
+  await page.getByRole("banner").getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL(/\/about\/?$/);
 });

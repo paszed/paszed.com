@@ -79,6 +79,12 @@ describe("readAnalyticsReport", () => {
           contactCtaSessionCount: 0,
           contactStartSessionCount: 0,
           contactSubmitSessionCount: 0,
+          projectHandoffStoredCount: 0,
+          projectHandoffStoredSessionCount: 0,
+          contactPreviewCount: 0,
+          contactPreviewSessionCount: 0,
+          emailComposeAttemptCount: 0,
+          emailComposeAttemptSessionCount: 0,
         },
         discovery: {
           eventCounts: {

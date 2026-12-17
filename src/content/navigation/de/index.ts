@@ -8,6 +8,7 @@ export const deNavigation: NavigationContent = {
     projects: { label: "Projekte" },
     about: { label: "Über mich" },
     specs: { label: "Specs" },
+    work: { label: "Zusammenarbeit" },
   },
   actions: {
     contact: "Kontakt",

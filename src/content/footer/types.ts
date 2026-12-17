@@ -5,6 +5,7 @@ export interface FooterContent {
       projects: string;
       about: string;
       specs: string;
+      work: string;
       contact: string;
     };
   };

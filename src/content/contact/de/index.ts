@@ -1,7 +1,9 @@
+import { correspondenceTemplates } from "../correspondence";
 import { deContactFlow } from "./flow";
 import type { ContactContent } from "@/features/contact/types";
 
 export const deContact: ContactContent = {
+  correspondence: correspondenceTemplates.de,
   ...deContactFlow,
   eyebrow: "Korrespondenz",
   title: "Kontakt",

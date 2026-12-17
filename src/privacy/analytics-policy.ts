@@ -57,7 +57,8 @@ export function hasAnalyticsPreference(): boolean {
   if (typeof window === "undefined") return false;
 
   try {
-    return window.localStorage.getItem(ANALYTICS_PREFERENCE_KEY) !== null;
+    const value = window.localStorage.getItem(ANALYTICS_PREFERENCE_KEY);
+    return value === "enabled" || value === "disabled";
   } catch {
     return false;
   }

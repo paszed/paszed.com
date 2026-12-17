@@ -1,5 +1,7 @@
 "use client";
 
+import { useState } from "react";
+import { useNavbarHidden } from "./use-navbar-hidden";
 import { usePathname } from "next/navigation";
 
 import { Container } from "@/ui/layout/container";
@@ -21,14 +23,33 @@ export function Navbar() {
     setIsMobileNavigationOpen,
   } = useMobileNavigation();
 
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const hidden = useNavbarHidden(
+    pathname,
+    isMobileNavigationOpen || keyboardFocused,
+  );
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 pt-[var(--site-safe-top)] border-b border-border bg-background/95 backdrop-blur">
+    <header
+      data-navbar-hidden={hidden}
+      data-mobile-navigation-open={isMobileNavigationOpen}
+      onFocusCapture={(event) => {
+        setKeyboardFocused(event.target.matches(":focus-visible"));
+      }}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setKeyboardFocused(false);
+        }
+      }}
+      onPointerDownCapture={() => setKeyboardFocused(false)}
+      className="site-navbar fixed inset-x-0 top-0 z-50 border-b border-border bg-background/95 pt-[var(--site-safe-top)] backdrop-blur"
+    >
       <Container>
         <div
-          className="grid h-[var(--site-header-row-height)] grid-cols-[1fr_auto] items-center lg:grid-cols-[1fr_auto_1fr]"
+          className="grid h-[var(--site-header-row-height)] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
         >
           <div className="justify-self-start">
-            <BrandWordmark href={localizePath("/", locale)} />
+            <BrandWordmark href={localizePath("/", locale)} size="compact" />
           </div>
 
           <div className="hidden lg:block">
@@ -52,7 +73,7 @@ export function Navbar() {
       </Container>
 
       {isMobileNavigationOpen ? (
-        <div className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-border-muted bg-background pl-[max(var(--site-gutter),var(--site-safe-left))] pr-[max(var(--site-gutter),var(--site-safe-right))] pt-6 pb-[calc(1.5rem+var(--site-safe-bottom))] lg:hidden">
+        <div className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-border-muted bg-background pl-[max(var(--site-gutter),var(--site-safe-left))] pr-[max(var(--site-gutter),var(--site-safe-right))] pt-4 pb-[calc(1rem+var(--site-safe-bottom))] lg:hidden">
           <MobileNavbarMenu
             locale={locale}
             content={content}

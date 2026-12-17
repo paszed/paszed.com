@@ -8,6 +8,7 @@ export const huNavigation: NavigationContent = {
     projects: { label: "Projektek" },
     about: { label: "Rólam" },
     specs: { label: "Specs" },
+    work: { label: "Együttműködés" },
   },
   actions: {
     contact: "Kapcsolat",

@@ -1,7 +1,8 @@
-import { createContactMailto, openContactMailto } from "./contact-mailto";
+import { ContactFlow } from "./contact-flow";
+import { createContactCorrespondence, createContactMailto, openContactMailto } from "./contact-mailto";
 import { contactLimits } from "./contact-limits";
-import { trackContactCta } from "@/analytics";
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { trackContactCta, trackContactStart, trackFormInteraction, trackCopy } from "@/analytics";
+import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ContactMessageStep } from "./contact-message-step";
 import type { ContactDraft } from "./contact-types";
@@ -25,6 +26,9 @@ vi.mock("./contact-mailto", async (importOriginal) => ({
 
 vi.mock("@/analytics", () => ({
   trackContactCta: vi.fn(),
+  trackContactStart: vi.fn(),
+  trackFormInteraction: vi.fn(),
+  trackCopy: vi.fn(),
 }));
 
 afterEach(() => {
@@ -46,7 +50,7 @@ function setup(overrides: Partial<ContactDraft> = {}) {
 
 function emailAction() {
   return screen.getByRole("button", {
-    name: content.message.openEmail,
+    name: content.correspondence.review,
   });
 }
 
@@ -86,7 +90,7 @@ describe("Contact message step", () => {
     },
   );
 
-  it("submits valid correspondence through the email launcher", () => {
+  it("reviews valid correspondence before explicitly opening email", () => {
     setup();
 
     const button = emailAction();
@@ -96,10 +100,73 @@ describe("Contact message step", () => {
 
     fireEvent.click(button);
 
+    expect(screen.getByRole("heading", {
+      name: content.correspondence.review,
+    })).toBeInTheDocument();
+
+    expect(openContactMailto).not.toHaveBeenCalled();
+    expect(trackContactCta).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", {
+      name: content.message.openEmail,
+    }));
+
     expect(openContactMailto).toHaveBeenCalledExactlyOnceWith(
       createContactMailto(draft),
     );
     expect(trackContactCta).toHaveBeenCalledExactlyOnceWith("compose-email");
+  });
+
+  it("records the contact start once and tracks a valid preview", () => {
+    setup();
+
+    const form = emailAction().closest("form")!;
+    fireEvent.focus(form.querySelector("[name=name]")!);
+    fireEvent.focus(form.querySelector("[name=email]")!);
+
+    expect(trackContactStart).toHaveBeenCalledTimes(1);
+
+    fireEvent.click(emailAction());
+
+    expect(trackFormInteraction).toHaveBeenCalledExactlyOnceWith(
+      "contact",
+      { action: "preview-opened" },
+    );
+
+    expect(openContactMailto).not.toHaveBeenCalled();
+  });
+
+  it("returns to the completed form without losing its contents", () => {
+    setup();
+    fireEvent.click(emailAction());
+
+    fireEvent.click(screen.getByRole("button", {
+      name: content.correspondence.edit,
+    }));
+
+    expect(screen.getByRole("textbox", { name: content.message.name })).toHaveValue(draft.name);
+    expect(screen.getByRole("textbox", { name: content.message.email })).toHaveValue(draft.email);
+    expect(screen.getByRole("textbox", { name: content.message.subject })).toHaveValue(draft.subject);
+    expect(screen.getByRole("textbox", { name: content.message.messageLabel })).toHaveValue(draft.message);
+    expect(openContactMailto).not.toHaveBeenCalled();
+    expect(emailAction()).toBeEnabled();
+  });
+
+  it("allows an empty additional message when a project brief is attached", () => {
+    setup({ message: "", projectBrief: "Example project requirements" });
+
+    expect(screen.getByRole("textbox", {
+      name: content.correspondence.optionalMessage,
+    })).not.toBeRequired();
+
+    expect(emailAction()).toBeEnabled();
+    fireEvent.click(emailAction());
+
+    expect(screen.getByRole("heading", {
+      name: content.correspondence.review,
+    })).toBeInTheDocument();
+
+    expect(openContactMailto).not.toHaveBeenCalled();
   });
 
   it("does not deliver an invalid email address", () => {
@@ -228,4 +295,102 @@ describe("Contact message field validation", () => {
       .not.toBeInTheDocument();
     expect(emailAction()).toBeEnabled();
   });
+});
+
+describe("Correspondence delivery choices", () => {
+  it.each([true, false])(
+    "handles clipboard availability: %s",
+    async (available) => {
+      setup();
+      fireEvent.click(emailAction());
+
+      const previous = Object.getOwnPropertyDescriptor(navigator, "clipboard");
+      const writeText = available
+        ? vi.fn().mockResolvedValue(undefined)
+        : vi.fn().mockRejectedValue(new Error("Clipboard unavailable"));
+
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: { writeText },
+      });
+
+      try {
+        fireEvent.click(screen.getByRole("button", {
+          name: content.correspondence.copy,
+        }));
+
+        await waitFor(() => {
+          expect(screen.getByRole("status")).toHaveTextContent(
+            available
+              ? content.correspondence.copied
+              : content.correspondence.copyFailed,
+          );
+        });
+
+        expect(writeText).toHaveBeenCalledExactlyOnceWith(
+          createContactCorrespondence(draft)?.body,
+        );
+
+        if (available) {
+          expect(trackCopy).toHaveBeenCalledExactlyOnceWith("contact-correspondence");
+        } else {
+          expect(trackCopy).not.toHaveBeenCalled();
+        }
+
+        expect(openContactMailto).not.toHaveBeenCalled();
+        expect(trackContactCta).not.toHaveBeenCalled();
+      } finally {
+        if (previous) {
+          Object.defineProperty(navigator, "clipboard", previous);
+        } else {
+          Reflect.deleteProperty(navigator, "clipboard");
+        }
+      }
+    },
+  );
+});
+
+describe("Unified correspondence flow", () => {
+  it.each(contactRoutes)(
+    "prepares and reviews $value correspondence",
+    ({ value }) => {
+      render(<ContactFlow initialTopic={value} content={content} />);
+
+      expect(screen.getByRole("textbox", {
+        name: content.message.subject,
+      })).toHaveValue(content.correspondence.subjects[value]);
+
+      fireEvent.change(screen.getByRole("textbox", {
+        name: content.message.name,
+      }), { target: { value: draft.name } });
+
+      fireEvent.change(screen.getByRole("textbox", {
+        name: content.message.email,
+      }), { target: { value: draft.email } });
+
+      fireEvent.change(screen.getByRole("textbox", {
+        name: content.message.messageLabel,
+      }), { target: { value: draft.message } });
+
+      fireEvent.click(emailAction());
+
+      expect(screen.getByRole("heading", {
+        name: content.correspondence.review,
+      })).toBeInTheDocument();
+
+      expect(openContactMailto).not.toHaveBeenCalled();
+
+      fireEvent.click(screen.getByRole("button", {
+        name: content.message.openEmail,
+      }));
+
+      expect(openContactMailto).toHaveBeenCalledExactlyOnceWith(
+        createContactMailto({
+          ...draft,
+          topic: value,
+          subject: content.correspondence.subjects[value],
+        }),
+      );
+    },
+  );
 });

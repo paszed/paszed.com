@@ -1,7 +1,9 @@
+import { correspondenceTemplates } from "../correspondence";
 import { huContactFlow } from "./flow";
 import type { ContactContent } from "@/features/contact/types";
 
 export const huContact: ContactContent = {
+  correspondence: correspondenceTemplates.hu,
   ...huContactFlow,
   eyebrow: "Levelezés",
   title: "Kapcsolat",

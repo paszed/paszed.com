@@ -11,6 +11,8 @@ ${site.description}
 - [About](${site.url}/about)
 - [Projects](${site.url}/projects)
 - [Specifications](${site.url}/specs)
+- [Work with me](${site.url}/work)
+- [Project Builder](${site.url}/work/project)
 - [Contact](${site.url}/contact)
 - [Privacy](${site.url}/privacy)
 - [Cookies and storage](${site.url}/cookies)

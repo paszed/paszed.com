@@ -1,5 +1,6 @@
 import type { Schema } from "./types";
 import { site } from "@/config/site";
+import { footerSocials } from "@/config/footer";
 
 export function createPersonSchema(): Schema {
   return {
@@ -8,6 +9,7 @@ export function createPersonSchema(): Schema {
     "@id": `${site.url}/#person`,
     name: site.owner,
     url: site.url,
+    sameAs: footerSocials.map(({ href }) => href),
     image: `${site.url}/images/portrait.jpg`,
   };
 }

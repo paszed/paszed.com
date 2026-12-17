@@ -99,7 +99,7 @@ export function ContactTopicSwitcher({
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((previous) => !previous)}
-        className={`flex min-h-20 w-full min-w-0 items-center gap-2.5 rounded-sm border bg-background p-3 text-left transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${open ? "border-accent" : "border-border"}`}
+        className={`flex min-h-14 w-full sm:min-h-20 min-w-0 items-center gap-2.5 rounded-sm border bg-background p-3 text-left transition-colors hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${open ? "border-accent" : "border-border"}`}
       >
         <TopicIcon topic={selected} />
         <span className="min-w-0 flex-1 whitespace-normal break-words text-sm font-semibold leading-5 text-fg">

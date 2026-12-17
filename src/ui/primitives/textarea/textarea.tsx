@@ -2,7 +2,7 @@
 
 import type { ChangeEvent, TextareaHTMLAttributes } from "react";
 import { cn } from "@/lib/utils";
-import { normalizeMultilineText } from "@/lib/text/normalize-multiline-text";
+import { sanitizeMultilineText } from "@/lib/text/sanitize-text";
 
 export type TextareaProps = TextareaHTMLAttributes<HTMLTextAreaElement> & {
   limitBlankLines?: boolean;
@@ -19,11 +19,11 @@ export function Textarea({
 
     if (limitBlankLines && !("isComposing" in event.nativeEvent && event.nativeEvent.isComposing)) {
       const original = element.value;
-      const normalized = normalizeMultilineText(original);
+      const normalized = sanitizeMultilineText(original);
 
       if (original !== normalized) {
-        const start = normalizeMultilineText(original.slice(0, element.selectionStart)).length;
-        const end = normalizeMultilineText(original.slice(0, element.selectionEnd)).length;
+        const start = sanitizeMultilineText(original.slice(0, element.selectionStart)).length;
+        const end = sanitizeMultilineText(original.slice(0, element.selectionEnd)).length;
         const direction = element.selectionDirection;
         element.value = normalized;
         element.setSelectionRange(start, end, direction);

@@ -8,6 +8,7 @@ export const enNavigation: NavigationContent = {
     projects: { label: "Projects" },
     about: { label: "About" },
     specs: { label: "Specs" },
+    work: { label: "Work" },
   },
   actions: {
     contact: "Start a conversation",

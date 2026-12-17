@@ -22,7 +22,7 @@ export function MobileNavbarMenuActions({
         data-analytics-id="navbar.mobile.contact"
         href={localizePath("/contact", locale)}
         onClick={onClose}
-        className="mt-6 w-full"
+        className="mt-4 w-full"
       >
         {content.actions.contact}
       </ButtonLink>

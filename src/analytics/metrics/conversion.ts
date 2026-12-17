@@ -1,45 +1,80 @@
 import type { AnalyticsEvent } from "../events/types";
 
-export interface ConversionMetrics {
-  contactCtaCount: number;
-  contactStartCount: number;
-  contactSubmitCount: number;
-  contactCtaSessionCount: number;
-  contactStartSessionCount: number;
-  contactSubmitSessionCount: number;
-}
+const stages = [
+  "contactCta",
+  "contactStart",
+  "contactSubmit",
+  "projectHandoffStored",
+  "contactPreview",
+  "emailComposeAttempt",
+] as const;
+
+type Stage = (typeof stages)[number];
+
+export type ConversionMetrics = {
+  [Key in Stage as `${Key}Count`]: number;
+} & {
+  [Key in Stage as `${Key}SessionCount`]: number;
+};
 
 export function buildConversionMetrics(events: AnalyticsEvent[]): ConversionMetrics {
-  const ctaSessions = new Set<string>();
-  const startSessions = new Set<string>();
-  const submitSessions = new Set<string>();
-  let contactCtaCount = 0;
-  let contactStartCount = 0;
-  let contactSubmitCount = 0;
+  const counts = Object.fromEntries(
+    stages.map((stage) => [stage, 0]),
+  ) as Record<Stage, number>;
+
+  const sessions = Object.fromEntries(
+    stages.map((stage) => [stage, new Set<string>()]),
+  ) as Record<Stage, Set<string>>;
+
+  function record(stage: Stage, sessionId: string): void {
+    counts[stage] += 1;
+    sessions[stage].add(sessionId);
+  }
 
   for (const event of events) {
+    const metadata = event.context?.metadata;
+
     switch (event.type) {
       case "contact_cta":
-        contactCtaCount += 1;
-        ctaSessions.add(event.sessionId);
+        record("contactCta", event.sessionId);
+
+        if (metadata?.target === "compose-email") {
+          record("emailComposeAttempt", event.sessionId);
+        }
+
         break;
+
       case "contact_start":
-        contactStartCount += 1;
-        startSessions.add(event.sessionId);
+        record("contactStart", event.sessionId);
         break;
+
       case "contact_submit":
-        contactSubmitCount += 1;
-        submitSessions.add(event.sessionId);
+        record("contactSubmit", event.sessionId);
+        break;
+
+      case "form_interaction":
+        if (
+          metadata?.target === "project-builder"
+          && metadata.action === "handoff-stored"
+        ) {
+          record("projectHandoffStored", event.sessionId);
+        }
+
+        if (
+          metadata?.target === "contact"
+          && metadata.action === "preview-opened"
+        ) {
+          record("contactPreview", event.sessionId);
+        }
+
         break;
     }
   }
 
-  return {
-    contactCtaCount,
-    contactStartCount,
-    contactSubmitCount,
-    contactCtaSessionCount: ctaSessions.size,
-    contactStartSessionCount: startSessions.size,
-    contactSubmitSessionCount: submitSessions.size,
-  };
+  return Object.fromEntries(
+    stages.flatMap((stage) => [
+      [`${stage}Count`, counts[stage]],
+      [`${stage}SessionCount`, sessions[stage].size],
+    ]),
+  ) as ConversionMetrics;
 }

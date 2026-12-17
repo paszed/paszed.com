@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
+import { footerSocials } from "@/config/footer";
 import { createPersonSchema } from "./person-schema";
 import { createWebsiteSchema } from "./website-schema";
 import { serializeJsonLd } from "./components/json-ld";
@@ -12,6 +13,7 @@ describe("structured data", () => {
       "@id": `${site.url}/#person`,
       name: site.owner,
       url: site.url,
+      sameAs: footerSocials.map(({ href }) => href),
     });
   });
 
