@@ -21,7 +21,7 @@ describe("LanguageSwitcher", () => {
 
   it("renders the current locale and starts closed", () => {
     const { container } = render(<LanguageSwitcher />);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
 
     expect(trigger).toHaveAttribute("aria-expanded", "false");
     expect(trigger).not.toHaveAttribute("aria-haspopup");
@@ -31,8 +31,8 @@ describe("LanguageSwitcher", () => {
 
   it("shows a locale label and notifies the mobile menu only on selection", () => {
     const onNavigate = vi.fn();
-    render(<LanguageSwitcher showLabel onNavigate={onNavigate} />);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    render(<LanguageSwitcher onNavigate={onNavigate} />);
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
 
     expect(screen.getByText("EN")).not.toHaveClass("sr-only");
     fireEvent.click(trigger);
@@ -40,32 +40,32 @@ describe("LanguageSwitcher", () => {
     expect(onNavigate).not.toHaveBeenCalled();
 
     fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("link", { name: /DE$/ }), { defaultPrevented: true });
+    fireEvent.click(screen.getByRole("link", { name: "Deutsch" }), { defaultPrevented: true });
     expect(onNavigate).toHaveBeenCalledTimes(1);
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("opens the menu and links to the other locales", () => {
+  it("opens the menu and identifies the current locale", () => {
     render(<LanguageSwitcher />);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
 
     fireEvent.click(trigger);
 
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: /DE$/ })).toHaveAttribute("href", "/de");
-    expect(screen.getByRole("link", { name: /HU$/ })).toHaveAttribute("href", "/hu");
-    expect(screen.queryByRole("link", { name: /EN$/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Deutsch" })).toHaveAttribute("href", "/de");
+    expect(screen.getByRole("link", { name: "Magyar" })).toHaveAttribute("href", "/hu");
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("aria-current", "page");
   });
 
   it("preserves the page when switching from German", () => {
     mocks.pathname = "/de/projects";
     render(<LanguageSwitcher />);
 
-    fireEvent.click(screen.getByRole("button", { name: /DE$/ }));
+    fireEvent.click(screen.getByRole("button", { name: "DE — Sprache: Deutsch" }));
 
-    expect(screen.getByRole("link", { name: /EN$/ })).toHaveAttribute("href", "/projects");
-    expect(screen.getByRole("link", { name: /HU$/ })).toHaveAttribute("href", "/hu/projects");
-    expect(screen.queryByRole("link", { name: /DE$/ })).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "English" })).toHaveAttribute("href", "/projects");
+    expect(screen.getByRole("link", { name: "Magyar" })).toHaveAttribute("href", "/hu/projects");
+    expect(screen.getByRole("link", { name: "Deutsch" })).toHaveAttribute("aria-current", "page");
   });
 
   it("opens and closes through explicit activation", () => {
@@ -87,7 +87,7 @@ describe("LanguageSwitcher", () => {
 
   it("closes when clicking outside the switcher", () => {
     render(<LanguageSwitcher />);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
 
     fireEvent.click(trigger);
     expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -98,10 +98,10 @@ describe("LanguageSwitcher", () => {
 
   it("closes after selecting another language", () => {
     render(<LanguageSwitcher />);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
 
     fireEvent.click(trigger);
-    fireEvent.click(screen.getByRole("link", { name: /DE$/ }), { defaultPrevented: true });
+    fireEvent.click(screen.getByRole("link", { name: "Deutsch" }), { defaultPrevented: true });
 
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
@@ -110,8 +110,8 @@ describe("LanguageSwitcher", () => {
     mocks.pathname = "/de/projects";
     render(<LanguageSwitcher />);
 
-    fireEvent.click(screen.getByRole("button", { name: /DE$/ }));
-    fireEvent.click(screen.getByRole("link", { name: /HU$/ }), { defaultPrevented: true });
+    fireEvent.click(screen.getByRole("button", { name: "DE — Sprache: Deutsch" }));
+    fireEvent.click(screen.getByRole("link", { name: "Magyar" }), { defaultPrevented: true });
 
     expect(track).toHaveBeenCalledWith({
       type: "language_change",
@@ -130,22 +130,22 @@ describe("LanguageSwitcher", () => {
     mocks.pathname = null;
     render(<LanguageSwitcher />);
 
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
     fireEvent.click(trigger);
 
-    expect(screen.getByRole("link", { name: /DE$/ })).toHaveAttribute("href", "/de");
-    expect(screen.getByRole("link", { name: /HU$/ })).toHaveAttribute("href", "/hu");
+    expect(screen.getByRole("link", { name: "Deutsch" })).toHaveAttribute("href", "/de");
+    expect(screen.getByRole("link", { name: "Magyar" })).toHaveAttribute("href", "/hu");
   });
 
   it("stays open when pointer-down occurs inside the switcher", () => {
     render(<LanguageSwitcher />);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
     fireEvent.click(trigger);
 
     fireEvent.pointerDown(trigger);
 
     expect(trigger).toHaveAttribute("aria-expanded", "true");
-    expect(screen.getByRole("link", { name: /DE$/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Deutsch" })).toBeInTheDocument();
   });
 });
 
@@ -164,7 +164,7 @@ describe("LanguageSwitcher keyboard and hydration behavior", () => {
     render(<LanguageSwitcher />);
     const trigger = screen.getByRole("button");
     fireEvent.click(trigger);
-    const link = screen.getByRole("link", { name: /DE$/ });
+    const link = screen.getByRole("link", { name: "Deutsch" });
     act(() => link.focus());
     fireEvent.keyDown(link, { key: "Escape" });
     expect(trigger).toHaveFocus();
@@ -183,7 +183,7 @@ describe("LanguageSwitcher keyboard and hydration behavior", () => {
     const trigger = screen.getByRole("button");
     act(() => trigger.focus());
     fireEvent.click(trigger);
-    act(() => screen.getByRole("link", { name: /DE$/ }).focus());
+    act(() => screen.getByRole("link", { name: "Deutsch" }).focus());
     expect(trigger).toHaveAttribute("aria-expanded", "true");
     fireEvent.keyDown(trigger, { key: "Tab" });
     expect(trigger).toHaveAttribute("aria-expanded", "true");
@@ -191,18 +191,51 @@ describe("LanguageSwitcher keyboard and hydration behavior", () => {
 
   it("dismisses when focus moves outside", () => {
     render(<><LanguageSwitcher /><button type="button">Outside</button></>);
-    const trigger = screen.getByRole("button", { name: /EN$/ });
+    const trigger = screen.getByRole("button", { name: "EN — Language: English" });
     act(() => trigger.focus());
     fireEvent.click(trigger);
     act(() => screen.getByRole("button", { name: "Outside" }).focus());
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
-  it("dismisses when focus leaves the document", () => {
+  it("keeps the menu usable when the browser reports a null focus target", () => {
     render(<LanguageSwitcher />);
     const trigger = screen.getByRole("button");
     fireEvent.click(trigger);
     fireEvent.blur(trigger, { relatedTarget: null });
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    fireEvent.pointerDown(document.body);
     expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
+});
+
+
+it("selects the current language without navigation or analytics", () => {
+  mocks.pathname = "/";
+  vi.mocked(track).mockClear();
+  const onNavigate = vi.fn();
+
+  render(<LanguageSwitcher onNavigate={onNavigate} />);
+  const trigger = screen.getByRole("button", { name: "EN — Language: English" });
+
+  fireEvent.click(trigger);
+  expect(fireEvent.click(screen.getByRole("link", { name: "English" }))).toBe(false);
+
+  expect(trigger).toHaveFocus();
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  expect(onNavigate).not.toHaveBeenCalled();
+  expect(track).not.toHaveBeenCalled();
+});
+
+it("preserves query parameters and fragments", () => {
+  mocks.pathname = "/projects";
+  window.history.replaceState(null, "", "/projects?view=all#section");
+
+  render(<LanguageSwitcher />);
+  fireEvent.click(screen.getByRole("button", { name: "EN — Language: English" }));
+
+  expect(screen.getByRole("link", { name: "Deutsch" }))
+    .toHaveAttribute("href", "/de/projects?view=all#section");
+
+  window.history.replaceState(null, "", "/");
 });

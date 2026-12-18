@@ -43,7 +43,7 @@ export function MobileNavbarMenuActions({
         className="flex items-center justify-center gap-3 border-t border-border-muted pt-4"
       >
         <div className="flex items-center gap-5">
-          <LanguageSwitcher showLabel onNavigate={onClose} />
+          <LanguageSwitcher onNavigate={onClose} />
           <ThemeToggle />
         </div>
       </div>

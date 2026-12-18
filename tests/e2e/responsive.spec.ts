@@ -108,7 +108,7 @@ test("mobile navigation shares the theme and language preferences", async ({ pag
 
   const mobile = header.locator("#mobile-navigation");
   const preferences = mobile.getByRole("group", { name: "Preferences" });
-  const language = preferences.getByRole("button", { name: /EN$/ });
+  const language = preferences.getByRole("button", { name: "EN — Language: English" });
   const theme = preferences.getByRole("button", { name: /Switch to dark theme/ });
 
   await expect(mobile.getByRole("link", { name: "Projects", exact: true }))
@@ -124,7 +124,7 @@ test("mobile navigation shares the theme and language preferences", async ({ pag
     .toBeVisible();
 
   await language.click();
-  const german = preferences.getByRole("link", { name: /DE$/ });
+  const german = preferences.getByRole("link", { name: "Deutsch" });
   await expect(german).toBeInViewport();
   await german.focus();
   await page.keyboard.press("Escape");
@@ -133,7 +133,7 @@ test("mobile navigation shares the theme and language preferences", async ({ pag
   await expect(mobile).toBeVisible();
 
   await language.click();
-  await preferences.getByRole("link", { name: /DE$/ }).click();
+  await preferences.getByRole("link", { name: "Deutsch" }).click();
   await expect(page).toHaveURL(/\/de\/projects\/?$/);
   await expect(page.locator("html")).toHaveAttribute("lang", "de");
   await expect(page.locator("html")).toHaveClass(/\bdark\b/);
@@ -142,5 +142,5 @@ test("mobile navigation shares the theme and language preferences", async ({ pag
   await header.getByRole("button", { name: "Open navigation" }).click();
   await expect(mobile.getByRole("group", { name: "Einstellungen" }))
     .toBeVisible();
-  await expect(mobile.getByRole("button", { name: /DE$/ })).toBeVisible();
+  await expect(mobile.getByRole("button", { name: "DE — Sprache: Deutsch" })).toBeVisible();
 });
