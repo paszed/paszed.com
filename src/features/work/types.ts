@@ -14,6 +14,7 @@ export interface WorkContent {
   process: {
     title: string;
     steps: readonly {
+      id: "define" | "scope" | "build" | "deliver";
       title: string;
       description: string;
     }[];

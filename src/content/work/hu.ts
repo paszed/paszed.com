@@ -82,18 +82,22 @@ export const huWork: WorkContent = {
     "title": "Az együttműködés folyamata",
     "steps": [
       {
+        "id": "define",
         "title": "Meghatározás",
         "description": "A célok, követelmények és korlátok tisztázása. A projekttervező segít az előkészítésben."
       },
       {
+        "id": "scope",
         "title": "Tervezés",
         "description": "A feladatok, prioritások, időkeret és üzleti feltételek egyeztetése a fejlesztés előtt."
       },
       {
+        "id": "build",
         "title": "Fejlesztés",
         "description": "A megbeszélt megoldás lépésenkénti fejlesztése és ellenőrzése."
       },
       {
+        "id": "deliver",
         "title": "Átadás",
         "description": "A megbeszélt eredmények elkészítése és átadása. A folyamatos támogatás külön megállapodás tárgya."
       }

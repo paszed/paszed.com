@@ -32,6 +32,7 @@ function ProjectCard({ project, locale, labels, isPriority }: {
       target={project.website ? "_blank" : undefined}
       rel={project.website ? "noopener noreferrer" : undefined}
       onClick={() => trackProjectOpen(project.slug)}
+      data-motion-reveal="item"
       className="group flex h-full flex-col overflow-hidden rounded-sm border border-border bg-surface motion-project focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div
@@ -80,7 +81,7 @@ function ProjectCard({ project, locale, labels, isPriority }: {
 
 export function ProjectList({ projects, locale, labels }: ProjectListProps) {
   return (
-    <div className="site-grid md:grid-cols-2">
+    <div className="motion-stagger site-grid md:grid-cols-2">
       {projects.map((project, index) => (
         <ProjectCard key={project.slug} project={project} locale={locale} labels={labels} isPriority={index < 2} />
       ))}

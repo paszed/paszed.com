@@ -19,7 +19,9 @@ export interface HomeIntroduction {
   statement: string;
   statementEmphasis: string;
   description: string;
+  builderTitle: string;
   builderDescription: string;
+  builderSteps: readonly [string, string, string];
   builderCta: {
     label: string;
     href: string;

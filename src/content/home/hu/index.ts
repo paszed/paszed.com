@@ -22,6 +22,8 @@ export const huHome: HomeContent = {
     "statement": "A kíváncsiságtól",
     "statementEmphasis": "az alkotásig",
     "description": "Bécsben élő független szoftverfejlesztő vagyok. A technológia, a vállalkozás és a világunkat formáló gondolatok érdekelnek.",
+    "builderTitle": "Projekttervező",
+    "builderSteps": ["Projekt meghatározása", "Követelmények és dizájn áttekintése", "Projektleírás elkészítése"],
     "builderDescription": "Van egy projektötleted? Határozd meg az igényeidet, és készíts projektleírást a beszélgetésünkhöz.",
     "builderCta": {
       "label": "Projekt konfigurálása",

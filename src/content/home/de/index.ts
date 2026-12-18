@@ -22,6 +22,8 @@ export const deHome: HomeContent = {
     "statement": "Von der Neugier",
     "statementEmphasis": "zur Gestaltung",
     "description": "Ich bin unabhängiger Softwareentwickler aus Wien und interessiere mich für Technologie, Unternehmertum und die Ideen, die unsere Welt prägen.",
+    "builderTitle": "Projektkonfigurator",
+    "builderSteps": ["Projekt definieren", "Anforderungen und Design erkunden", "Projektbeschreibung erstellen"],
     "builderDescription": "Du hast ein Projekt im Sinn? Definiere deine Anforderungen und erstelle eine Projektbeschreibung für unser Gespräch.",
     "builderCta": {
       "label": "Projekt konfigurieren",

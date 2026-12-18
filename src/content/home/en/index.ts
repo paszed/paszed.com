@@ -22,6 +22,8 @@ export const enHome: HomeContent = {
     "statement": "Curiosity",
     "statementEmphasis": "into creation",
     "description": "I am an independent software developer based in Vienna, interested in technology, entrepreneurship and the ideas that shape the world around us.",
+    "builderTitle": "Project Builder",
+    "builderSteps": ["Define your project", "Explore requirements and design", "Prepare your brief"],
     "builderDescription": "Have a project in mind? Outline your requirements and prepare a brief for our conversation.",
     "builderCta": {
       "label": "Configure your project",

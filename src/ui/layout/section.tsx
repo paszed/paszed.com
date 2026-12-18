@@ -24,6 +24,7 @@ export function Section({
 }: SectionProps) {
   return (
     <section
+      data-motion-reveal="section"
       className={cn(
         border && "border-b border-border",
         sizeClasses[size],

@@ -1,3 +1,4 @@
+import { MotionMain } from "@/ui/layout/motion-main";
 import { CookieConsentBanner } from "@/features/privacy/components/cookie-consent-banner";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import type { ReactNode } from "react";
@@ -106,7 +107,7 @@ export default async function LocaleLayout({
                 </a>
                 <Navbar />
 
-                <main id="main-content" tabIndex={-1} className="site-main">{children}</main>
+                <MotionMain>{children}</MotionMain>
 
                 <Footer locale={locale} />
                 <OptionalFeatureBoundary>

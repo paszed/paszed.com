@@ -82,18 +82,22 @@ export const enWork: WorkContent = {
     "title": "How we work together",
     "steps": [
       {
+        "id": "define",
         "title": "Define",
         "description": "Understand the objectives, requirements and constraints. The Project Builder can help prepare an initial brief."
       },
       {
+        "id": "scope",
         "title": "Scope",
         "description": "Agree on deliverables, trade-offs, timeline and commercial terms before development begins."
       },
       {
+        "id": "build",
         "title": "Build",
         "description": "Develop and validate the agreed solution in manageable iterations."
       },
       {
+        "id": "deliver",
         "title": "Deliver",
         "description": "Prepare the agreed deliverables, deployment and handoff. Ongoing support is scoped separately."
       }

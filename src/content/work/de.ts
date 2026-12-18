@@ -82,18 +82,22 @@ export const deWork: WorkContent = {
     "title": "Ablauf der Zusammenarbeit",
     "steps": [
       {
+        "id": "define",
         "title": "Definieren",
         "description": "Ziele, Anforderungen und Rahmenbedingungen klären. Der Projektkonfigurator hilft bei der Vorbereitung."
       },
       {
+        "id": "scope",
         "title": "Planen",
         "description": "Leistungsumfang, Prioritäten, Zeitrahmen und Konditionen vor Entwicklungsbeginn abstimmen."
       },
       {
+        "id": "build",
         "title": "Entwickeln",
         "description": "Die vereinbarte Lösung schrittweise entwickeln und überprüfen."
       },
       {
+        "id": "deliver",
         "title": "Übergeben",
         "description": "Die vereinbarten Ergebnisse bereitstellen und übergeben. Laufende Betreuung wird separat vereinbart."
       }

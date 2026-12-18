@@ -18,6 +18,11 @@ describe("WorkflowSection", () => {
     expect(screen.getByText("Build the solution.")).toBeInTheDocument();
     expect(screen.getByText("Verify the result.")).toBeInTheDocument();
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
+
+    for (const [index, item] of screen.getAllByRole("listitem").entries()) {
+      expect(item).toHaveAttribute("data-motion-reveal", "item");
+      expect(item).toHaveTextContent(String(index + 1).padStart(2, "0"));
+    }
     expect(container.querySelector("h2")).toHaveClass("font-editorial");
   });
 

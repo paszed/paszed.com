@@ -28,10 +28,10 @@ export function LoadingState({
       role="status"
       aria-live="polite"
       aria-busy="true"
-      className={cn("flex min-h-24 items-center justify-center gap-3 rounded-sm border border-border bg-surface p-6 text-base text-fg-secondary", className)}
+      className={cn("flex min-h-24 flex-col items-center justify-center gap-4 text-center rounded-sm border border-border bg-surface p-6 text-base text-fg-secondary", className)}
     >
       {variant === "indicator" ? (
-        <LoadingIndicator className={indicatorClassName} />
+        <LoadingIndicator className={indicatorClassName ?? "size-16 sm:size-20"} />
       ) : (
         <div className="w-full space-y-3" aria-hidden="true">
           <LoadingSkeleton className="h-5 w-1/3" />

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { HomeContent } from "../types/home";
 import { ContactSection } from "./contact-section";
@@ -20,7 +20,13 @@ const introduction: HomeContent["introduction"] = {
   statement: "Independent",
   statementEmphasis: "engineering.",
   description: "Introduction description",
+  builderTitle: "Project Builder",
   builderDescription: "Prepare your project brief",
+  builderSteps: [
+    "Define your project",
+    "Explore requirements and design",
+    "Prepare your brief",
+  ],
   builderCta: { label: "Configure your project", href: "/work/project" },
 };
 
@@ -58,6 +64,16 @@ describe("home components", () => {
     );
     expect(screen.getByText("Introduction description")).toBeInTheDocument();
     expect(screen.getByText("Prepare your project brief")).toBeInTheDocument();
+
+    const builder = screen.getByRole("region", { name: "Project Builder" });
+
+    expect(
+      within(builder).getAllByRole("listitem").map((item) => item.textContent),
+    ).toEqual(introduction.builderSteps);
+
+    expect(within(builder).getByRole("link")).toHaveAttribute(
+      "data-analytics-id", "home.builder.cta",
+    );
     expect(screen.getByRole("link", { name: "Configure your project" })).toHaveAttribute(
       "href", "/hu/work/project",
     );

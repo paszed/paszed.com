@@ -1,0 +1,25 @@
+.motion-stagger > :nth-child(2) { --reveal-delay: 60ms; }
+.motion-stagger > :nth-child(3) { --reveal-delay: 120ms; }
+.motion-stagger > :nth-child(4) { --reveal-delay: 180ms; }
+.motion-stagger > :nth-child(5) { --reveal-delay: 240ms; }
+.motion-stagger > :nth-child(6) { --reveal-delay: 300ms; }
+
+.motion-connector-horizontal {
+  transform-origin: left center;
+}
+
+.motion-connector-vertical {
+  transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-surface {
+    transition: border-color var(--motion-interaction) var(--motion-ease);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motion-surface:hover {
+    border-color: var(--fg-muted);
+  }
+}
