@@ -19,6 +19,7 @@ export function MobileNavbarMenu({
 }: MobileNavbarMenuProps) {
   return (
     <nav
+      id="mobile-navigation"
       aria-label={content.accessibility.primaryNavigation}
       className="motion-popover mx-auto flex max-w-2xl flex-col"
     >

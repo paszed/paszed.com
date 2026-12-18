@@ -2,6 +2,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { navigation } from "@/config/navigation";
 import { localizePath } from "@/i18n";
+import { getFooter } from "@/content/footer";
 import { getNavigation } from "@/content/navigation";
 import { MobileNavigationProvider } from "@/providers/mobile-navigation-provider";
 import { Navbar } from "./navbar";
@@ -20,7 +21,9 @@ vi.mock("next/navigation", () => ({
 }));
 
 vi.mock("@/features/language-switcher", () => ({
-  LanguageSwitcher: () => <span data-testid="language-switcher" />,
+  LanguageSwitcher: ({ onNavigate }: { onNavigate?: () => void }) => (
+    <button type="button" data-testid="language-switcher" onClick={onNavigate}>Language</button>
+  ),
 }));
 
 vi.mock("@/ui/primitives/theme-toggle", () => ({
@@ -92,11 +95,14 @@ describe("Navbar", () => {
     expect(close).toHaveAttribute("aria-expanded", "true");
     expect(document.body.style.overflow).toBe("hidden");
     expect(screen.getAllByRole("navigation")).toHaveLength(2);
-    expect(screen.queryByTestId("language-switcher")).not.toBeInTheDocument();
-    expect(screen.queryByTestId("theme-toggle")).not.toBeInTheDocument();
+    expect(close).toHaveAttribute("aria-controls", "mobile-navigation");
+    expect(screen.getByTestId("language-switcher")).toBeInTheDocument();
+    expect(screen.getByTestId("theme-toggle")).toBeInTheDocument();
 
     fireEvent.click(close);
 
+    expect(screen.queryByTestId("language-switcher")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("theme-toggle")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Open navigation" })).toHaveAttribute(
       "aria-expanded",
       "false",
@@ -127,6 +133,16 @@ describe("Navbar", () => {
         );
       }
 
+      expect(within(mobile).getByRole("group", {
+        name: getFooter(locale).preferencesLabel,
+      })).toBeInTheDocument();
+      expect(within(mobile).getByRole("link", {
+        name: content.items.about.label,
+      })).toHaveAttribute("aria-current", "page");
+      expect(within(mobile).getByRole("link", {
+        name: content.items.projects.label,
+      })).not.toHaveAttribute("aria-current");
+
       const contact = within(mobile).getByRole("link", {
         name: content.actions.contact,
       });
@@ -144,6 +160,48 @@ describe("Navbar", () => {
       expect(document.body.style.overflow).toBe("");
     },
   );
+
+  it.each(["/projects", "/en/projects/example", "/de/projects/example"])(
+    "highlights the current mobile section at %s",
+    (pathname) => {
+      renderNavbar(pathname);
+      fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+
+      const mobile = document.getElementById("mobile-navigation")!;
+      const locale = pathname.startsWith("/de/") ? "de" : "en";
+      expect(within(mobile).getByRole("link", {
+        name: getNavigation(locale).items.projects.label,
+      })).toHaveAttribute("aria-current", "page");
+    },
+  );
+
+  it("closes the mobile menu when a language is selected", () => {
+    renderNavbar();
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    fireEvent.click(screen.getByTestId("language-switcher"));
+
+    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("dismisses mobile navigation when tapping the backdrop", () => {
+    renderNavbar();
+
+    fireEvent.click(screen.getByRole("button", {
+      name: "Open navigation",
+    }));
+
+    expect(document.body.style.overflow).toBe("hidden");
+
+    fireEvent.pointerDown(screen.getByTestId("mobile-navigation-backdrop"));
+
+    expect(screen.queryByTestId("mobile-navigation-backdrop")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("navigation")).toHaveLength(1);
+    expect(document.body.style.overflow).toBe("");
+    expect(screen.getByRole("button", {
+      name: "Open navigation",
+    })).toHaveAttribute("aria-expanded", "false");
+  });
 
   it("closes the mobile menu after selecting contact", () => {
     renderNavbar();
@@ -181,6 +239,10 @@ describe("Navbar interaction safeguards", () => {
 
     expect(screen.getByRole("link", {
       name: getNavigation(locale).actions.contactShort,
+    })).toHaveAttribute("aria-current", "page");
+    fireEvent.click(screen.getByRole("button", { name: "Open navigation" }));
+    expect(within(document.getElementById("mobile-navigation")!).getByRole("link", {
+      name: getNavigation(locale).actions.contact,
     })).toHaveAttribute("aria-current", "page");
   });
 

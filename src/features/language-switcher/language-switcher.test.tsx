@@ -29,6 +29,22 @@ describe("LanguageSwitcher", () => {
     expect(container.querySelector("a")).not.toBeInTheDocument();
   });
 
+  it("shows a locale label and notifies the mobile menu only on selection", () => {
+    const onNavigate = vi.fn();
+    render(<LanguageSwitcher showLabel onNavigate={onNavigate} />);
+    const trigger = screen.getByRole("button", { name: /EN$/ });
+
+    expect(screen.getByText("EN")).not.toHaveClass("sr-only");
+    fireEvent.click(trigger);
+    fireEvent.keyDown(trigger, { key: "Escape" });
+    expect(onNavigate).not.toHaveBeenCalled();
+
+    fireEvent.click(trigger);
+    fireEvent.click(screen.getByRole("link", { name: /DE$/ }), { defaultPrevented: true });
+    expect(onNavigate).toHaveBeenCalledTimes(1);
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
   it("opens the menu and links to the other locales", () => {
     render(<LanguageSwitcher />);
     const trigger = screen.getByRole("button", { name: /EN$/ });

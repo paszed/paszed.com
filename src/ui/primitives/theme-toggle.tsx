@@ -1,6 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
 
 import { track } from "@/analytics";
@@ -19,9 +20,9 @@ export function ThemeToggle() {
         type="button"
         aria-label="Toggle theme"
         disabled
-        className="inline-flex size-11 items-center justify-center rounded-md border border-border font-mono text-xs text-fg-muted opacity-70"
+        className="inline-flex size-11 items-center justify-center rounded-md border border-border text-fg-muted opacity-70"
       >
-        ◐
+        <Moon aria-hidden="true" className="size-5" strokeWidth={1.5} />
       </button>
     );
   }
@@ -47,9 +48,13 @@ export function ThemeToggle() {
         transitionTheme(() => setTheme(nextTheme));
       }}
       aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex size-11 items-center justify-center rounded-md border border-border font-mono text-xs text-fg-muted transition-colors hover:bg-surface hover:text-fg"
+      className="inline-flex size-11 items-center justify-center rounded-md border border-border text-fg-muted transition-colors hover:bg-surface hover:text-fg"
     >
-      {isDark ? "☼" : "◐"}
+      {isDark ? (
+        <Sun aria-hidden="true" className="size-5" strokeWidth={1.5} />
+      ) : (
+        <Moon aria-hidden="true" className="size-5" strokeWidth={1.5} />
+      )}
     </button>
   );
 }

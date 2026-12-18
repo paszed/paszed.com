@@ -73,11 +73,19 @@ export function Navbar() {
       </Container>
 
       {isMobileNavigationOpen ? (
-        <div className="absolute inset-x-0 top-full z-50 h-[calc(100dvh-var(--site-header-height))] overflow-y-auto border-t border-border-muted bg-background pl-[max(var(--site-gutter),var(--site-safe-left))] pr-[max(var(--site-gutter),var(--site-safe-right))] pt-4 pb-[calc(1rem+var(--site-safe-bottom))] lg:hidden">
-          <MobileNavbarMenu
-            locale={locale}
-            content={content}
-            onClose={() => setIsMobileNavigationOpen(false)}
+        <div className="absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-var(--site-header-height))] flex-col overflow-y-auto overscroll-contain lg:hidden">
+          <div className="shrink-0 border-b border-border bg-background px-[var(--site-gutter)] pt-3 pb-5">
+            <MobileNavbarMenu
+              locale={locale}
+              content={content}
+              onClose={() => setIsMobileNavigationOpen(false)}
+            />
+          </div>
+          <div
+            data-testid="mobile-navigation-backdrop"
+            aria-hidden="true"
+            className="min-h-0 flex-1 bg-black/50 backdrop-blur-sm"
+            onPointerDown={() => setIsMobileNavigationOpen(false)}
           />
         </div>
       ) : null}

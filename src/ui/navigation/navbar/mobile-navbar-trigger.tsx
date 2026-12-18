@@ -19,6 +19,7 @@ export function MobileNavbarTrigger({
       type="button"
       aria-label={isOpen ? "Close navigation" : "Open navigation"}
       aria-expanded={isOpen}
+      aria-controls={isOpen ? "mobile-navigation" : undefined}
       onClick={() => onOpenChange(!isOpen)}
       className="inline-flex size-11 items-center justify-center rounded-sm border border-border text-fg transition-colors duration-200 hover:bg-muted hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
     >

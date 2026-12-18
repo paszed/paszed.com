@@ -34,7 +34,7 @@ describe("ThemeToggle", () => {
 
     expect(html).toContain("Toggle theme");
     expect(html).toContain("disabled");
-    expect(html).toContain("◐");
+    expect(html).toContain("lucide-moon");
     expect(html).not.toContain("Switch to dark theme");
     expect(mocks.setTheme).not.toHaveBeenCalled();
   });
@@ -45,7 +45,7 @@ describe("ThemeToggle", () => {
     const button = screen.getByRole("button", { name: "Switch to dark theme" });
     expect(button).toBeEnabled();
     expect(button).toHaveAttribute("data-analytics-id", "preferences.theme.toggle");
-    expect(button).toHaveTextContent("◐");
+    expect(button.querySelector("svg")).toHaveClass("lucide-moon", "size-5");
 
     fireEvent.click(button);
 
@@ -68,7 +68,7 @@ describe("ThemeToggle", () => {
 
     const button = screen.getByRole("button", { name: "Switch to light theme" });
     expect(button).toBeEnabled();
-    expect(button).toHaveTextContent("☼");
+    expect(button.querySelector("svg")).toHaveClass("lucide-sun", "size-5");
 
     fireEvent.click(button);
 

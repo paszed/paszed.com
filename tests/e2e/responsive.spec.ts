@@ -97,3 +97,50 @@ test("privacy banner does not obstruct mobile navigation", async ({ page }) => {
 
   await expect(banner).toBeVisible();
 });
+
+test("mobile navigation shares the theme and language preferences", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/projects");
+
+  const header = page.getByRole("banner");
+  await header.getByRole("button", { name: "Open navigation" }).click();
+
+  const mobile = header.locator("#mobile-navigation");
+  const preferences = mobile.getByRole("group", { name: "Preferences" });
+  const language = preferences.getByRole("button", { name: /EN$/ });
+  const theme = preferences.getByRole("button", { name: /Switch to dark theme/ });
+
+  await expect(mobile.getByRole("link", { name: "Projects", exact: true }))
+    .toHaveAttribute("aria-current", "page");
+  await expect(language).toBeInViewport();
+  await expect(theme).toBeEnabled();
+
+  await theme.click();
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await expect(header.getByRole("button", { name: "Close navigation" }))
+    .toHaveAttribute("aria-expanded", "true");
+  await expect(preferences.getByRole("button", { name: "Switch to light theme" }))
+    .toBeVisible();
+
+  await language.click();
+  const german = preferences.getByRole("link", { name: /DE$/ });
+  await expect(german).toBeInViewport();
+  await german.focus();
+  await page.keyboard.press("Escape");
+  await expect(language).toBeFocused();
+  await expect(language).toHaveAttribute("aria-expanded", "false");
+  await expect(mobile).toBeVisible();
+
+  await language.click();
+  await preferences.getByRole("link", { name: /DE$/ }).click();
+  await expect(page).toHaveURL(/\/de\/projects\/?$/);
+  await expect(page.locator("html")).toHaveAttribute("lang", "de");
+  await expect(page.locator("html")).toHaveClass(/\bdark\b/);
+  await expect(mobile).toHaveCount(0);
+
+  await header.getByRole("button", { name: "Open navigation" }).click();
+  await expect(mobile.getByRole("group", { name: "Einstellungen" }))
+    .toBeVisible();
+  await expect(mobile.getByRole("button", { name: /DE$/ })).toBeVisible();
+});

@@ -24,7 +24,15 @@ const subscribeToHydration = () => () => {};
 const getHydratedSnapshot = () => true;
 const getServerHydrationSnapshot = () => false;
 
-export function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  showLabel?: boolean;
+  onNavigate?: () => void;
+}
+
+export function LanguageSwitcher({
+  showLabel = false,
+  onNavigate,
+}: LanguageSwitcherProps) {
   const pathname = usePathname() ?? "/";
   const [isOpen, setIsOpen] = useState(false);
   const isHydrated = useSyncExternalStore(
@@ -74,12 +82,18 @@ export function LanguageSwitcher() {
         type="button"
         aria-expanded={isOpen}
         onClick={() => setIsOpen((open) => !open)}
-        className="inline-flex min-h-11 min-w-11 items-center gap-1.5 px-2 text-fg-secondary transition-colors duration-200 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background"
+        className={`inline-flex min-h-11 min-w-11 items-center gap-1.5 text-fg-secondary transition-colors duration-200 hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-background ${
+          showLabel
+            ? "rounded-md border border-border px-3 hover:bg-surface"
+            : "px-2"
+        }`}
       >
         <span className="text-[18px] leading-none">
           {localeFlags[currentLocale]}
         </span>
-        <span className="sr-only">{localeLabels[currentLocale]}</span>
+        <span className={showLabel ? "text-xs font-medium" : "sr-only"}>
+          {localeLabels[currentLocale]}
+        </span>
         <DropdownCaret isOpen={isOpen} />
       </button>
 
@@ -87,7 +101,10 @@ export function LanguageSwitcher() {
         <LanguageSwitcherMenu
           pathname={pathname}
           currentLocale={currentLocale}
-          onClose={closeMenu}
+          onClose={() => {
+            closeMenu();
+            onNavigate?.();
+          }}
         />
       ) : null}
     </div>
