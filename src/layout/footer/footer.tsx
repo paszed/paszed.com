@@ -4,7 +4,6 @@ import { Container } from "@/ui";
 import { FooterBrand } from "./footer-brand";
 import { FooterNavigation } from "./footer-navigation";
 import { FooterSocial } from "./footer-social";
-import { FooterContact } from "./footer-contact";
 import { FooterLegal } from "./footer-legal";
 import { FooterBottom } from "./footer-bottom";
 
@@ -21,10 +20,9 @@ export function Footer({ locale }: FooterProps) {
         <div className="grid gap-10 py-10 xl:grid-cols-[1fr_4fr] lg:gap-12 lg:py-12">
           <FooterBrand content={content} locale={locale} />
 
-          <div className="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4 lg:gap-x-10">
+          <div className="grid min-w-0 grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:gap-x-10">
             <FooterNavigation content={content} locale={locale} />
             <FooterSocial content={content} />
-            <FooterContact locale={locale} />
             <FooterLegal locale={locale} />
           </div>
         </div>

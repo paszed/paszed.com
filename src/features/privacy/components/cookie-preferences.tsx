@@ -61,10 +61,10 @@ export function CookiePreferences({ locale }: { locale: Locale }) {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="group/cookie inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-sm text-fg-muted transition-colors duration-150 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+          className="group/cookie inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-sm text-fg-muted transition-colors duration-150 hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
         >
           <ShieldCheck
-            className="size-3.5 text-accent/75 transition-colors group-hover/cookie:text-accent"
+            className="size-4 shrink-0 text-accent/75 transition-colors group-hover/cookie:text-accent"
             aria-hidden="true"
           />
           {content.trigger}

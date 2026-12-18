@@ -1,6 +1,7 @@
 import { BrandWordmark } from "@/brand";
 import type { FooterContent } from "@/content/footer/types";
 import { localizePath, type Locale } from "@/i18n";
+import { FooterContact } from "./footer-contact";
 import { FooterPreferences } from "./footer-preferences";
 
 interface FooterBrandProps {
@@ -10,11 +11,14 @@ interface FooterBrandProps {
 
 export function FooterBrand({ content, locale }: FooterBrandProps) {
   return (
-    <div className="flex min-w-0 flex-col items-start gap-3 lg:max-w-sm">
+    <div className="flex min-w-0 flex-col items-start lg:max-w-sm">
       <BrandWordmark
         size="large"
         href={localizePath("/", locale)}
       />
+      <div className="mt-6 w-full border-t border-border pt-5">
+        <FooterContact locale={locale} />
+      </div>
       <FooterPreferences label={content.preferencesLabel} />
     </div>
   );

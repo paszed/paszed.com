@@ -6,7 +6,7 @@ import { FooterClock } from "./footer-clock";
 
 export function FooterBottom({ locale }: { locale: Locale }) {
   return (
-    <div className="grid items-center gap-4 border-t border-border py-6 text-sm text-fg-muted sm:grid-cols-3">
+    <div className="grid items-center gap-4 border-t border-border py-4 text-[15px] text-fg-muted sm:grid-cols-3">
       <span className="text-center sm:text-left">
         © {new Date().getFullYear()} {site.owner}
       </span>
