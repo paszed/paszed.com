@@ -6,9 +6,9 @@ import { site } from "@/config/site";
 import { locales, localizePath } from "@/i18n";
 import { getLegalDocument } from "@/content/legal/documents";
 import { getLegalNavigation } from "@/content/legal/navigation";
-import PrivacyPage, { generateMetadata as privacyMetadata } from "./privacy/page";
-import CookiesPage, { generateMetadata as cookiesMetadata } from "./cookies/page";
-import ImprintPage, { generateMetadata as imprintMetadata } from "./imprint/page";
+import PrivacyPage, { generateMetadata as privacyMetadata } from  "./(documents)/privacy/page";
+import CookiesPage, { generateMetadata as cookiesMetadata } from  "./(documents)/cookies/page";
+import ImprintPage, { generateMetadata as imprintMetadata } from  "./(documents)/imprint/page";
 
 const routes = [
   { name: "privacy", Page: PrivacyPage, metadata: privacyMetadata },

@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { getProjects } from "@/content/projects";
 import { getHome } from "@/content/home";
 import { createPageMetadata } from "@/lib/seo/metadata";
-import HomePage, { generateMetadata } from "./page";
+import HomePage, { generateMetadata } from "./(standard)/page";
 
 describe("localized home page", () => {
   it.each(["en", "de", "hu"] as const)(

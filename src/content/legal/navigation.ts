@@ -1,9 +1,24 @@
 import { localizePath, type Locale } from "@/i18n";
 
 const labels = {
-  en: { legal: "Legal", privacy: "Privacy", cookies: "Cookies and storage", imprint: "Legal notice" },
-  de: { legal: "Rechtliches", privacy: "Datenschutz", cookies: "Cookies und Speicher", imprint: "Impressum" },
-  hu: { legal: "Jogi információk", privacy: "Adatvédelem", cookies: "Sütik és tárolás", imprint: "Impresszum" },
+  en: {
+    legal: "Legal",
+    privacy: "Privacy",
+    cookies: "Cookies and storage",
+    imprint: "Legal notice",
+  },
+  de: {
+    legal: "Rechtliches",
+    privacy: "Datenschutz",
+    cookies: "Cookies und Speicher",
+    imprint: "Impressum",
+  },
+  hu: {
+    legal: "Jogi információk",
+    privacy: "Adatvédelem",
+    cookies: "Sütik és tárolás",
+    imprint: "Impresszum",
+  },
 } as const;
 
 export function getLegalNavigation(locale: Locale) {
@@ -11,8 +26,18 @@ export function getLegalNavigation(locale: Locale) {
 
   return {
     shell: {
+      backToWebsite: {
+        en: "Back to website",
+        de: "Zurück zur Website",
+        hu: "Vissza a weboldalra",
+      }[locale],
+      footer: copy.legal,
       eyebrow: copy.legal,
-      documents: copy.legal,
+      documents: {
+        en: "Documents",
+        de: "Dokumente",
+        hu: "Dokumentumok",
+      }[locale],
       navigationLabel: copy.legal,
     },
     pages: [

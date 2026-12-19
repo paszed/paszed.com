@@ -1,4 +1,3 @@
-import { MotionMain } from "@/ui/layout/motion-main";
 import { CookieConsentBanner } from "@/features/privacy/components/cookie-consent-banner";
 import { LocaleProvider } from "@/i18n/locale-provider";
 import type { ReactNode } from "react";
@@ -13,13 +12,11 @@ import {
 import { AnalyticsProvider } from "@/analytics/components/analytics-provider";
 import { metadata } from "@/config/metadata";
 import { isLocale, locales } from "@/i18n";
-import { Footer } from "@/layout/footer/footer";
 import { MobileNavigationProvider } from "@/providers/mobile-navigation-provider";
 import { ThemeProvider } from "@/providers/theme-provider";
 import { OptionalFeatureBoundary } from "@/ui/feedback/optional-feature-boundary";
 import { ConnectivityNotice } from "@/ui/feedback/connectivity-notice";
 import { RecoveryWorkerRegistration } from "@/ui/feedback/recovery-worker-registration";
-import { Navbar } from "@/ui/navigation/navbar/navbar";
 
 import "../globals.css";
 
@@ -105,11 +102,7 @@ export default async function LocaleLayout({
                 <a href="#main-content" className="site-skip-link">
                   {skipNavigation[locale]}
                 </a>
-                <Navbar />
-
-                <MotionMain>{children}</MotionMain>
-
-                <Footer locale={locale} />
+                {children}
                 <OptionalFeatureBoundary>
                   <CookieConsentBanner />
                 </OptionalFeatureBoundary>

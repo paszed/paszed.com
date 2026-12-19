@@ -2,9 +2,13 @@ import { site } from "@/config/site";
 import type { Locale } from "@/i18n";
 import { CookiePreferences } from "@/features/privacy/components/cookie-preferences";
 
-import { FooterClock } from "./footer-clock";
-
 export function FooterBottom({ locale }: { locale: Locale }) {
+  const attribution = {
+    en: "Made by",
+    de: "Erstellt von",
+    hu: "Készítette:",
+  }[locale];
+
   return (
     <div className="grid items-center gap-4 border-t border-border py-4 text-[15px] text-fg-muted sm:grid-cols-3">
       <span className="text-center sm:text-left">
@@ -13,7 +17,17 @@ export function FooterBottom({ locale }: { locale: Locale }) {
       <div className="flex justify-center">
         <CookiePreferences locale={locale} />
       </div>
-      <FooterClock locale={locale} />
+      <span className="text-center sm:text-right">
+        {attribution}{" "}
+        <a
+          href="https://paszed.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-accent transition-opacity hover:opacity-75 focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          paszed
+        </a>
+      </span>
     </div>
   );
 }

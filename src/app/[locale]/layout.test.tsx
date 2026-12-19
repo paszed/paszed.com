@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import LocaleLayout, { generateStaticParams, metadata } from "./layout";
+import StandardLayout from "./(standard)/layout";
 import { metadata as siteMetadata } from "@/config/metadata";
 import { locales } from "@/i18n";
 
@@ -67,34 +68,62 @@ describe("LocaleLayout", () => {
     );
   });
 
-  it.each(locales)("renders the %s document and application shell", async (locale) => {
-    const layout = await LocaleLayout({
-      children: <p>Page content</p>,
-      params: Promise.resolve({ locale }),
-    });
+  it.each(locales)(
+    "renders the %s document and application shell",
+    async (locale) => {
+      const children = await StandardLayout({
+        children: <p>Page content</p>,
+        params: Promise.resolve({ locale }),
+      });
 
-    render(layout);
+      const layout = await LocaleLayout({
+        children,
+        params: Promise.resolve({ locale }),
+      });
 
-    expect(document.documentElement).toHaveAttribute("lang", locale);
-    expect(document.documentElement).toHaveClass(
-      "font-sans", "font-editorial", "font-mono",
-    );
-    expect(screen.getByTestId("theme-provider")).toContainElement(
-      screen.getByTestId("mobile-navigation-provider"),
-    );
-    expect(screen.getByTestId("mobile-navigation-provider")).toContainElement(
-      screen.getByTestId("analytics-provider"),
-    );
-    expect(screen.getByRole("main")).toHaveTextContent("Page content");
-    expect(screen.getByTestId("navbar")).toBeInTheDocument();
-    expect(screen.getByTestId("footer")).toHaveAttribute("data-locale", locale);
-  });
+      render(layout);
+
+      expect(document.documentElement).toHaveAttribute("lang", locale);
+      expect(document.documentElement).toHaveClass(
+        "font-sans",
+        "font-editorial",
+        "font-mono",
+      );
+      expect(screen.getByTestId("theme-provider")).toContainElement(
+        screen.getByTestId("mobile-navigation-provider"),
+      );
+      expect(screen.getByTestId("mobile-navigation-provider")).toContainElement(
+        screen.getByTestId("analytics-provider"),
+      );
+      expect(screen.getByRole("main")).toHaveTextContent("Page content");
+      expect(screen.getByTestId("navbar")).toBeInTheDocument();
+      expect(screen.getByTestId("footer")).toHaveAttribute(
+        "data-locale",
+        locale,
+      );
+    },
+  );
 
   it("rejects an unsupported locale with a 404", async () => {
-    await expect(LocaleLayout({
-      children: <p>Should not render</p>,
-      params: Promise.resolve({ locale: "unsupported" }),
-    })).rejects.toMatchObject({
+    await expect(
+      LocaleLayout({
+        children: <p>Should not render</p>,
+        params: Promise.resolve({ locale: "unsupported" }),
+      }),
+    ).rejects.toMatchObject({
+      digest: "NEXT_HTTP_ERROR_FALLBACK;404",
+    });
+  });
+});
+
+describe("StandardLayout", () => {
+  it("rejects an unsupported locale with a 404", async () => {
+    await expect(
+      StandardLayout({
+        children: <p>Should not render</p>,
+        params: Promise.resolve({ locale: "unsupported" }),
+      }),
+    ).rejects.toMatchObject({
       digest: "NEXT_HTTP_ERROR_FALLBACK;404",
     });
   });

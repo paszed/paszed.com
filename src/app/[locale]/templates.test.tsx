@@ -2,13 +2,13 @@
 
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import AboutTemplate from "./about/template";
-import ContactTemplate from "./contact/template";
-import CookiesTemplate from "./cookies/template";
-import ImprintTemplate from "./imprint/template";
-import PrivacyTemplate from "./privacy/template";
-import ProjectsTemplate from "./projects/template";
-import SpecsTemplate from "./specs/template";
+import AboutTemplate from  "./(standard)/about/template";
+import ContactTemplate from  "./(standard)/contact/template";
+import CookiesTemplate from  "./(documents)/cookies/template";
+import ImprintTemplate from  "./(documents)/imprint/template";
+import PrivacyTemplate from  "./(documents)/privacy/template";
+import ProjectsTemplate from  "./(standard)/projects/template";
+import SpecsTemplate from  "./(standard)/specs/template";
 
 const templates = [
   ["about", AboutTemplate],
