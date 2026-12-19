@@ -95,6 +95,7 @@ describe("proxy", () => {
       "/",
       "/about",
       "/contact",
+      "/legal",
       "/privacy",
       "/cookies",
       "/imprint",

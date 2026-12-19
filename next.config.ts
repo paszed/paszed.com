@@ -20,13 +20,19 @@ const nextConfig: NextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          {
+            key: "Permissions-Policy",
+            value: "camera=(), microphone=(), geolocation=()",
+          },
         ],
       },
       {
         source: "/recovery-worker.js",
         headers: [
-          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
           { key: "Service-Worker-Allowed", value: "/" },
         ],
       },
@@ -37,6 +43,7 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/en" },
       { source: "/about", destination: "/en/about" },
       { source: "/contact", destination: "/en/contact" },
+      { source: "/legal", destination: "/en/legal" },
       { source: "/privacy", destination: "/en/privacy" },
       { source: "/cookies", destination: "/en/cookies" },
       { source: "/imprint", destination: "/en/imprint" },

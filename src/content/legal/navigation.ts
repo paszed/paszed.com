@@ -1,4 +1,5 @@
 import { localizePath, type Locale } from "@/i18n";
+import { getLegalOverview } from "./overview";
 
 const labels = {
   en: {
@@ -41,6 +42,10 @@ export function getLegalNavigation(locale: Locale) {
       navigationLabel: copy.legal,
     },
     pages: [
+      {
+        href: localizePath("/legal", locale),
+        label: getLegalOverview(locale).overview,
+      },
       { href: localizePath("/privacy", locale), label: copy.privacy },
       { href: localizePath("/cookies", locale), label: copy.cookies },
       { href: localizePath("/imprint", locale), label: copy.imprint },

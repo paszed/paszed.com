@@ -7,8 +7,17 @@ import sitemap from "./sitemap";
 describe("sitemap", () => {
   const entries = sitemap();
   const routes = [
-    "/", "/about", "/contact", "/privacy", "/cookies",
-    "/imprint", "/projects", "/specs", "/work", "/work/project",
+    "/",
+    "/about",
+    "/contact",
+    "/legal",
+    "/privacy",
+    "/cookies",
+    "/imprint",
+    "/projects",
+    "/specs",
+    "/work",
+    "/work/project",
   ] as const;
 
   it("includes every public page in every supported locale", () => {
@@ -48,6 +57,8 @@ describe("sitemap", () => {
   });
 
   it("does not list unavailable project detail pages", () => {
-    expect(entries.some((entry) => /\/projects\/[^/]+$/.test(entry.url))).toBe(false);
+    expect(entries.some((entry) => /\/projects\/[^/]+$/.test(entry.url))).toBe(
+      false,
+    );
   });
 });

@@ -1,3 +1,4 @@
+import { getLegalOverview } from "@/content/legal/overview";
 import { getContact } from "@/content/contact";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -33,92 +34,132 @@ describe("Footer", () => {
     vi.clearAllMocks();
   });
 
-  it.each(["en", "de", "hu"] as const)("renders localized footer content and navigation for %s", (locale) => {
-    const content = getFooter(locale);
-    render(<Footer locale={locale} />);
+  it.each(["en", "de", "hu"] as const)(
+    "renders localized footer content and navigation for %s",
+    (locale) => {
+      const content = getFooter(locale);
+      render(<Footer locale={locale} />);
 
-    const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByRole("group", { name: content.preferencesLabel })).toBeInTheDocument();
-    expect(within(footer).getByTestId("language-switcher")).toBeInTheDocument();
-    expect(within(footer).getByTestId("theme-toggle")).toBeInTheDocument();
-    expect(within(footer).getByRole("link", { name: "Paszed home" })).toHaveAttribute(
-      "href", localizePath("/", locale),
-    );
+      const footer = screen.getByRole("contentinfo");
+      expect(
+        within(footer).getByRole("group", { name: content.preferencesLabel }),
+      ).toBeInTheDocument();
+      expect(
+        within(footer).getByTestId("language-switcher"),
+      ).toBeInTheDocument();
+      expect(within(footer).getByTestId("theme-toggle")).toBeInTheDocument();
+      expect(
+        within(footer).getByRole("link", { name: "Paszed home" }),
+      ).toHaveAttribute("href", localizePath("/", locale));
 
-    const navigation = within(footer).getByRole("navigation", {
-      name: content.navigation.title,
-    });
-    for (const link of footerNavigation) {
-      const anchor = within(navigation).getByRole("link", {
-        name: content.navigation.labels[link.id],
+      const navigation = within(footer).getByRole("navigation", {
+        name: content.navigation.title,
       });
-      expect(anchor).toHaveAttribute("href", localizePath(link.href, locale));
-      expect(anchor).toHaveAttribute("data-analytics-id", `footer.navigation.${link.id}`);
-    }
-
-    expect(within(footer).getByText(
-      `© ${new Date().getFullYear()} ${site.owner}`,
-    )).toBeInTheDocument();
-
-    expect(within(footer).getByRole("link", {
-      name: "Paszed home",
-    })).toHaveTextContent(/^PASZED$/);
-
-    const legal = getLegalNavigation(locale);
-    const legalNavigation = within(footer).getByRole("navigation", {
-      name: legal.shell.navigationLabel,
-    });
-
-    for (const page of legal.pages) {
-      expect(within(legalNavigation).getByRole("link", {
-        name: page.label,
-      })).toHaveAttribute("href", page.href);
-    }
-  });
-
-  it.each(["en", "de", "hu"] as const)("renders social links and external-link attributes for %s", (locale) => {
-    const content = getFooter(locale);
-    render(<Footer locale={locale} />);
-    const socialNavigation = screen.getByRole("navigation", {
-      name: content.social.ariaLabel,
-    });
-
-    for (const social of footerSocials) {
-      const anchor = within(socialNavigation).getByRole("link", { name: social.label });
-      expect(anchor).toHaveAttribute("href", social.href);
-      expect(anchor).toHaveAttribute("data-analytics-id", `footer.social.${social.id}`);
-      expect(anchor.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
-      if (social.href.startsWith("http")) {
-        expect(anchor).toHaveAttribute("target", "_blank");
-        expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
-      } else {
-        expect(anchor).not.toHaveAttribute("target");
-        expect(anchor).not.toHaveAttribute("rel");
+      for (const link of footerNavigation) {
+        const anchor = within(navigation).getByRole("link", {
+          name: content.navigation.labels[link.id],
+        });
+        expect(anchor).toHaveAttribute("href", localizePath(link.href, locale));
+        expect(anchor).toHaveAttribute(
+          "data-analytics-id",
+          `footer.navigation.${link.id}`,
+        );
       }
-    }
-  });
 
-  it.each(["en", "de", "hu"] as const)("renders direct contact links for %s", (locale) => {
-    render(<Footer locale={locale} />);
+      expect(
+        within(footer).getByText(`© ${new Date().getFullYear()} ${site.owner}`),
+      ).toBeInTheDocument();
 
-    const email = screen.getByRole("link", { name: "Email" });
-    expect(email).toHaveAttribute("href", `mailto:${site.email}`);
-    expect(email).toHaveAttribute("data-analytics-id", "footer.contact.email");
-    expect(email).not.toHaveAttribute("target");
+      expect(
+        within(footer).getByRole("link", {
+          name: "Paszed home",
+        }),
+      ).toHaveTextContent(/^PASZED$/);
 
-    const discord = screen.getByRole("link", { name: "Discord" });
-    expect(discord).toHaveAttribute("href", site.discordUrl);
-    expect(discord).toHaveAttribute("target", "_blank");
-    expect(discord).toHaveAttribute("rel", "noopener noreferrer");
-    expect(discord).toHaveAttribute("data-analytics-id", "footer.contact.discord");
+      const legal = getLegalNavigation(locale);
+      const legalNavigation = within(footer).getByRole("navigation", {
+        name: legal.shell.navigationLabel,
+      });
 
-    const socials = screen.getByRole("navigation", {
-      name: getFooter(locale).social.ariaLabel,
-    });
+      for (const page of legal.pages) {
+        expect(
+          within(legalNavigation).getByRole("link", {
+            name: page.href.endsWith("/legal")
+              ? getLegalOverview(locale).footerLabel
+              : page.label,
+          }),
+        ).toHaveAttribute("href", page.href);
+      }
+    },
+  );
 
-    expect(within(socials).queryByRole("link", { name: "Email" })).not.toBeInTheDocument();
-    expect(within(socials).queryByRole("link", { name: "Discord" })).not.toBeInTheDocument();
-  });
+  it.each(["en", "de", "hu"] as const)(
+    "renders social links and external-link attributes for %s",
+    (locale) => {
+      const content = getFooter(locale);
+      render(<Footer locale={locale} />);
+      const socialNavigation = screen.getByRole("navigation", {
+        name: content.social.ariaLabel,
+      });
+
+      for (const social of footerSocials) {
+        const anchor = within(socialNavigation).getByRole("link", {
+          name: social.label,
+        });
+        expect(anchor).toHaveAttribute("href", social.href);
+        expect(anchor).toHaveAttribute(
+          "data-analytics-id",
+          `footer.social.${social.id}`,
+        );
+        expect(anchor.querySelector("svg")).toHaveAttribute(
+          "aria-hidden",
+          "true",
+        );
+        if (social.href.startsWith("http")) {
+          expect(anchor).toHaveAttribute("target", "_blank");
+          expect(anchor).toHaveAttribute("rel", "noopener noreferrer");
+        } else {
+          expect(anchor).not.toHaveAttribute("target");
+          expect(anchor).not.toHaveAttribute("rel");
+        }
+      }
+    },
+  );
+
+  it.each(["en", "de", "hu"] as const)(
+    "renders direct contact links for %s",
+    (locale) => {
+      render(<Footer locale={locale} />);
+
+      const email = screen.getByRole("link", { name: "Email" });
+      expect(email).toHaveAttribute("href", `mailto:${site.email}`);
+      expect(email).toHaveAttribute(
+        "data-analytics-id",
+        "footer.contact.email",
+      );
+      expect(email).not.toHaveAttribute("target");
+
+      const discord = screen.getByRole("link", { name: "Discord" });
+      expect(discord).toHaveAttribute("href", site.discordUrl);
+      expect(discord).toHaveAttribute("target", "_blank");
+      expect(discord).toHaveAttribute("rel", "noopener noreferrer");
+      expect(discord).toHaveAttribute(
+        "data-analytics-id",
+        "footer.contact.discord",
+      );
+
+      const socials = screen.getByRole("navigation", {
+        name: getFooter(locale).social.ariaLabel,
+      });
+
+      expect(
+        within(socials).queryByRole("link", { name: "Email" }),
+      ).not.toBeInTheDocument();
+      expect(
+        within(socials).queryByRole("link", { name: "Discord" }),
+      ).not.toBeInTheDocument();
+    },
+  );
 
   it("tracks GitHub clicks without tracking other social links as GitHub clicks", () => {
     render(<Footer locale="en" />);
@@ -128,7 +169,9 @@ describe("Footer", () => {
     const github = footerSocials.find((social) => social.id === "github");
     expect(github).toBeDefined();
     fireEvent.click(within(navigation).getByRole("link", { name: "GitHub" }));
-    expect(analytics.trackGithubClick).toHaveBeenCalledExactlyOnceWith(github!.href);
+    expect(analytics.trackGithubClick).toHaveBeenCalledExactlyOnceWith(
+      github!.href,
+    );
 
     fireEvent.click(within(navigation).getByRole("link", { name: "LinkedIn" }));
     fireEvent.click(screen.getByRole("link", { name: "Email" }));
@@ -152,11 +195,17 @@ describe("ContactView", () => {
     for (const anchor of [address, send]) {
       expect(anchor).toHaveAttribute("href", `mailto:${content.email}`);
     }
-    expect(address).toHaveAttribute("data-analytics-id", "contact.email-address");
+    expect(address).toHaveAttribute(
+      "data-analytics-id",
+      "contact.email-address",
+    );
     expect(send).toHaveAttribute("data-analytics-id", "contact.send-email");
 
     fireEvent.click(address);
-    expect(analytics.trackContactCta).toHaveBeenNthCalledWith(1, "email-address");
+    expect(analytics.trackContactCta).toHaveBeenNthCalledWith(
+      1,
+      "email-address",
+    );
     fireEvent.click(send);
     expect(analytics.trackContactCta).toHaveBeenNthCalledWith(2, "send-email");
     expect(analytics.trackContactCta).toHaveBeenCalledTimes(2);

@@ -14,6 +14,7 @@ ${site.description}
 - [Work with me](${site.url}/work)
 - [Project Builder](${site.url}/work/project)
 - [Contact](${site.url}/contact)
+- [Legal overview](${site.url}/legal)
 - [Privacy](${site.url}/privacy)
 - [Cookies and storage](${site.url}/cookies)
 - [Legal notice](${site.url}/imprint)
