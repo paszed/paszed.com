@@ -15,7 +15,7 @@ export function Footer({ locale }: FooterProps) {
   const content = getFooter(locale);
 
   return (
-    <footer className="border-t border-border bg-background text-fg">
+    <footer data-site-footer className="border-t border-border bg-background text-fg">
       <Container>
         <div className="grid gap-10 py-10 xl:grid-cols-[1fr_4fr] lg:gap-12 lg:py-12">
           <FooterBrand content={content} locale={locale} />

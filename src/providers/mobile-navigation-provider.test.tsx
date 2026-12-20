@@ -1,5 +1,8 @@
+// @vitest-environment jsdom
+
 import Link from "next/link";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { useState, type ComponentProps, type ReactNode } from "react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   MobileNavigationProvider,
@@ -63,7 +66,11 @@ describe("MobileNavigationProvider", () => {
 });
 
 describe("Mobile navigation accessibility", () => {
-  function setup() {
+  function setup(
+    props: Omit<ComponentProps<typeof MobileNavigationProvider>, "children"> = {},
+    headerClass?: string,
+    submenu?: ReactNode,
+  ) {
     const media = {
       matches: false,
       addEventListener: vi.fn(),
@@ -71,23 +78,28 @@ describe("Mobile navigation accessibility", () => {
     };
     vi.stubGlobal("matchMedia", vi.fn(() => media));
     vi.spyOn(HTMLElement.prototype, "getClientRects")
-      .mockReturnValue([{}] as unknown as DOMRectList);
+      .mockImplementation(function (this: HTMLElement) {
+        return (this.hasAttribute("data-test-hidden") ? [] : [{}]) as unknown as DOMRectList;
+      });
 
     const view = render(
-      <MobileNavigationProvider>
+      <MobileNavigationProvider {...props}>
         <div className="site-shell">
           <a className="site-skip-link" href="#main">Skip</a>
-          <header>
+          <header className={headerClass}>
+            <Link href="/excluded" tabIndex={-1}>Excluded</Link>
             <Link href="/">Home</Link>
             <Consumer />
-            <button type="button" data-analytics-id="navbar.mobile.menu-toggle">
+            <button type="button" data-mobile-navigation-trigger>
               Menu trigger
             </button>
             <button type="button" disabled>Disabled</button>
+            {submenu}
             <Link href="/contact">Contact</Link>
+            <button type="button" data-test-hidden>Hidden control</button>
           </header>
-          <main id="main" className="site-main">Main content</main>
-          <footer>Footer content</footer>
+          <main id="main" className="site-main" data-test-background>Main content</main>
+          <footer data-site-footer>Footer content</footer>
         </div>
       </MobileNavigationProvider>,
     );
@@ -179,4 +191,143 @@ describe("Mobile navigation accessibility", () => {
     fireEvent.keyDown(window, { key: "Escape" });
     expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
+
+
+  it("respects a keyboard event already handled by another control", () => {
+    const { toggle } = setup();
+    fireEvent.click(toggle);
+
+    const event = new KeyboardEvent("keydown", {
+      key: "Escape",
+      cancelable: true,
+    });
+
+    event.preventDefault();
+    fireEvent(window, event);
+
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("closes on browser history navigation", () => {
+    const { toggle } = setup();
+    fireEvent.click(toggle);
+    fireEvent(window, new PopStateEvent("popstate"));
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("dismisses an expanded submenu before closing navigation", () => {
+    function Submenu() {
+      const [expanded, setExpanded] = useState(true);
+
+      return (
+        <nav id="mobile-navigation">
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls="submenu"
+            onClick={() => setExpanded(false)}
+          >
+            Submenu
+          </button>
+          <div id="submenu" hidden={!expanded} />
+        </nav>
+      );
+    }
+
+    const { toggle, trigger } = setup({}, undefined, <Submenu />);
+    fireEvent.click(toggle);
+
+    const submenu = screen.getByRole("button", { name: "Submenu" });
+
+    fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(submenu).toHaveAttribute("aria-expanded", "false");
+    expect(submenu).toHaveFocus();
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
+  });
+
+  it("supports product-specific breakpoint and background settings", () => {
+    const { toggle, main, footer, skip, media } = setup({
+      desktopQuery: "(min-width: 80rem)",
+      backgroundSelector: "[data-test-background]",
+      managedHeaderSelector: ".managed-header",
+    }, "managed-header");
+
+    main.inert = false;
+    footer.inert = false;
+    skip.inert = false;
+
+    fireEvent.click(toggle);
+
+    expect(window.matchMedia).toHaveBeenCalledWith("(min-width: 80rem)");
+    expect(main.inert).toBe(true);
+    expect(footer.inert).toBe(false);
+    expect(skip.inert).toBe(false);
+
+    media.matches = true;
+
+    act(() => media.addEventListener.mock.calls[0][1]());
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(main.inert).toBe(false);
+  });
+
+  it("preserves scroll locking without managing an unrelated header", () => {
+    const { toggle, media, main } = setup({
+      managedHeaderSelector: ".managed-header",
+    });
+
+    main.inert = false;
+
+    fireEvent.click(toggle);
+
+    expect(document.body.style.overflow).toBe("hidden");
+    expect(main.inert).toBe(true);
+    expect(media.addEventListener).not.toHaveBeenCalled();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(toggle).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.click(toggle);
+
+    expect(main.inert).toBe(false);
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("supports a guarded provider without a public header", () => {
+    const { unmount } = render(
+      <MobileNavigationProvider managedHeaderSelector=".managed-header">
+        <Consumer />
+      </MobileNavigationProvider>,
+    );
+
+    const toggle = screen.getByRole("button");
+    fireEvent.click(toggle);
+
+    expect(document.body.style.overflow).toBe("hidden");
+
+    unmount();
+
+    expect(document.body.style.overflow).toBe("");
+  });
+
+  it("still handles Escape when matchMedia is unavailable", () => {
+    const { toggle, trigger } = setup();
+    vi.stubGlobal("matchMedia", undefined);
+
+    fireEvent.click(toggle);
+    fireEvent.keyDown(window, { key: "Escape" });
+
+    expect(toggle).toHaveAttribute("aria-expanded", "false");
+    expect(trigger).toHaveFocus();
+  });
+
 });
+
+afterEach(cleanup);

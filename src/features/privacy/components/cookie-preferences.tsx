@@ -1,5 +1,7 @@
 "use client";
 
+import { ModalSurface } from "@/ui/overlays/modal-surface";
+
 import Link from "next/link";
 import { localizePath, type Locale } from "@/i18n";
 import { useEffect } from "react";
@@ -71,10 +73,7 @@ export function CookiePreferences({ locale }: { locale: Locale }) {
         </button>
       </Dialog.Trigger>
 
-      <Dialog.Portal>
-        <Dialog.Overlay className="cookie-overlay fixed inset-0 z-[100] bg-black/75 backdrop-blur-[3px]" />
-
-        <Dialog.Content className="cookie-dialog fixed left-1/2 top-1/2 z-[101] flex h-[min(640px,calc(100dvh-2rem))] w-[calc(100%-2rem)] max-w-[620px] flex-col overflow-hidden rounded-sm border border-border bg-background shadow-2xl">
+      <ModalSurface overlayClassName="cookie-overlay" className="cookie-dialog fixed left-1/2 top-1/2 z-[101] flex h-[min(640px,calc(100dvh-2rem))] w-[calc(100%-2rem)] max-w-[620px] flex-col overflow-hidden rounded-sm border border-border bg-background shadow-2xl">
           <header className="flex shrink-0 items-start justify-between gap-4 px-6 py-6 sm:px-8">
             <div className="flex items-start gap-3.5">
               <span className="flex size-10 shrink-0 items-center justify-center rounded-sm border border-border bg-surface">
@@ -170,8 +169,7 @@ export function CookiePreferences({ locale }: { locale: Locale }) {
               </button>
             </div>
           </footer>
-        </Dialog.Content>
-      </Dialog.Portal>
+        </ModalSurface>
     </Dialog.Root>
   );
 }

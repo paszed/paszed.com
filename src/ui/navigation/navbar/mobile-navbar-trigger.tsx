@@ -15,6 +15,7 @@ export function MobileNavbarTrigger({
 
   return (
     <button
+      data-mobile-navigation-trigger
       data-analytics-id="navbar.mobile.menu-toggle"
       type="button"
       aria-label={isOpen ? "Close navigation" : "Open navigation"}

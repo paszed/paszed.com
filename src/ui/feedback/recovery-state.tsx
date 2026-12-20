@@ -5,6 +5,8 @@ import { Button, buttonStyles } from "@/ui/primitives/button";
 import { localizePath } from "@/i18n";
 import { useLocale, useFeedbackContent } from "@/i18n/locale-provider";
 import { useConnectivity } from "@/hooks/use-connectivity";
+import { RecoveryContent } from "./recovery-content";
+import { resolveRecoveryState } from "./resolve-recovery-state";
 import { cn } from "@/lib/utils";
 
 interface RecoveryStateProps {
@@ -23,8 +25,9 @@ export function RecoveryState({
   const locale = useLocale();
   const copy = useFeedbackContent();
   const online = useConnectivity();
-  const missing = reason === "not_found";
-  const offline = !online && !missing;
+  const { effectiveReason, showRetry, retryDisabled } = resolveRecoveryState(reason, online);
+  const missing = effectiveReason === "not_found";
+  const offline = effectiveReason === "offline";
 
   return (
     <section
@@ -38,29 +41,21 @@ export function RecoveryState({
         {missing ? "404" : offline ? copy.connectionLost : copy.unavailable}
       </p>
 
-      <h1 className="mt-5 max-w-full font-editorial text-[clamp(2.25rem,5vw,3.75rem)] font-normal leading-tight tracking-tight [overflow-wrap:anywhere]">
-        {missing ? copy.pageNotFound : offline ? copy.offline : copy.error}
-      </h1>
-
-      <p className="mt-4 max-w-lg text-base leading-7 text-fg-secondary">
-        {missing
+      <RecoveryContent
+        headingClassName="mt-5 max-w-full font-editorial text-[clamp(2.25rem,5vw,3.75rem)] font-normal leading-tight tracking-tight [overflow-wrap:anywhere]"
+        title={missing ? copy.pageNotFound : offline ? copy.offline : copy.error}
+        description={missing
           ? copy.missingDescription
           : offline
             ? copy.offlineDescription
             : copy.errorDescription}
-      </p>
-
-      {reference && (
-        <p className="mt-4 max-w-full break-all font-mono text-xs text-fg-secondary">
-          {copy.reference}: {reference}
-        </p>
-      )}
-
-      <div className="mt-6 flex w-full max-w-sm flex-col justify-center gap-3 sm:w-auto sm:max-w-none sm:flex-row">
-        {!missing && (
+        reference={reference}
+        referenceLabel={copy.reference}
+      >
+        {showRetry && (
           <Button
             type="button"
-            disabled={!online}
+            disabled={retryDisabled}
             className="min-h-12 justify-center px-5 text-base font-semibold"
             onClick={onRetry ?? (() => window.location.reload())}
           >
@@ -74,7 +69,7 @@ export function RecoveryState({
         >
           {copy.returnHome}
         </a>
-      </div>
+      </RecoveryContent>
     </section>
   );
 }

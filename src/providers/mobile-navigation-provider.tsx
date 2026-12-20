@@ -12,20 +12,28 @@ const MobileNavigationContext = createContext<MobileNavigationContextValue | und
 
 interface MobileNavigationProviderProps {
   children: ReactNode;
+  desktopQuery?: string;
+  backgroundSelector?: string;
+  managedHeaderSelector?: string;
 }
 
-export function MobileNavigationProvider({ children }: MobileNavigationProviderProps) {
+export function MobileNavigationProvider({
+  children,
+  desktopQuery = "(min-width: 64rem)",
+  backgroundSelector = ".site-main, [data-site-footer], .site-skip-link",
+  managedHeaderSelector,
+}: MobileNavigationProviderProps) {
   const [isMobileNavigationOpen, setIsMobileNavigationOpen] = useState(false);
 
   useEffect(() => {
     if (!isMobileNavigationOpen) return;
 
     const trigger = document.querySelector<HTMLButtonElement>(
-      `[data-analytics-id="navbar.mobile.menu-toggle"]`
+      `[data-mobile-navigation-trigger]`
     );
     const header = trigger?.closest("header");
     const background = Array.from(
-      document.querySelectorAll<HTMLElement>(".site-main, .site-shell > footer, .site-skip-link")
+      document.querySelectorAll<HTMLElement>(backgroundSelector)
     ).map((element) => ({ element, inert: element.inert }));
 
     background.forEach(({ element }) => { element.inert = true; });
@@ -33,15 +41,36 @@ export function MobileNavigationProvider({ children }: MobileNavigationProviderP
     const originalOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    const desktop = window.matchMedia?.("(min-width: 64rem)");
+    function restoreDocument() {
+      document.body.style.overflow = originalOverflow;
+      background.forEach(({ element, inert }) => { element.inert = inert; });
+    }
+
+    if (managedHeaderSelector && !header?.matches(managedHeaderSelector)) {
+      return restoreDocument;
+    }
+
+    const desktop = window.matchMedia?.(desktopQuery);
 
     function closeOnDesktop() {
       if (desktop?.matches) setIsMobileNavigationOpen(false);
     }
 
     function closeOnEscape(event: KeyboardEvent) {
+      if (event.defaultPrevented) return;
       if (event.key === "Escape") {
         event.preventDefault();
+
+        const expandedControl = header?.querySelector<HTMLButtonElement>(
+          `#mobile-navigation button[aria-expanded="true"][aria-controls]`,
+        );
+
+        if (expandedControl) {
+          expandedControl.click();
+          expandedControl.focus();
+          return;
+        }
+
         setIsMobileNavigationOpen(false);
         trigger?.focus();
         return;
@@ -51,7 +80,7 @@ export function MobileNavigationProvider({ children }: MobileNavigationProviderP
 
       const focusable = Array.from(
         header.querySelectorAll<HTMLElement>("a[href], button:not(:disabled)")
-      ).filter((element) => element.getClientRects().length > 0);
+      ).filter((element) => element.tabIndex >= 0 && element.getClientRects().length > 0);
 
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
@@ -65,17 +94,20 @@ export function MobileNavigationProvider({ children }: MobileNavigationProviderP
       }
     }
 
+    function closeOnNavigation() { setIsMobileNavigationOpen(false); }
+
     desktop?.addEventListener("change", closeOnDesktop);
+    window.addEventListener("popstate", closeOnNavigation);
     window.addEventListener("keydown", closeOnEscape);
     closeOnDesktop();
 
     return () => {
       desktop?.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("popstate", closeOnNavigation);
       window.removeEventListener("keydown", closeOnEscape);
-      document.body.style.overflow = originalOverflow;
-      background.forEach(({ element, inert }) => { element.inert = inert; });
+      restoreDocument();
     };
-  }, [isMobileNavigationOpen]);
+  }, [isMobileNavigationOpen, desktopQuery, backgroundSelector, managedHeaderSelector]);
 
   return (
     <MobileNavigationContext.Provider value={{ isMobileNavigationOpen, setIsMobileNavigationOpen }}>
