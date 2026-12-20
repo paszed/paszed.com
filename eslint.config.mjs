@@ -5,17 +5,16 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
+  // Generated build and verification artifacts.
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
     "build/**",
-    "next-env.d.ts",
+    "coverage/**",
     "playwright-report/**",
     "test-results/**",
-    "coverage/**",
     ".lighthouseci/**",
+    "next-env.d.ts",
   ]),
 ]);
 
