@@ -7,13 +7,15 @@ vi.mock("@/i18n/locale-provider", () => ({
 }));
 
 describe("Page loading presentation", () => {
-  it("renders a brand-only loading state with accessible status", () => {
+  it("renders the branded full-page loading state with accessible status", () => {
     render(<Loading />);
 
     const status = screen.getByRole("status");
 
     expect(status).toHaveAttribute("aria-busy", "true");
-    expect(within(status).getByText("Loading")).toHaveClass("sr-only");
-    expect(status.querySelector(".paszed-loading-mark")).toBeInTheDocument();
+    expect(within(status).getByText("Loading")).toBeVisible();
+    expect(status.querySelector(".system-state-animated")).toBeInTheDocument();
+    expect(status.querySelector(".system-state-mark")?.tagName.toLowerCase()).toBe("svg");
+    expect(status.querySelector(".system-state-mark")).toHaveClass("size-28", "sm:size-36");
   });
 });

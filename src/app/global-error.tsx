@@ -1,6 +1,6 @@
 "use client";
 
-import { RecoveryState } from "@/ui/feedback/recovery-state";
+import { GlobalRecovery } from "@/ui/feedback/global-recovery";
 import "./globals.css";
 
 export default function GlobalError({
@@ -11,9 +11,9 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning className="dark">
       <body>
-        <RecoveryState reason="unavailable" onRetry={reset} reference={error.digest} fullScreen />
+        <GlobalRecovery reason="unavailable" onRetry={reset} reference={error.digest} fullScreen />
       </body>
     </html>
   );

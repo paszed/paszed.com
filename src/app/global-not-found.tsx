@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { RecoveryState } from "@/ui/feedback/recovery-state";
+import { GlobalRecovery } from "@/ui/feedback/global-recovery";
 
 import "./globals.css";
 
@@ -10,10 +10,10 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning className="dark">
       <body>
         <main>
-          <RecoveryState reason="not_found" fullScreen />
+          <GlobalRecovery reason="not_found" fullScreen />
         </main>
       </body>
     </html>

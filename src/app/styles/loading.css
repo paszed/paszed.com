@@ -1,16 +1,29 @@
-/* Paszed signature loading animation */
-@keyframes paszed-mark-spin {
-  from { transform: rotateY(0deg); }
-  to { transform: rotateY(360deg); }
+/* Branded system states */
+.system-state-halo {
+  background: radial-gradient(ellipse at center,
+    color-mix(in srgb, var(--accent) 13%, transparent),
+    transparent 70%);
 }
 
-.paszed-loading-mark {
-  animation: paszed-mark-spin 1.8s linear infinite;
-  transform-origin: center;
+.system-state-mark {
+  filter: drop-shadow(0 0 18px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+
+@keyframes system-state-breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.system-state-animated,
+.paszed-loading-mark,
+.notafund-loading-mark {
+  animation: system-state-breathe 2.4s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .paszed-loading-mark {
+  .system-state-animated,
+  .paszed-loading-mark,
+  .notafund-loading-mark {
     animation: none;
   }
 }

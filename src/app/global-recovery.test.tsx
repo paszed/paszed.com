@@ -1,9 +1,26 @@
 // @vitest-environment jsdom
 
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import GlobalError from "./global-error";
 import GlobalNotFound, { metadata } from "./global-not-found";
+
+beforeEach(() => {
+  vi.stubGlobal("matchMedia", vi.fn((query: string) => ({
+    matches: true,
+    media: query,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  })));
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
 
 describe("global recovery documents", () => {
   it("renders a standalone error document", () => {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "paszed-recovery-v1";
+const CACHE_NAME = "paszed-recovery-v2";
 const OFFLINE_DOCUMENT = "/offline.html";
 
 self.addEventListener("install", (event) => {
