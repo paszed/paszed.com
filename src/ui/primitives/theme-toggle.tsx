@@ -9,9 +9,21 @@ import { transitionTheme } from "./transition-theme";
 
 const emptySubscribe = () => () => {};
 
-export function ThemeToggle() {
+type ThemeToggleProps = {
+  size?: "compact" | "standard";
+  lightLabel?: string;
+  darkLabel?: string;
+};
+
+export function ThemeToggle({
+  size = "standard",
+  lightLabel = "Switch to light theme",
+  darkLabel = "Switch to dark theme",
+}: ThemeToggleProps) {
   const { resolvedTheme, setTheme } = useTheme();
   const mounted = useSyncExternalStore(emptySubscribe, () => true, () => false);
+
+  const sizeClass = size === "compact" ? "size-9" : "size-11";
 
   if (!mounted) {
     return (
@@ -20,7 +32,7 @@ export function ThemeToggle() {
         type="button"
         aria-label="Toggle theme"
         disabled
-        className="inline-flex size-11 items-center justify-center rounded-md border border-border text-fg-muted opacity-70"
+        className={`inline-flex ${sizeClass} items-center justify-center rounded-md border border-border text-fg-muted opacity-70`}
       >
         <Moon aria-hidden="true" className="size-5" strokeWidth={1.5} />
       </button>
@@ -47,8 +59,8 @@ export function ThemeToggle() {
         });
         transitionTheme(() => setTheme(nextTheme));
       }}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className="inline-flex size-11 items-center justify-center rounded-md border border-border text-fg-muted transition-colors hover:bg-surface hover:text-fg"
+      aria-label={isDark ? lightLabel : darkLabel}
+      className={`inline-flex ${sizeClass} items-center justify-center rounded-md border border-border text-fg-muted transition-colors hover:bg-surface hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none`}
     >
       {isDark ? (
         <Sun aria-hidden="true" className="size-5" strokeWidth={1.5} />

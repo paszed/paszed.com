@@ -84,4 +84,32 @@ describe("ThemeToggle", () => {
       },
     });
   });
+
+  it("supports compact sizing and localized labels", () => {
+    const { rerender } = render(
+      <ThemeToggle
+        size="compact"
+        lightLabel="Helles Design"
+        darkLabel="Dunkles Design"
+      />,
+    );
+
+    expect(screen.getByRole("button", {
+      name: "Dunkles Design",
+    })).toHaveClass("size-9");
+
+    mocks.resolvedTheme = "dark";
+
+    rerender(
+      <ThemeToggle
+        size="compact"
+        lightLabel="Helles Design"
+        darkLabel="Dunkles Design"
+      />,
+    );
+
+    expect(screen.getByRole("button", {
+      name: "Helles Design",
+    })).toHaveClass("size-9");
+  });
 });
