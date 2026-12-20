@@ -40,3 +40,20 @@ describe("localizePath", () => {
     expect(localizePath("/specs", "hu")).toBe("/hu/specs");
   });
 });
+
+describe("localized URL suffixes", () => {
+  it("preserves queries and fragments", () => {
+    expect(localizePath("/projects?view=grid#details", "de")).toBe(
+      "/de/projects?view=grid#details",
+    );
+  });
+
+  it("normalizes trailing slashes", () => {
+    expect(localizePath("/projects/", "de")).toBe("/de/projects");
+    expect(localizePath("/projects/", "en")).toBe("/projects");
+  });
+
+  it("localizes the root without an unnecessary slash", () => {
+    expect(localizePath("/?view=grid", "de")).toBe("/de?view=grid");
+  });
+});

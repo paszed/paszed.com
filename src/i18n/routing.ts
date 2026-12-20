@@ -4,8 +4,10 @@ import {
   type Locale,
 } from "./config";
 
+import { isSupportedLocale, prefixLocalePath } from "./path-utils";
+
 export function isLocale(value: unknown): value is Locale {
-  return typeof value === "string" && locales.includes(value as Locale);
+  return isSupportedLocale(value, locales);
 }
 
 export function getLocale(value?: unknown): Locale {
@@ -13,9 +15,5 @@ export function getLocale(value?: unknown): Locale {
 }
 
 export function localizePath(href: string, locale: Locale): string {
-  if (locale === defaultLocale) {
-    return href;
-  }
-
-  return href === "/" ? `/${locale}` : `/${locale}${href}`;
+  return prefixLocalePath(href, locale, defaultLocale);
 }

@@ -1,15 +1,13 @@
-import type { Schema } from "./types";
 import { site } from "@/config/site";
+import { locales } from "@/i18n/config";
+import { buildWebsiteSchema } from "./website-schema-builder";
 
-export function createWebsiteSchema(): Schema {
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "@id": `${site.url}/#website`,
+export function createWebsiteSchema() {
+  return buildWebsiteSchema({
     name: site.name,
     url: site.url,
     description: site.description,
-    inLanguage: ["en", "de", "hu"],
-    publisher: { "@id": `${site.url}/#person` },
-  };
+    inLanguage: locales,
+    publisherId: `${site.url}/#person`,
+  });
 }

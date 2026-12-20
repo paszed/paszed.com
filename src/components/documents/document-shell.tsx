@@ -1,138 +1,14 @@
-import type { ReactNode } from "react";
-import { ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
-
-import { BrandWordmark } from "@/brand/brand-wordmark";
 import Link from "next/link";
+import { BrandWordmark } from "@/brand/brand-wordmark";
+import { DocumentShellView, type DocumentShellProps } from "./document-shell-view";
 
-type DocumentShellProps = {
-  title: string;
-  description: string;
-  current: string;
-  homeHref: string;
-  icon: LucideIcon;
-  pages: readonly { href: string; label: string }[];
-  shell: {
-    eyebrow: string;
-    documents: string;
-    navigationLabel: string;
-    footer: string;
-    backToWebsite: string;
-  };
-  cookiePreferences?: ReactNode;
-  children: ReactNode;
-};
-
-export function DocumentShell({
-  title,
-  description,
-  current,
-  homeHref,
-  pages,
-  shell,
-  cookiePreferences,
-  children,
-}: DocumentShellProps) {
+export function DocumentShell(props: DocumentShellProps) {
   return (
-    <main
-      id="main-content"
-      className="flex min-h-dvh flex-col bg-background text-fg lg:h-dvh lg:overflow-hidden"
-    >
-      <header className="shrink-0 border-b border-border">
-        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-4 min-h-20 px-6 py-4 sm:px-9">
-          <div className="flex min-w-0 items-center gap-6">
-            <div className="origin-left scale-110">
-              <BrandWordmark href={homeHref} size="compact" />
-            </div>
-            <span className="hidden border-l border-border pl-5 leading-6 text-lg font-bold tracking-tight text-fg-muted sm:block">
-              {shell.eyebrow}
-            </span>
-          </div>
-
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link
-              href={homeHref}
-              className="group inline-flex shrink-0 items-center gap-2 py-2 text-base font-medium text-fg-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-            >
-              <ArrowLeft
-                className="size-4 text-accent opacity-0 transition-all group-hover:opacity-100 group-hover:-translate-x-0.5 group-focus-visible:opacity-100"
-                aria-hidden="true"
-              />
-              {shell.backToWebsite}
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <div className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col lg:flex-row">
-        <aside className="shrink-0 border-b border-border px-6 py-7 sm:px-9 lg:w-80 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-12">
-          <p className="mb-6 text-sm font-bold uppercase tracking-[0.18em] text-fg-muted">
-            {shell.documents}
-          </p>
-
-          <nav
-            aria-label={shell.navigationLabel}
-            className="flex flex-wrap gap-2 lg:flex-col"
-          >
-            {pages.map((page) => {
-              const active = current === page.href;
-
-              return (
-                <Link
-                  key={page.href}
-                  href={page.href}
-                  aria-current={active ? "page" : undefined}
-                  className={
-                    "group flex items-center justify-between gap-3 rounded-lg border-l-2 px-4 py-3.5 text-base transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent " +
-                    (active
-                      ? "border-accent bg-surface font-bold text-accent"
-                      : "border-transparent text-fg-secondary hover:bg-fg/5 hover:text-fg")
-                  }
-                >
-                  <span>{page.label}</span>
-                  <ArrowRight
-                    className="size-4 shrink-0 text-accent opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
-                    aria-hidden="true"
-                  />
-                </Link>
-              );
-            })}
-          </nav>
-        </aside>
-
-        <div className="min-h-0 min-w-0 flex-1 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin] lg:[scrollbar-gutter:stable]">
-          <div className="mx-auto max-w-[1040px] px-6 py-10 sm:px-10 lg:px-12 lg:py-14">
-            <div className="border-b border-border pb-10">
-              <div className="flex items-start justify-between gap-6">
-                <div className="min-w-0">
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                    {shell.eyebrow} /{" "}
-                    {pages.find((page) => page.href === current)?.label}
-                  </p>
-
-                  <h1 className="mt-4 text-4xl font-editorial font-normal tracking-tight sm:text-5xl lg:text-[3.5rem]">
-                    {title}
-                  </h1>
-                </div>
-              </div>
-
-              <p className="mt-6 max-w-[75ch] text-lg leading-8 text-fg-secondary">
-                {description}
-              </p>
-            </div>
-
-            <article className="space-y-10 py-10 text-base leading-8 text-fg-secondary [&_h2]:mb-5 [&_h2]:text-xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-fg [&_p+p]:mt-4 [&_p+ul]:mt-4 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-5 [&_li::marker]:text-fg-muted [&_a:not(nav_a)]:text-accent [&_a:not(nav_a)]:underline [&_a:not(nav_a)]:underline-offset-4">
-              {children}
-            </article>
-          </div>
-        </div>
-      </div>
-
-      <footer className="shrink-0 border-t border-border px-6 py-4 sm:px-9">
-        <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 text-[15px] leading-5 text-fg-muted">
-          <span>© {new Date().getFullYear()} Edvard Pasz</span>
-          {cookiePreferences}
-        </div>
-      </footer>
-    </main>
+    <DocumentShellView
+      {...props}
+      brand={<BrandWordmark href={props.homeHref} size="compact" />}
+      LinkComponent={Link}
+      copyright="Edvard Pasz"
+    />
   );
 }
