@@ -2,6 +2,7 @@ import type { ComponentType, ReactNode } from "react";
 import { ArrowLeft, ArrowRight, type LucideIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { DocumentMobileNavigation } from "./document-mobile-navigation";
 
 export type DocumentShellProps = {
   title: string;
@@ -98,7 +99,28 @@ export function DocumentShellView({
         id="main-content"
         className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col lg:flex-row"
       >
-        <aside className="shrink-0 border-b border-border px-4 py-5 sm:px-9 sm:py-7 lg:w-80 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-12">
+        <DocumentMobileNavigation
+          key={current}
+          label={shell.documents}
+          navigationLabel={shell.navigationLabel}
+          currentLabel={pages.find((page) => page.href === current)?.label ?? title}
+        >
+          {pages.map((page) => (
+            <LinkComponent
+              key={page.href}
+              href={page.href}
+              aria-current={current === page.href ? "page" : undefined}
+              className={cn(
+                "flex min-h-11 min-w-0 items-center rounded-lg border-l-2 px-3 py-2 text-sm [overflow-wrap:anywhere] focus-visible:outline-2 focus-visible:outline-accent",
+                current === page.href ? activePageClassName : inactivePageClassName,
+              )}
+            >
+              {page.label}
+            </LinkComponent>
+          ))}
+        </DocumentMobileNavigation>
+
+        <aside className="hidden sm:block shrink-0 border-b border-border px-4 py-5 sm:px-9 sm:py-7 lg:w-80 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:py-12">
           <p className="mb-4 text-xs font-bold uppercase sm:mb-6 sm:text-sm tracking-[0.18em] text-fg-muted">
             {shell.documents}
           </p>
