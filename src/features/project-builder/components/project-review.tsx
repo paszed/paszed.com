@@ -46,7 +46,7 @@ export function ProjectReview({ draft, content, onEdit, compact = false, editing
                 <dt className="text-xs font-medium text-fg-muted">
                   {entry.label}
                 </dt>
-                <dd className="mt-1 whitespace-pre-wrap break-words text-sm leading-6 text-fg">
+                <dd className="mt-1 whitespace-pre-wrap text-sm [overflow-wrap:anywhere] leading-6 text-fg">
                   {entry.value}
                 </dd>
               </div>

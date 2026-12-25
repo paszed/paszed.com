@@ -12,7 +12,7 @@ interface SpecsContactSectionProps {
 export function SpecsContactSection({ locale }: SpecsContactSectionProps) {
   return (
     <section className="border-b border-border">
-      <Container className="py-16 sm:py-20 lg:py-28">
+      <Container className="py-10 sm:py-20 lg:py-28">
         <PageContactCta
           content={getAbout(locale).contact}
           href={localizePath("/contact", locale)}

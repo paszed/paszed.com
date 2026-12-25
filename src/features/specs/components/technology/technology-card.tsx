@@ -16,8 +16,8 @@ export function TechnologyCard({
 }: TechnologyCardProps) {
   return (
     <Card className="h-full">
-      <div className="flex items-start gap-5 p-5 sm:p-6">
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-sm border border-border bg-background text-fg">
+      <div className="flex items-start gap-3 p-4 sm:gap-5 sm:p-6">
+        <div className="flex size-11 shrink-0 sm:size-14 items-center justify-center rounded-sm border border-border bg-background text-fg">
           <TechnologyIcon name={icon} className="size-7" />
         </div>
         <div className="min-w-0 flex-1">

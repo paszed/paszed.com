@@ -46,7 +46,7 @@ export function Navbar() {
     >
       <Container>
         <div
-          className="grid h-[var(--site-header-row-height)] grid-cols-[minmax(0,1fr)_auto] items-center gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
+          className="grid h-[var(--site-header-row-height)] grid-cols-[minmax(0,1fr)_auto] items-center gap-3 lg:gap-4 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]"
         >
           <div className="justify-self-start">
             <BrandWordmark href={localizePath("/", locale)} size="compact" />
@@ -74,7 +74,7 @@ export function Navbar() {
 
       {isMobileNavigationOpen ? (
         <div className="absolute inset-x-0 top-full z-50 flex h-[calc(100dvh-var(--site-header-height))] flex-col overflow-y-auto overscroll-contain lg:hidden">
-          <div className="shrink-0 border-b border-border bg-background px-[var(--site-gutter)] pt-3 pb-5">
+          <div className="shrink-0 border-b border-border bg-background pl-[max(var(--site-gutter),var(--site-safe-left))] pr-[max(var(--site-gutter),var(--site-safe-right))] pt-3 pb-[calc(0.75rem+var(--site-safe-bottom))]">
             <MobileNavbarMenu
               locale={locale}
               content={content}

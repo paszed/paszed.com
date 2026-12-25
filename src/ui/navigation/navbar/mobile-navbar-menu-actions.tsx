@@ -26,7 +26,7 @@ export function MobileNavbarMenuActions({
   const preferencesLabel = getFooter(locale).preferencesLabel;
 
   return (
-    <div className="flex flex-col gap-4 pt-4">
+    <div className="flex flex-col gap-3 pt-3">
       <ButtonLink
         data-analytics-id="navbar.mobile.contact"
         href={href}
@@ -40,7 +40,7 @@ export function MobileNavbarMenuActions({
       <div
         role="group"
         aria-label={preferencesLabel}
-        className="flex items-center justify-center gap-3 border-t border-border-muted pt-4"
+        className="flex items-center justify-center gap-3 border-t border-border-muted pt-3"
       >
         <div className="flex items-center gap-5">
           <LanguageSwitcher onNavigate={onClose} />

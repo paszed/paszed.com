@@ -56,7 +56,7 @@ export default async function HomePage({ params }: HomePageProps) {
       <Section>
         <Container>
           <div>
-            <SectionTitle className="mb-10">
+            <SectionTitle className="mb-5 sm:mb-10">
               {projects.eyebrow}
             </SectionTitle>
             <ProjectList

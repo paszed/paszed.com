@@ -52,7 +52,7 @@ export function ProjectBuilderWorkspace({
     }`}>
       <section className="flex min-h-0 min-w-0 flex-col rounded-sm border border-border bg-surface">
         <header className="shrink-0 space-y-3 border-b border-border p-3">
-          <div className="flex min-w-0 items-center justify-between gap-2">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
             <h2
               ref={heading}
               tabIndex={-1}
@@ -67,7 +67,7 @@ export function ProjectBuilderWorkspace({
                 aria-haspopup="dialog"
                 data-analytics-id="project-builder.preview.open"
                 onClick={() => setPreviewOpen(true)}
-                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border border-border px-2.5 text-xs font-medium text-accent focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
+                className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border border-border px-3 text-sm font-medium text-accent focus-visible:outline-2 focus-visible:outline-accent lg:hidden"
               >
                 <Eye aria-hidden="true" className="size-4" />
                 {content.preview.title}
@@ -89,7 +89,7 @@ export function ProjectBuilderWorkspace({
               type="button"
               data-analytics-id="project-builder.reset.open"
               onClick={() => setResetOpen(true)}
-              className="min-h-9 shrink-0 border-l border-border pl-3 text-xs text-fg-secondary hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
+              className="min-h-11 shrink-0 border-l sm:min-h-9 border-border pl-3 text-xs text-fg-secondary hover:text-fg focus-visible:outline-2 focus-visible:outline-accent"
             >
               {content.actions.reset}
             </button>

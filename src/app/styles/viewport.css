@@ -6,8 +6,8 @@
   --site-header-row-height: 64px;
   --site-header-height: calc(var(--site-header-row-height) + var(--site-safe-top));
   --site-container-width: 1440px;
-  --site-gutter: 1.25rem;
-  --site-grid-gap: 1.25rem;
+  --site-gutter: 1rem;
+  --site-grid-gap: 1rem;
   --site-viewport-height: calc(100svh - var(--site-header-height));
 }
 

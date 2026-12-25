@@ -13,7 +13,7 @@ export function FooterSocial({ content }: { content: FooterContent }) {
         {content.social.title}
       </h2>
 
-      <ul className="mt-5 space-y-3">
+      <ul className="mt-2 space-y-0 sm:mt-5 sm:space-y-3">
         {footerSocials.map((social) => (
           <li key={social.id}>
             <a
@@ -22,7 +22,7 @@ export function FooterSocial({ content }: { content: FooterContent }) {
               onClick={social.id === "github" ? () => trackGithubClick(social.href) : undefined}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-2.5 rounded-sm text-[17px] leading-7 text-fg-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              className="group inline-flex min-h-11 max-w-full items-center gap-2.5 rounded-sm text-base [overflow-wrap:anywhere] sm:min-h-0 sm:text-[17px] leading-7 text-fg-secondary transition-colors hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
             >
               <SocialIcon
                 name={social.label}

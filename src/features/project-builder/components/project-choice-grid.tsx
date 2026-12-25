@@ -65,9 +65,9 @@ export function ProjectChoiceGrid<T extends string>({
               </span>
             ) : null}
             <span className="min-w-0 flex-1">
-              <span className="block break-words text-sm font-medium leading-5 text-fg">{option.label}</span>
+              <span className="block text-sm font-medium leading-5 [overflow-wrap:anywhere] text-fg">{option.label}</span>
               {option.description ? (
-                <span className="mt-0.5 block text-xs leading-4 text-fg-secondary">
+                <span className="mt-1 block text-xs leading-5 text-fg-secondary">
                   {option.description}
                 </span>
               ) : null}

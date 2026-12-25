@@ -37,7 +37,7 @@ export function FormComposition({ buildFunction }: { buildFunction?: BuildFuncti
   const copy = COPY[functionId];
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[0.72fr_1.28fr] gap-5 px-5 py-3">
+    <div className="grid min-h-full min-w-0 grid-cols-1 gap-3 px-3 py-3 @min-[480px]:h-full @min-[480px]:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] @min-[480px]:gap-5 @min-[480px]:px-5">
       <div className="flex min-w-0 flex-col justify-center">
         <span className="text-[clamp(10px,1.35cqw,13px)] font-semibold uppercase tracking-[0.14em] text-[var(--specimen-muted)]">
           Form

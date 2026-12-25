@@ -20,22 +20,22 @@ export function IntroductionSection({ content, locale }: IntroductionSectionProp
 
   return (
     <Section>
-      <Container className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
+      <Container className="grid items-center gap-6 sm:gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] lg:gap-16">
         <div className="min-w-0">
           <Eyebrow>{content.eyebrow}</Eyebrow>
-          <SectionTitle className="mt-6 max-w-3xl">
+          <SectionTitle className="mt-4 max-w-3xl sm:mt-6">
             {content.statement}{" "}
             <span className="text-fg-secondary">{content.statementEmphasis}</span>
           </SectionTitle>
 
-          <p className="mt-6 max-w-2xl text-lg leading-8 text-fg-secondary sm:mt-8 sm:text-xl sm:leading-9">
+          <p className="mt-4 max-w-2xl text-base leading-7 text-fg-secondary sm:mt-8 sm:text-xl sm:leading-9">
             {content.description}
           </p>
         </div>
 
         <section
           aria-labelledby="home-builder-title"
-          className="motion-surface min-w-0 rounded-sm border border-border bg-surface p-5 sm:p-7"
+          className="motion-surface min-w-0 rounded-sm border border-border bg-surface p-4 sm:p-7"
         >
           <div className="flex items-center gap-3">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-accent/10 text-accent">
@@ -64,7 +64,7 @@ export function IntroductionSection({ content, locale }: IntroductionSectionProp
           <ButtonLink
             href={localizePath(content.builderCta.href, locale)}
             data-analytics-id="home.builder.cta"
-            className="mt-6 w-full justify-between gap-3 whitespace-normal text-left"
+            className="mt-5 min-h-12 w-full justify-between sm:mt-6 gap-3 whitespace-normal text-left"
           >
             {content.builderCta.label}
             <ArrowRight className="size-4 shrink-0" aria-hidden="true" />

@@ -16,9 +16,9 @@ describe("shared UI", () => {
   });
 
   it.each([
-    ["sm", "py-12"],
-    ["md", "py-16"],
-    ["lg", "py-20"],
+    ["sm", "py-9 sm:py-16 lg:py-20"],
+    ["md", "py-10 sm:py-20 lg:py-28"],
+    ["lg", "py-12 sm:py-24 lg:py-32"],
   ] as const)("renders Section size %s", (size, expectedClass) => {
     render(<Section size={size} data-testid="section">{size}</Section>);
     expect(screen.getByTestId("section")).toHaveClass(expectedClass, "border-b");
@@ -26,7 +26,7 @@ describe("shared UI", () => {
 
   it("uses Section defaults and supports disabling its border", () => {
     const { rerender } = render(<Section data-testid="section">Default</Section>);
-    expect(screen.getByTestId("section")).toHaveClass("py-16", "border-b");
+    expect(screen.getByTestId("section")).toHaveClass("py-10", "sm:py-20", "lg:py-28", "border-b");
     rerender(<Section border={false} className="custom-section" data-testid="section">No border</Section>);
     expect(screen.getByTestId("section")).not.toHaveClass("border-b");
     expect(screen.getByTestId("section")).toHaveClass("custom-section");

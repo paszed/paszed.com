@@ -54,7 +54,7 @@ function HardwareSceneContent({
         dpr={[1, 2]}
         camera={{ position: [3, 2, 4], fov: 35 }}
         gl={{ alpha: true, antialias: true }}
-        className="!absolute inset-0"
+        className="!absolute inset-0 [@media(pointer:coarse)]:pointer-events-none"
       >
         <ambientLight intensity={1.6} />
         <directionalLight position={[4, 5, 3]} intensity={3.2} />

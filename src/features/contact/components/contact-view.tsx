@@ -23,7 +23,7 @@ export function ContactView({
   initialPreset = null,
 }: ContactViewProps) {
   return (
-    <Container className="site-viewport py-6 lg:py-8">
+    <Container className="flex min-w-0 flex-col py-6 sm:min-h-[var(--site-viewport-height)] lg:py-8">
       <PageHeader
         eyebrow={content.eyebrow}
         title={content.title}
@@ -38,7 +38,7 @@ export function ContactView({
         projectCopy={projectCopy}
       />
 
-      <div className="mt-6 flex shrink-0 flex-wrap items-center justify-between gap-5 border-t border-border pt-6">
+      <div className="mt-6 flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-border pt-4 sm:gap-5 sm:pt-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-wider text-fg-muted">
             {content.emailLabel}

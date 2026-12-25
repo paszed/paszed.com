@@ -16,9 +16,9 @@ export function AboutView({ content, locale }: AboutViewProps) {
   return (
     <div>
       <section className="border-b border-border">
-        <Container className="site-viewport justify-center py-10 sm:py-16">
-          <div className="grid items-center gap-10 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
-            <div className="ui-media-frame relative order-2 mx-auto lg:order-1 aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
+        <Container className="flex min-w-0 flex-col justify-center py-6 sm:min-h-[var(--site-viewport-height)] sm:py-16">
+          <div className="grid items-center gap-6 sm:gap-10 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
+            <div className="ui-media-frame relative order-2 mx-auto lg:order-1 aspect-[4/5] w-full max-w-[320px] sm:max-w-[440px] overflow-hidden bg-surface">
               <ManagedImage
                 src="/images/portrait.jpg"
                 alt={content.profile.name}
@@ -28,9 +28,9 @@ export function AboutView({ content, locale }: AboutViewProps) {
                 priority
               />
             </div>
-            <div className="order-1 flex flex-col justify-center lg:order-2">
+            <div className="order-1 flex min-w-0 flex-col justify-center lg:order-2">
               <Eyebrow>{content.profile.role}</Eyebrow>
-              <h1 className="mt-5 font-editorial text-5xl font-normal leading-[1.05] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
+              <h1 className="mt-4 font-editorial text-[clamp(2.25rem,8.5vw,3.125rem)] sm:mt-5 font-normal leading-[1.05] tracking-[-0.045em] sm:text-6xl lg:text-7xl">
                 {content.profile.name.split(" ").slice(0, -1).join(" ")}{" "}
                 <span className="text-fg-secondary">{content.profile.name.split(" ").at(-1)}</span>
               </h1>
@@ -58,7 +58,7 @@ export function AboutView({ content, locale }: AboutViewProps) {
       </Section>
 
       <Section>
-        <Container className="grid gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-20">
+        <Container className="grid gap-5 sm:gap-10 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:gap-20">
           <Eyebrow>{content.work.eyebrow}</Eyebrow>
           <div>
             <SectionTitle className="max-w-3xl">

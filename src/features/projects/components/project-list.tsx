@@ -33,7 +33,7 @@ function ProjectCard({ project, locale, labels, isPriority }: {
       rel={project.website ? "noopener noreferrer" : undefined}
       onClick={() => trackProjectOpen(project.slug)}
       data-motion-reveal="item"
-      className="group flex h-full flex-col overflow-hidden rounded-sm border border-border bg-surface motion-project focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
+      className="group flex h-full min-w-0 flex-col overflow-hidden rounded-sm border border-border bg-surface motion-project focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
     >
       <div
         style={artworkStyle}
@@ -63,9 +63,9 @@ function ProjectCard({ project, locale, labels, isPriority }: {
         ) : null}
       </div>
 
-      <div className="flex flex-1 flex-col p-4 sm:p-7">
+      <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-7">
         <div className="flex items-start justify-between gap-4">
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{project.title}</h2>
+          <h2 className="min-w-0 text-xl font-semibold tracking-tight sm:text-3xl">{project.title}</h2>
         </div>
         <p className="mt-2 text-base leading-6 text-fg-secondary sm:mt-3 sm:leading-7">{project.summary}</p>
         <div className="mt-auto pt-4 sm:pt-7">

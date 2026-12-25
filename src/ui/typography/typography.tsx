@@ -13,7 +13,7 @@ export function SectionTitle({
   return (
     <h2
       className={cn(
-        "font-editorial text-4xl font-normal leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl",
+        "font-editorial text-[clamp(2rem,7.5vw,2.5rem)] font-normal leading-[1.08] tracking-[-0.035em] sm:text-5xl lg:text-6xl",
         className,
       )}
       {...props}
@@ -35,7 +35,7 @@ export function SectionLead({
   return (
     <p
       className={cn(
-        "max-w-2xl text-lg leading-8 text-fg-secondary",
+        "max-w-2xl text-base leading-7 text-fg-secondary sm:text-lg sm:leading-8",
         className,
       )}
       {...props}

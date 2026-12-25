@@ -30,7 +30,7 @@ export function OtherComposition({ buildFunction }: { buildFunction?: BuildFunct
   const copy = COPY[functionId];
 
   return (
-    <div className="grid h-full min-h-0 grid-cols-[0.72fr_1.28fr] gap-5 px-5 py-3">
+    <div className="grid min-h-full min-w-0 grid-cols-1 gap-3 px-3 py-3 @min-[480px]:h-full @min-[480px]:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)] @min-[480px]:gap-5 @min-[480px]:px-5">
       <div className="flex min-w-0 flex-col justify-center">
         <span className="text-[clamp(10px,1.35cqw,13px)] font-semibold uppercase tracking-[0.14em] text-[var(--specimen-muted)]">MVP</span>
         <h3 className="mt-1 text-[clamp(20px,3.2cqw,32px)] font-semibold leading-none tracking-[-0.04em]">{copy[0]}</h3>

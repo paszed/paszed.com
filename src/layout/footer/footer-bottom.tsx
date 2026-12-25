@@ -10,7 +10,7 @@ export function FooterBottom({ locale }: { locale: Locale }) {
   }[locale];
 
   return (
-    <div className="grid items-center gap-4 border-t border-border py-4 text-[15px] text-fg-muted sm:grid-cols-3">
+    <div className="grid items-center gap-3 border-t border-border pt-4 pb-[calc(1rem+var(--site-safe-bottom))] sm:gap-4 text-[15px] text-fg-muted sm:grid-cols-3">
       <span className="text-center sm:text-left">
         © {new Date().getFullYear()} {site.owner}
       </span>

@@ -1,10 +1,22 @@
 import { expect, test } from "@playwright/test";
 
-const routes = [
-  "/", "/about", "/contact", "/projects", "/specs",
-  "/de", "/de/about", "/de/contact", "/de/projects", "/de/specs",
-  "/hu", "/hu/about", "/hu/contact", "/hu/projects", "/hu/specs",
+const paths = [
+  "/",
+  "/about",
+  "/contact",
+  "/projects",
+  "/specs",
+  "/work",
+  "/work/project",
+  "/legal",
+  "/privacy",
+  "/imprint",
+  "/cookies",
 ];
+
+const routes = ["", "/de", "/hu"].flatMap((prefix) =>
+  paths.map((path) => path === "/" ? prefix || "/" : `${prefix}${path}`),
+);
 
 for (const route of routes) {
   test(`${route} renders its page structure`, async ({ page }) => {

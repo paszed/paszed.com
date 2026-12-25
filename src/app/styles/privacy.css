@@ -1,5 +1,9 @@
 /* Cookie preferences dialog */
 
+.cookie-dialog {
+  transform: translate(-50%, -50%);
+}
+
 @keyframes cookie-overlay-in {
   from {
     opacity: 0;

@@ -14,12 +14,12 @@ export function Hero({ content, locale }: HeroProps) {
   return (
     <section className="border-b border-border">
       <Container>
-        <div className="grid min-h-[var(--site-viewport-height)] content-start items-center gap-6 py-6 sm:content-center sm:gap-12 sm:py-16 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
+        <div className="grid content-start sm:min-h-[var(--site-viewport-height)] items-center gap-5 py-5 sm:content-center sm:gap-12 sm:py-16 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
           <div className="motion-enter min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
               {content.eyebrow}
             </p>
-            <h1 className="mt-4 font-editorial sm:mt-8 text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.88] tracking-[-0.055em]">
+            <h1 className="mt-4 font-editorial sm:mt-8 text-[clamp(3.25rem,12vw,4.5rem)] sm:text-[clamp(4rem,10vw,9rem)] font-normal leading-[0.88] tracking-[-0.055em]">
               <span className="block">{content.title}</span>
               <span className="block">{content.titleEmphasis}</span>
             </h1>
@@ -29,15 +29,17 @@ export function Hero({ content, locale }: HeroProps) {
             <p className="mt-2 max-w-lg text-base leading-7 text-fg-secondary sm:mt-3 sm:text-lg sm:leading-8">
               {content.description}
             </p>
-            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-8">
+            <div className="mt-5 flex flex-col items-stretch gap-2 sm:mt-8 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <ButtonLink
                 href={localizePath(content.primaryCta.href, locale)}
+                className="min-h-12 whitespace-normal sm:w-auto"
                 data-analytics-id="home.hero.primary-cta"
               >
                 {content.primaryCta.label}
               </ButtonLink>
               <ButtonLink
                 href={localizePath(content.secondaryCta.href, locale)}
+                className="min-h-12 whitespace-normal sm:w-auto"
                 data-analytics-id="home.hero.secondary-cta"
                 variant="secondary"
               >
@@ -45,7 +47,7 @@ export function Hero({ content, locale }: HeroProps) {
               </ButtonLink>
             </div>
           </div>
-          <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[440px] overflow-hidden bg-surface">
+          <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[320px] sm:max-w-[440px] overflow-hidden bg-surface">
             <ManagedImage
               src="/images/portrait.jpg"
               alt="Edvard Pasz"

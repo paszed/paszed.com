@@ -51,7 +51,7 @@ export function ProjectHandoffAction({
             readOnly
             value={handoff.brief}
             onFocus={(event) => event.target.select()}
-            className="min-h-48 w-full resize-none rounded-sm border border-border bg-background p-3"
+            className="min-h-48 w-full resize-none text-base rounded-sm border border-border bg-background p-3"
           />
           <a data-analytics-id="project-builder.handoff.manual" href={contactHref.replace("&source=project", "")} className="underline underline-offset-4">
             {content.actions.contact}

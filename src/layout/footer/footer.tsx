@@ -17,10 +17,10 @@ export function Footer({ locale }: FooterProps) {
   return (
     <footer data-site-footer className="border-t border-border bg-background text-fg">
       <Container>
-        <div className="grid gap-10 py-10 xl:grid-cols-[1fr_4fr] lg:gap-12 lg:py-12">
+        <div className="grid gap-6 py-7 sm:gap-10 sm:py-10 xl:grid-cols-[1fr_4fr] lg:gap-12 lg:py-12">
           <FooterBrand content={content} locale={locale} />
 
-          <div className="grid min-w-0 grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-3 lg:gap-x-10">
+          <div className="grid min-w-0 grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:gap-y-10 md:grid-cols-3 lg:gap-x-10">
             <FooterNavigation content={content} locale={locale} />
             <FooterSocial content={content} />
             <FooterLegal locale={locale} />

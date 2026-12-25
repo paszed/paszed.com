@@ -12,7 +12,7 @@ export function TechnologySection({ sections }: TechnologySectionProps) {
     <>
       {sections.map((section) => (
         <section key={section.id} className="border-b border-border">
-          <Container className="py-12 sm:py-16 lg:py-24">
+          <Container className="py-9 sm:py-16 lg:py-24">
             <SectionHeader
               variant="specs"
               eyebrow={section.eyebrow}

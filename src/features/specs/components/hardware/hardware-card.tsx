@@ -74,7 +74,7 @@ export function HardwareCard({
     <Card className="group">
       <div
         ref={previewRef}
-        className="relative aspect-[4/3] min-h-64 overflow-hidden border-b border-border bg-background"
+        className="relative aspect-[4/3] min-h-44 overflow-hidden sm:min-h-64 border-b border-border bg-background"
       >
         <div
           aria-hidden="true"
@@ -104,7 +104,7 @@ export function HardwareCard({
         )}
       </div>
 
-      <div className="p-5 sm:p-6">
+      <div className="p-4 sm:p-6">
         <p className="font-mono text-xs uppercase tracking-[0.14em] text-fg-muted">
           {detail}
         </p>

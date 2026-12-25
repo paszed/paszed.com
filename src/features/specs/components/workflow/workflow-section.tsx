@@ -10,7 +10,7 @@ interface WorkflowSectionProps {
 export function WorkflowSection({ workflow }: WorkflowSectionProps) {
   return (
     <section className="border-b border-border">
-      <Container className="grid items-start gap-8 py-12 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-24">
+      <Container className="grid items-start gap-5 py-9 sm:py-16 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-16 lg:py-24">
         <div data-motion-reveal="item">
           <div className="flex items-center gap-3">
             <span className="flex size-11 shrink-0 items-center justify-center rounded-sm border border-accent/40 bg-accent/10 text-accent">
@@ -26,7 +26,7 @@ export function WorkflowSection({ workflow }: WorkflowSectionProps) {
             <li
               key={item}
               data-motion-reveal="item"
-              className="flex min-w-0 items-center gap-4 py-4 sm:gap-5 sm:py-5"
+              className="flex min-w-0 items-center gap-3 py-3 sm:gap-5 sm:py-5"
             >
               <span
                 aria-hidden="true"

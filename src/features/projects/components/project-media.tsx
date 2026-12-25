@@ -12,7 +12,7 @@ export function ProjectMedia({ media, priority = false }: ProjectMediaProps) {
     return (
       <div
         aria-hidden="true"
-        className="relative min-h-64 overflow-hidden rounded-sm border border-border bg-background sm:min-h-80"
+        className="relative min-h-40 overflow-hidden rounded-sm border border-border bg-background sm:min-h-80"
       >
         <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(128,128,128,0.12)_1px,transparent_1px),linear-gradient(to_bottom,rgba(128,128,128,0.12)_1px,transparent_1px)] [background-size:32px_32px]" />
         <div className="absolute inset-0 flex items-center justify-center font-mono text-xs uppercase tracking-[0.16em] text-fg-muted">
@@ -35,7 +35,7 @@ export function ProjectMedia({ media, priority = false }: ProjectMediaProps) {
         />
       </div>
       {media.caption ? (
-        <figcaption className="border-t border-border px-5 py-3 text-sm text-fg-secondary">
+        <figcaption className="border-t border-border px-3 py-3 sm:px-5 text-sm text-fg-secondary">
           {media.caption}
         </figcaption>
       ) : null}

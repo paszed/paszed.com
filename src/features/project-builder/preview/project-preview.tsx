@@ -32,7 +32,7 @@ export function ProjectPreview({ draft, content, hideHeader = false }: ProjectPr
             {preview ? (
               <Specimen {...preview} capabilities={draft.capabilities} />
             ) : (
-              <div className="flex h-full items-center justify-center rounded-sm border border-dashed border-border p-8 text-center">
+              <div className="flex h-full items-center justify-center rounded-sm border border-dashed border-border p-4 text-center sm:p-8">
                 <p className="max-w-sm text-sm leading-7 text-fg-secondary">
                   {content.empty}
                 </p>

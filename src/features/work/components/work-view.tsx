@@ -52,12 +52,12 @@ export function WorkView({ content, locale }: {
               data-motion-reveal="item"
               data-analytics-discovery={`work.offering.${id}`}
               data-analytics-discovery-type="service_view"
-              className="motion-surface flex min-w-0 flex-col rounded-sm border border-border bg-surface p-5 sm:p-6">
+              className="motion-surface flex min-w-0 flex-col rounded-sm border border-border bg-surface p-4 sm:p-6">
               <div className="flex items-center gap-3">
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-sm bg-accent/10 text-accent">
                   <Icon className="size-6" aria-hidden="true" />
                 </span>
-                <h2 className="min-w-0 text-2xl font-semibold tracking-tight">{offering.title}</h2>
+                <h2 className="min-w-0 text-xl font-semibold sm:text-2xl tracking-tight">{offering.title}</h2>
               </div>
               <p className="mb-4 mt-4 text-base leading-7 text-fg-secondary">
                 {offering.description}
@@ -94,7 +94,7 @@ export function WorkView({ content, locale }: {
         >
           {content.process.title}
         </h2>
-        <ol className="motion-stagger mt-8 grid sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
+        <ol className="motion-stagger mt-5 grid sm:mt-8 sm:grid-cols-2 sm:gap-6 xl:grid-cols-4">
           {content.process.steps.map((step, index) => {
             const Icon = processIcons[step.id];
 
