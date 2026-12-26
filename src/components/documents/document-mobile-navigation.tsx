@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef, type ReactNode } from "react";
-import { ChevronDown, Files } from "lucide-react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
 
 type DocumentMobileNavigationProps = {
   label: string;
   navigationLabel: string;
   currentLabel: string;
+  currentIcon: ReactNode;
   children: ReactNode;
 };
 
@@ -14,57 +15,83 @@ export function DocumentMobileNavigation({
   label,
   navigationLabel,
   currentLabel,
+  currentIcon,
   children,
 }: DocumentMobileNavigationProps) {
-  const disclosure = useRef<HTMLDetailsElement>(null);
+  const disclosure = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+  const [open, setOpen] = useState(false);
 
-  function close() {
-    if (disclosure.current) {
-      disclosure.current.open = false;
-    }
+  function close(restoreFocus = false) {
+    setOpen(false);
+    if (restoreFocus) trigger.current?.focus();
   }
+
+  useEffect(() => {
+    function dismiss(event: PointerEvent) {
+      const element = disclosure.current;
+      if (element && event.target instanceof Node && !element.contains(event.target)) {
+        setOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, []);
 
   return (
     <div className="shrink-0 border-b border-border px-4 py-3 sm:hidden">
-      <details
+      <div
         ref={disclosure}
-        className="group/documents"
+        className="group/documents relative"
+        onBlur={(event) => {
+          if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) close();
+        }}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && disclosure.current?.open) {
+          if (event.key === "Escape" && open) {
             event.preventDefault();
-            close();
-            disclosure.current.querySelector("summary")?.focus();
+            close(true);
           }
         }}
       >
-        <summary
+        <button
+          ref={trigger}
+          type="button"
+          aria-expanded={open}
+          aria-controls={menuId}
+          onClick={() => setOpen((value) => !value)}
           data-testid="mobile-document-trigger"
-          className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
+          className="flex w-full min-h-16 text-left cursor-pointer list-none items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2.5 transition-colors hover:border-accent/40 aria-expanded:border-accent/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent [&::-webkit-details-marker]:hidden"
         >
-          <Files className="size-5 shrink-0 text-accent" aria-hidden="true" />
+          <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-border bg-background text-accent">
+            {currentIcon}
+          </span>
           <span className="min-w-0 flex-1">
             <span className="block text-xs text-fg-muted">{label}</span>
-            <span className="block text-sm font-semibold text-fg [overflow-wrap:anywhere]">
+            <span className="block text-base font-semibold leading-6 text-fg [overflow-wrap:anywhere]">
               {currentLabel}
             </span>
           </span>
           <ChevronDown
-            className="size-4 shrink-0 text-fg-muted transition-transform group-open/documents:rotate-180 motion-reduce:transition-none"
+            className="size-5 shrink-0 text-fg-muted transition-transform group-has-[[aria-expanded=true]]/documents:rotate-180 motion-reduce:transition-none"
             aria-hidden="true"
           />
-        </summary>
+        </button>
         <nav
+          id={menuId}
+          hidden={!open}
           aria-label={navigationLabel}
-          className="mt-2 grid gap-1"
+          className="absolute inset-x-0 top-[calc(100%+0.5rem)] z-30 grid max-h-[60vh] gap-1 overflow-y-auto rounded-xl border border-border bg-surface p-2 shadow-xl"
           onClick={(event) => {
             if (event.target instanceof Element && event.target.closest("a")) {
-              close();
+              close(true);
             }
           }}
         >
           {children}
         </nav>
-      </details>
+      </div>
     </div>
   );
 }

@@ -4,21 +4,27 @@ const routes = ["/legal"];
 
 for (const route of routes) {
   test.describe(`Document navigation: ${route}`, () => {
-    test("supports mobile disclosure and document navigation", async ({ page }) => {
+    test("supports mobile switcher and document navigation", async ({ page }) => {
       await page.setViewportSize({ width: 390, height: 844 });
       await page.goto(route);
 
       const trigger = page.getByTestId("mobile-document-trigger");
       const disclosure = trigger.locator("..");
-      const nav = disclosure.getByRole("navigation");
+      const nav = disclosure.locator("nav");
 
       await expect(trigger).toBeVisible();
-      await expect(disclosure).not.toHaveAttribute("open", "");
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
       await expect(nav).toBeHidden();
+
+      await page.evaluate(() => document.fonts.ready);
+      const heading = page.getByRole("heading", { level: 1 });
+      const headingBefore = await heading.boundingBox();
 
       await trigger.focus();
       await trigger.press("Enter");
       await expect(nav).toBeVisible();
+      await expect(trigger).toHaveAttribute("aria-expanded", "true");
+      expect(await heading.boundingBox()).toEqual(headingBefore);
 
       const active = nav.locator("[aria-current=page]");
       await expect(active).toHaveCount(1);
@@ -43,6 +49,9 @@ for (const route of routes) {
 
       await trigger.click();
       await expect(nav.locator("[aria-current=page]")).toHaveCount(1);
+      await page.locator("header").first().click({ position: { x: 4, y: 4 } });
+      await expect(nav).toBeHidden();
+      await expect(trigger).toHaveAttribute("aria-expanded", "false");
     });
 
     for (const width of [320, 639, 640, 768, 1440]) {

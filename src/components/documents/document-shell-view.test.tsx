@@ -104,16 +104,18 @@ describe("DocumentShellView", () => {
     render(<DocumentShellView {...props} />);
 
     const trigger = screen.getByTestId("mobile-document-trigger");
-    const disclosure = trigger.closest("details")!;
+    const disclosure = document.getElementById(trigger.getAttribute("aria-controls")!)!;
 
-    expect(disclosure).not.toHaveAttribute("open");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(disclosure).not.toBeVisible();
     expect(trigger).toHaveTextContent("Documents");
     expect(trigger).toHaveTextContent("Privacy");
 
     fireEvent.click(trigger);
-    expect(disclosure).toHaveAttribute("open");
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+    expect(disclosure).toBeVisible();
 
-    const nav = within(disclosure).getByRole("navigation");
+    const nav = disclosure;
 
     expect(within(nav).getByRole("link", {
       name: "Privacy",
@@ -124,14 +126,15 @@ describe("DocumentShellView", () => {
     })).not.toHaveAttribute("aria-current");
 
     fireEvent.click(trigger);
-    expect(disclosure).not.toHaveAttribute("open");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(disclosure).not.toBeVisible();
   });
 
   it("closes mobile navigation on Escape and restores focus", () => {
     render(<DocumentShellView {...props} />);
 
     const trigger = screen.getByTestId("mobile-document-trigger");
-    const disclosure = trigger.closest("details")!;
+    const disclosure = document.getElementById(trigger.getAttribute("aria-controls")!)!;
 
     fireEvent.click(trigger);
 
@@ -142,7 +145,8 @@ describe("DocumentShellView", () => {
     link.focus();
     fireEvent.keyDown(link, { key: "Escape" });
 
-    expect(disclosure).not.toHaveAttribute("open");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(disclosure).not.toBeVisible();
     expect(trigger).toHaveFocus();
   });
 
@@ -150,7 +154,7 @@ describe("DocumentShellView", () => {
     render(<DocumentShellView {...props} />);
 
     const trigger = screen.getByTestId("mobile-document-trigger");
-    const disclosure = trigger.closest("details")!;
+    const disclosure = document.getElementById(trigger.getAttribute("aria-controls")!)!;
 
     fireEvent.click(trigger);
 
@@ -158,7 +162,50 @@ describe("DocumentShellView", () => {
       name: "Privacy",
     }));
 
-    expect(disclosure).not.toHaveAttribute("open");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+    expect(disclosure).not.toBeVisible();
+  });
+
+  it("dismisses the mobile switcher on outside pointer interaction", () => {
+    render(<DocumentShellView {...props} />);
+    const trigger = screen.getByTestId("mobile-document-trigger");
+
+    fireEvent.click(trigger);
+    fireEvent.pointerDown(trigger);
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.pointerDown(document.body);
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("dismisses the switcher when focus moves outside", () => {
+    render(<DocumentShellView {...props} />);
+    const trigger = screen.getByTestId("mobile-document-trigger");
+
+    fireEvent.click(trigger);
+    fireEvent.blur(trigger, { relatedTarget: null });
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
+
+    fireEvent.blur(trigger, { relatedTarget: document.body });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("keeps the switcher open during internal interaction", () => {
+    render(<DocumentShellView {...props} />);
+    const trigger = screen.getByTestId("mobile-document-trigger");
+
+    fireEvent.keyDown(trigger, { key: "Escape" });
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(trigger);
+    const menu = document.getElementById(trigger.getAttribute("aria-controls")!)!;
+    const link = within(menu).getByRole("link", { name: "Terms" });
+
+    fireEvent.keyDown(trigger, { key: "ArrowDown" });
+    fireEvent.blur(trigger, { relatedTarget: link });
+    fireEvent.click(menu);
+
+    expect(trigger).toHaveAttribute("aria-expanded", "true");
   });
 
   it("resets mobile navigation when the current document changes", () => {
@@ -171,7 +218,7 @@ describe("DocumentShellView", () => {
     const trigger = screen.getByTestId("mobile-document-trigger");
 
     expect(trigger).toHaveTextContent("Terms");
-    expect(trigger.closest("details")).not.toHaveAttribute("open");
+    expect(trigger).toHaveAttribute("aria-expanded", "false");
   });
 
   it("supports documents outside the navigation directory", () => {
