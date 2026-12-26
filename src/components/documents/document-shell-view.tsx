@@ -64,7 +64,7 @@ export function DocumentShellView({
   return (
     <div className={cn("flex min-h-dvh flex-col text-fg lg:h-dvh lg:overflow-hidden", surfaceClassName)}>
       <header className="shrink-0 border-b border-border">
-        <div className="mx-auto flex w-full max-w-[1600px] items-center justify-between gap-3 min-h-16 px-4 py-3 sm:min-h-20 sm:gap-4 sm:px-9 sm:py-4">
+        <div className="mx-auto flex w-full max-w-[var(--site-document-shell-width)] items-center justify-between gap-3 min-h-16 px-4 py-3 sm:min-h-20 sm:gap-4 sm:px-9 sm:py-4">
           <div className="flex min-w-0 items-center gap-6">
             <div className="origin-left sm:scale-110">
               {brand}
@@ -98,7 +98,7 @@ export function DocumentShellView({
 
       <main
         id="main-content"
-        className="mx-auto flex min-h-0 w-full max-w-[1600px] flex-1 flex-col lg:flex-row"
+        className="mx-auto flex min-h-0 w-full max-w-[var(--site-document-shell-width)] flex-1 flex-col lg:flex-row"
       >
         <DocumentSwitcher
           current={current}
@@ -175,8 +175,8 @@ export function DocumentShellView({
         </div>
       </main>
 
-      <footer className="shrink-0 border-t border-border px-4 py-3 sm:px-9 sm:py-4">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm sm:text-[15px] leading-5 text-fg-muted">
+      <footer className="shrink-0 border-t border-border py-3 sm:py-4">
+        <div className="mx-auto flex w-full max-w-[var(--site-document-shell-width)] px-4 sm:px-9 flex-wrap items-center justify-between gap-x-4 gap-y-1 text-sm sm:text-[15px] leading-5 text-fg-muted">
           <span>© {new Date().getFullYear()} {copyright}</span>
           {cookiePreferences}
         </div>

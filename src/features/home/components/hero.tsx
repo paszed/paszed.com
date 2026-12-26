@@ -14,7 +14,7 @@ export function Hero({ content, locale }: HeroProps) {
   return (
     <section className="border-b border-border">
       <Container>
-        <div className="grid content-start sm:min-h-[var(--site-viewport-height)] items-center gap-5 py-5 sm:content-center sm:gap-12 sm:py-16 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
+        <div className="grid content-start sm:min-h-[var(--site-viewport-height)] items-center gap-5 py-5 sm:content-center sm:gap-12 sm:py-16 lg:mx-auto lg:w-full lg:max-w-[1120px] min-[94rem]:max-w-[1280px] min-[118rem]:max-w-[1440px] min-[158rem]:max-w-[1600px] lg:grid-cols-2 lg:gap-16">
           <div className="motion-enter min-w-0">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-fg-muted">
               {content.eyebrow}
@@ -47,13 +47,13 @@ export function Hero({ content, locale }: HeroProps) {
               </ButtonLink>
             </div>
           </div>
-          <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[320px] sm:max-w-[440px] overflow-hidden bg-surface">
+          <figure className="motion-enter motion-delay-portrait ui-media-frame relative mx-auto aspect-[4/5] w-full max-w-[320px] sm:max-w-[440px] min-[94rem]:max-w-[480px] min-[118rem]:max-w-[520px] min-[158rem]:max-w-[560px] overflow-hidden bg-surface">
             <ManagedImage
               src="/images/portrait.jpg"
               alt="Edvard Pasz"
               fill
               priority
-              sizes="(min-width: 1024px) 440px, 90vw"
+              sizes="(min-width: 2528px) 560px, (min-width: 1888px) 520px, (min-width: 1504px) 480px, (min-width: 640px) 440px, 90vw"
               className="object-cover object-center"
             />
           </figure>

@@ -1,4 +1,5 @@
 :root {
+  --site-document-shell-width: max(100rem, var(--site-container-width));
   --site-safe-top: env(safe-area-inset-top, 0px);
   --site-safe-right: env(safe-area-inset-right, 0px);
   --site-safe-bottom: env(safe-area-inset-bottom, 0px);
@@ -118,5 +119,23 @@
 
   body:has(.site-navbar[data-mobile-navigation-open="true"]) .site-cookie-banner {
     display: none;
+  }
+}
+
+@media (min-width: 94rem) {
+  :root {
+    --site-container-width: 90rem;
+  }
+}
+
+@media (min-width: 118rem) {
+  :root {
+    --site-container-width: 100rem;
+  }
+}
+
+@media (min-width: 158rem) {
+  :root {
+    --site-container-width: 112.5rem;
   }
 }

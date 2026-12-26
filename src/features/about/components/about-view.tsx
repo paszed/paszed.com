@@ -17,13 +17,13 @@ export function AboutView({ content, locale }: AboutViewProps) {
     <div>
       <section className="border-b border-border">
         <Container className="flex min-w-0 flex-col justify-center py-6 sm:min-h-[var(--site-viewport-height)] sm:py-16">
-          <div className="grid items-center gap-6 sm:gap-10 lg:mx-auto lg:w-full lg:max-w-[1120px] lg:grid-cols-2 lg:gap-16">
-            <div className="ui-media-frame relative order-2 mx-auto lg:order-1 aspect-[4/5] w-full max-w-[320px] sm:max-w-[440px] overflow-hidden bg-surface">
+          <div className="grid items-center gap-6 sm:gap-10 lg:mx-auto lg:w-full lg:max-w-[1120px] min-[94rem]:max-w-[1280px] min-[118rem]:max-w-[1440px] min-[158rem]:max-w-[1600px] lg:grid-cols-2 lg:gap-16">
+            <div className="ui-media-frame relative order-2 mx-auto lg:order-1 aspect-[4/5] w-full max-w-[320px] sm:max-w-[440px] min-[94rem]:max-w-[480px] min-[118rem]:max-w-[520px] min-[158rem]:max-w-[560px] overflow-hidden bg-surface">
               <ManagedImage
                 src="/images/portrait.jpg"
                 alt={content.profile.name}
                 fill
-                sizes="(min-width: 1024px) 440px, 90vw"
+                sizes="(min-width: 2528px) 560px, (min-width: 1888px) 520px, (min-width: 1504px) 480px, (min-width: 640px) 440px, 90vw"
                 className="object-cover object-center"
                 priority
               />
